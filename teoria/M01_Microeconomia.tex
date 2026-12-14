@@ -1,0 +1,494 @@
+\documentclass[aspectratio=169, 10pt]{beamer}
+\usepackage{backbone_beamer}
+
+% ==============================================================================
+% METADATOS DEL MÓDULO
+% ==============================================================================
+\title[Módulo I: Microeconomía]{Módulo I: Microeconomía}
+\subtitle{I PEU INGEMMET 2027 · Economía y Estadística}
+\author[I PEU INGEMMET · Economía]{BackBone Academy}
+\institute{Preparación Integral para Cursos de Extensión Universitaria}
+\date[2027]{2027}
+
+\begin{document}
+
+% SLIDE 1: PORTADA
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+% SLIDE 2: MAPA CONCEPTUAL
+\begin{frame}{Mapa Conceptual del Módulo I: Microeconomía}
+  \vspace{0.05cm}
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}
+      \tarjeta{azulPrincipal}{1. Agentes y Optimización}{
+        \begin{itemize}
+          \item Preferencias, utilidad, restricción presupuestaria y Slutsky.
+          \item Elasticidades precio, ingreso y cruzada.
+          \item Producción, rendimientos y estructura de costos.
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \tarjeta{naranjaAcento}{2. Estructuras de Mercado}{
+        \begin{itemize}
+          \item Competencia perfecta y eficiencia de Pareto.
+          \item Monopolio, índice de Lerner y discriminación de precios.
+          \item Oligopolio: Cournot, Bertrand y Stackelberg.
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \tarjeta{verdeAcento}{3. Factores y Minería}{
+        \begin{itemize}
+          \item Mercados de factores, renta ricardiana y Hotelling.
+          \item Externalidades, bienes públicos y asimetría informativa.
+          \item Concesiones mineras, regalías y rol de INGEMMET.
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+
+  \vspace{0.15cm}
+  \recuadroclave{
+    \small\textbf{Idea fuerza:} La microeconomía analiza cómo los agentes optimizan bajo escasez y cómo las fallas de mercado justifican marcos regulatorios e institucionales en sectores extractivos.
+  }
+  \mensajefinal{Clave del módulo: dominar optimización marginal, poder de mercado y fallas en concesiones.}
+\end{frame}
+
+% SLIDE 3: TEORÍA DEL CONSUMIDOR - EQUILIBRIO (TIKZ #1)
+\begin{frame}{1. Teoría del Consumidor: Preferencias y Equilibrio}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.72]
+        \draw[->, thick, aceroAcento] (0,0) -- (6.0,0) node[right, font=\scriptsize] {$x$};
+        \draw[->, thick, aceroAcento] (0,0) -- (0,4.5) node[above, font=\scriptsize] {$y$};
+        % Recta presupuestaria: y = 4 - 0.8x
+        \draw[rojoAcento, very thick] (0,4.0) node[left, font=\tiny] {$M/p_y$} -- (5.0,0) node[below, font=\tiny] {$M/p_x$};
+        % Curvas de indiferencia
+        \draw[azulPrincipal!55, thick, domain=0.7:4.8, smooth] plot (\x, {2.8/\x}) node[right, font=\tiny] {$U_0$};
+        \draw[azulPrincipal, very thick, domain=1.1:5.3, smooth] plot (\x, {5.0/\x}) node[right, font=\scriptsize] {$U^*$};
+        \draw[azulPrincipal!55, thick, domain=1.8:5.4, smooth] plot (\x, {7.5/\x}) node[right, font=\tiny] {$U_2$};
+        % Punto tangencia E*: x=2.5, y=2.0 (5/2.5=2, pendiente -5/6.25=-0.8)
+        \fill[verdeAcento] (2.5,2.0) circle (2.8pt) node[above right, font=\scriptsize\bfseries] {$E^*$};
+        \draw[dashed, gray] (2.5,0) node[below, font=\tiny] {$x^*$} -- (2.5,2.0) -- (0,2.0) node[left, font=\tiny] {$y^*$};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \indicador{Condición de Tangencia}{azulPrincipal}{$\text{RMS}_{x,y} = \frac{UMg_x}{UMg_y} = \frac{p_x}{p_y}$}
+      \tarjeta{naranjaAcento}{Axiomas y Propiedades Clave}{
+        \begin{itemize}
+          \item \textbf{Transitividad + Monotonicidad:} impiden que dos curvas de indiferencia se crucen.
+          \item \textbf{Convexidad:} $\text{RMS}$ decreciente; preferencia por cestas balanceadas.
+          \item \textbf{Cobb-Douglas ($x^\alpha y^{1-\alpha}$):} $x^* = \frac{\alpha M}{p_x}$, $y^* = \frac{(1-\alpha)M}{p_y}$.
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{En solución interior, el consumidor iguala su valoración subjetiva (RMS) al precio relativo de mercado.}
+\end{frame}
+
+% SLIDE 4: ECUACIÓN DE SLUTSKY Y ELASTICIDADES
+\begin{frame}{2. Ecuación de Slutsky y Elasticidades de Demanda}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \tarjeta{azulPrincipal}{Descomposición de Slutsky}{
+        Separa el efecto precio total ($ET$) en efecto sustitución ($ES$) y efecto ingreso ($EI$):
+        \[\frac{\partial x}{\partial p_x} = \underbrace{\left.\frac{\partial x^h}{\partial p_x}\right|_{\bar{u}}}_{ES \le 0} - \underbrace{x \frac{\partial x}{\partial M}}_{EI}\]
+        \vspace{-0.15cm}
+        \begin{itemize}
+          \item \textbf{Demanda hicksiana ($x^h$):} mantiene utilidad constante y aísla $ES$.
+          \item \textbf{Utilidad cuasilineal ($v(x)+y$):} $EI = 0$ en solución interior.
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \indicador{Elasticidad Precio}{naranjaAcento}{$\varepsilon_p = \frac{\partial Q}{\partial P}\cdot\frac{P}{Q}$}
+      \vspace{-0.12cm}
+      {\scriptsize
+      \begin{tabular}{@{}lcc@{}}
+        \toprule
+        \textbf{Tipo de bien} & \textbf{Signo $EI$} & \textbf{Signo $ET$} \\
+        \midrule
+        Normal ($\varepsilon_M > 0$) & $< 0$ & $< 0$ \\
+        Inferior no Giffen & $> 0$ & $< 0$ ($|ES|>|EI|$) \\
+        Giffen & $> 0$ & $> 0$ ($|EI|>|ES|$) \\
+        \bottomrule
+      \end{tabular}
+      }
+      \vspace{0.12cm}
+      {\footnotesize
+        $\bullet$ Sustitutos: $\varepsilon_{xy} > 0$; Complementarios: $\varepsilon_{xy} < 0$.\\[2pt]
+        $\bullet$ Si $|\varepsilon_p| < 1$, subir $P$ eleva el gasto total $P\cdot Q$.
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{El efecto sustitución es siempre no positivo; solo un bien inferior con $|EI| > |ES|$ es Giffen.}
+\end{frame}
+
+% SLIDE 5: EJERCICIO RESUELTO 1 (CONSUMIDOR Y SLUTSKY)
+\begin{frame}{Ejercicio Resuelto 1: Optimización y Slutsky}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \tarjeta{azulPrincipal}{A. Optimización Cobb-Douglas}{
+        \textbf{Enunciado:} $U(x,y) = x^{0.4}y^{0.6}$, $M = 200$, $p_x = 4$, $p_y = 6$. Hallar $(x^*, y^*)$.\\[4pt]
+        \textbf{Resolución paso a paso:}
+        \begin{enumerate}
+          \item $\text{RMS} = \frac{0.4 y}{0.6 x} = \frac{4}{6} \implies \frac{2y}{3x} = \frac{2}{3} \implies y = x$.
+          \item En la restricción: $4x + 6(x) = 200 \implies 10x = 200$.
+          \item \textbf{Resultado:} $x^* = 20$, $y^* = 20$.
+        \end{enumerate}
+      }
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \tarjeta{verdeAcento}{B. Descomposición de Slutsky}{
+        \textbf{Enunciado:} $x(p,M) = 10 + \frac{M}{10p}$, con $p_0=2$, $M=200$. Sube precio a $p_1 = 4$. Hallar $ES$ y $EI$.\\[4pt]
+        \textbf{Resolución paso a paso:}
+        \begin{enumerate}
+          \item Demanda inicial: $x_0 = 10 + \frac{200}{20} = 20$.
+          \item Ingreso compensado: $M' = 200 + 20(4 - 2) = 240$.
+          \item Cesta compensada: $x^s = 10 + \frac{240}{40} = 16 \implies ES = 16 - 20 = \mathbf{-4}$.
+          \item Final: $x_1 = 10 + \frac{200}{40} = 15 \implies EI = 15 - 16 = \mathbf{-1}$.
+        \end{enumerate}
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{Verificación rápida: $ET = ES + EI = (-4) + (-1) = -5 = x_1 - x_0$.}
+\end{frame}
+
+% SLIDE 6: TEORÍA DEL PRODUCTOR Y RENDIMIENTOS
+\begin{frame}{3. Teoría del Productor y Minimización de Costos}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \tarjeta{azulPrincipal}{Minimización de Costos de Largo Plazo}{
+        Minimizar $CT = wL + rK$ sujeto a $F(K,L) = \bar{Q}$. Condición de tangencia (isocuanta--isocosto):
+        \[\text{TMST}_{L,K} = \frac{PMg_L}{PMg_K} = \frac{w}{r}\]
+        \begin{itemize}
+          \item Equivale a igualar producto marginal por sol gastado: $\frac{PMg_L}{w} = \frac{PMg_K}{r}$.
+          \item En corto plazo $K = \bar{K}$ es fijo y aplica la ley de rendimientos marginales decrecientes.
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \tarjeta{naranjaAcento}{Rendimientos a Escala y $CMe_{LP}$}{
+        Para $Q = A K^\alpha L^\beta$ con precios $(w, r)$ constantes:
+        \begin{itemize}
+          \item $\alpha + \beta > 1$: \textbf{crecientes} $\Rightarrow$ $CMe_{LP}$ decreciente (economías de escala).
+          \item $\alpha + \beta = 1$: \textbf{constantes} $\Rightarrow$ $CMe_{LP}$ constante.
+          \item $\alpha + \beta < 1$: \textbf{decrecientes} $\Rightarrow$ $CMe_{LP}$ creciente.
+        \end{itemize}
+      }
+      \recuadroclave{
+        \scriptsize\textbf{Ejemplo rápido:} $Q = 2K^{0.5}L^{0.5}$, $w=16, r=4, Q=40 \Rightarrow K/L = 4 \Rightarrow L=10, K=40, CT_{\min}=320$.
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{Rendimientos crecientes a escala explican los costos decrecientes en plantas concentradoras.}
+\end{frame}
+
+% SLIDE 7: ESTRUCTURA DE COSTOS Y COMPETENCIA PERFECTA (TIKZ #2)
+\begin{frame}{4. Estructura de Costos y Competencia Perfecta}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.72]
+        \draw[->, thick, aceroAcento] (0,0) -- (6.2,0) node[right, font=\scriptsize] {$Q$};
+        \draw[->, thick, aceroAcento] (0,0) -- (0,4.6) node[above, font=\scriptsize] {$P, C$};
+        \draw[verdeAcento, very thick, domain=0.6:5.2, smooth] plot (\x, {0.22*(\x-2.2)^2 + 1.15}) node[right, font=\scriptsize] {$CVMe$};
+        \draw[azulPrincipal, very thick, domain=0.9:5.2, smooth] plot (\x, {0.22*(\x-2.2)^2 + 1.15 + 1.6/\x}) node[right, font=\scriptsize] {$CMe$};
+        \draw[rojoAcento, very thick, domain=0.6:4.45, smooth] plot (\x, {0.66*(\x-1.6)^2 + 0.90}) node[above right, font=\scriptsize] {$CMg$};
+        \fill[verdeAcento] (2.2,1.15) circle (2.6pt);
+        \draw[dashed, gray] (0,1.15) node[left, font=\tiny] {$P_{\text{cierre}}$} -- (2.2,1.15);
+        \fill[azulPrincipal] (2.93,1.82) circle (2.6pt);
+        \draw[dashed, gray] (0,1.82) node[left, font=\tiny] {$P_{\text{niv}}$} -- (2.93,1.82);
+        \node[font=\tiny\bfseries, verdeAcento] at (2.2,0.75) {Cierre};
+        \node[font=\tiny\bfseries, azulPrincipal] at (3.75,1.55) {Nivelación};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \indicador{Regla Competitiva}{azulPrincipal}{$P = CMg(Q^*)$}
+      \tarjeta{verdeAcento}{Corto Plazo, Largo Plazo y Bienestar}{
+        \begin{itemize}
+          \item $CMg$ corta a $CVMe$ y $CMe$ en sus puntos mínimos.
+          \item \textbf{Cierre (CP):} si $P < \min CVMe$, conviene producir $Q=0$.
+          \item \textbf{Largo plazo:} libre entrada/salida lleva a $P = \min CMe_{LP}$ y $\pi = 0$.
+          \item \textbf{1° Teorema del Bienestar:} equilibrio competitivo es eficiente en el sentido de Pareto.
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{Los costos hundidos no alteran la decisión de operar en corto plazo: basta que $P \ge \min CVMe$.}
+\end{frame}
+
+% SLIDE 8: MONOPOLIO Y PODER DE MERCADO (TIKZ #3)
+\begin{frame}{5. Monopolio, Índice de Lerner y Discriminación de Precios}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.72]
+        \draw[->, thick, aceroAcento] (0,0) -- (6.2,0) node[right, font=\scriptsize] {$Q$};
+        \draw[->, thick, aceroAcento] (0,0) -- (0,4.6) node[above, font=\scriptsize] {$P, C$};
+        \fill[rojoAcento!22] (2.0,1.5) -- (2.0,3.0) -- (4.0,1.5) -- cycle;
+        \draw[azulPrincipal, very thick] (0,4.5) -- (5.8,0.15) node[right, font=\scriptsize] {$D$};
+        \draw[naranjaAcento, thick, dashed] (0,4.5) -- (3.0,0) node[below, font=\scriptsize] {$IMg$};
+        \draw[verdeAcento, very thick] (0,1.5) -- (5.6,1.5) node[right, font=\scriptsize] {$CMg$};
+        \draw[dashed, gray] (2.0,0) node[below, font=\tiny] {$Q_M$} -- (2.0,3.0) -- (0,3.0) node[left, font=\tiny] {$P_M$};
+        \fill[rojoAcento] (2.0,3.0) circle (2.6pt);
+        \draw[dashed, gray] (4.0,0) node[below, font=\tiny] {$Q_C$} -- (4.0,1.5);
+        \fill[verdeAcento] (4.0,1.5) circle (2.6pt);
+        \node[font=\tiny\bfseries, rojoAcento] at (2.65,1.95) {PIE};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \indicador{Índice de Lerner}{rojoAcento}{$L = \frac{P - CMg}{P} = -\frac{1}{\varepsilon_d}$}
+      \tarjeta{azulPrincipal}{Equilibrio y Discriminación}{
+        \begin{itemize}
+          \item Equilibrio: $IMg = CMg$; opera siempre donde $|\varepsilon_d| > 1$.
+          \item \textbf{1° grado:} captura todo el excedente; $PIE = 0$.
+          \item \textbf{2° grado:} tarifas por bloques / autoselección.
+          \item \textbf{3° grado:} precio más alto en mercado más inelástico.
+          \item \textbf{Monopolio natural:} costos subaditivos.
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{El poder de monopolio es inversamente proporcional a la elasticidad precio de la demanda.}
+\end{frame}
+
+% SLIDE 9: EJERCICIO RESUELTO 2 (MONOPOLIO, LERNER Y PIE)
+\begin{frame}{Ejercicio Resuelto 2: Monopolio, Lerner y Pérdida de Bienestar}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \tarjeta{rojoAcento}{A. Equilibrio y PIE en Monopolio}{
+        \textbf{Enunciado:} Demanda $P = 100 - 2Q$, $CMg = 20$. Hallar $(Q_M, P_M)$ y la pérdida irrecuperable ($PIE$).\\[4pt]
+        \textbf{Resolución paso a paso:}
+        \begin{enumerate}
+          \item Ingreso marginal: $IMg = 100 - 4Q$.
+          \item $IMg = CMg \Rightarrow 100 - 4Q_M = 20 \implies Q_M = \mathbf{20}$, $P_M = \mathbf{60}$.
+          \item Competencia: $100 - 2Q_C = 20 \implies Q_C = 40$, $P_C = 20$.
+          \item $PIE = \frac{1}{2}(60 - 20)(40 - 20) = \mathbf{400}$.
+        \end{enumerate}
+      }
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \tarjeta{azulPrincipal}{B. Regla de Elasticidad Inversa}{
+        \textbf{Enunciado:} Un monopolista enfrenta $CMg = 30$ y elasticidad constante $\varepsilon_d = -2.5$. Hallar $L$ y $P^*$.\\[4pt]
+        \textbf{Resolución paso a paso:}
+        \begin{enumerate}
+          \item Índice de Lerner: $L = -\frac{1}{-2.5} = \mathbf{0.40}$.
+          \item Fórmula: $\frac{P^* - 30}{P^*} = 0.40 \implies 1 - \frac{30}{P^*} = 0.40$.
+          \item Despeje: $0.60 P^* = 30 \implies P^* = \mathbf{50}$.
+        \end{enumerate}
+        {\scriptsize Nota: el margen bruto sobre precio es $40\%$.}
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{En toda demanda lineal $P = a - bQ$, el ingreso marginal tiene el mismo intercepto y doble pendiente.}
+\end{frame}
+
+% SLIDE 10: OLIGOPOLIO Y TEORÍA DE JUEGOS
+\begin{frame}{6. Oligopolio y Competencia Estratégica}
+  \vspace{0.05cm}
+  \begin{center}
+    {\scriptsize
+    \begin{tabular}{@{}llll@{}}
+      \toprule
+      \textbf{Modelo} & \textbf{Variable / Timing} & \textbf{Resultado de Equilibrio} & \textbf{Bienestar} \\
+      \midrule
+      \textbf{Cournot} & Cantidades simultáneas & $Q_M < Q_{\text{Cournot}} < Q_C$ (duopolio: $\frac{2}{3}Q_C$) & Intermedio \\
+      \textbf{Bertrand} & Precios simultáneos (homog.) & $P = CMg$ (paradoja de Bertrand) & Máximo ($PIE=0$) \\
+      \textbf{Stackelberg} & Cantidades secuenciales & Líder produce más; $Q_{\text{Stack}} > Q_{\text{Cournot}}$ & Mayor que Cournot \\
+      \textbf{Cártel / Colusión} & Coordinación conjunta & $Q = Q_M$, $P = P_M$; inestable (dilema) & Mínimo ($PIE$ máx.) \\
+      \bottomrule
+    \end{tabular}
+    }
+  \end{center}
+  \vspace{0.10cm}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \tarjeta{azulPrincipal}{Equilibrio de Nash}{
+        Perfil $(s_1^*, s_2^*)$ donde ningún jugador mejora desviándose unilateralmente. En Cournot se halla intersectando las funciones de mejor respuesta $q_i = R_i(q_j)$.
+      }
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \tarjeta{verdeAcento}{Ventaja del Primer Movedor}{
+        En Stackelberg, el líder internaliza $R_2(q_1)$ y maximiza $\pi_1(q_1, R_2(q_1))$, logrando mayor cuota y beneficio que en Cournot.
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{Orden de cantidades totales: $Q_{\text{Monopolio}} < Q_{\text{Cournot}} < Q_{\text{Stackelberg}} < Q_{\text{Bertrand}} = Q_{\text{Comp}}$.}
+\end{frame}
+
+% SLIDE 11: EJERCICIO RESUELTO 3 (COURNOT VS STACKELBERG)
+\begin{frame}{Ejercicio Resuelto 3: Duopolio de Cournot vs Stackelberg}
+  \recuadroclave{
+    \scriptsize\textbf{Datos comunes:} Demanda de mercado $P = 130 - (q_1 + q_2)$, costos marginales constantes $CMg_1 = CMg_2 = 10$.
+  }
+  \vspace{0.08cm}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \tarjeta{azulPrincipal}{A. Equilibrio de Cournot (Simultáneo)}{
+        \begin{enumerate}
+          \item Beneficio firma 1: $\pi_1 = (120 - q_1 - q_2)q_1$.
+          \item CPO: $120 - 2q_1 - q_2 = 0 \implies R_1(q_2) = 60 - 0.5q_2$.
+          \item Por simetría ($q_1 = q_2$): $q_1 = 60 - 0.5q_1 \implies q_1^* = q_2^* = \mathbf{40}$.
+          \item $Q^* = \mathbf{80}$, $P^* = \mathbf{50}$, $\pi_1 = \pi_2 = 1{,}600$.
+        \end{enumerate}
+      }
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \tarjeta{naranjaAcento}{B. Equilibrio de Stackelberg (Secuencial)}{
+        \begin{enumerate}
+          \item Seguidor responde: $q_2 = R_2(q_1) = 60 - 0.5q_1$.
+          \item Líder sustituye: $\pi_1 = [120 - q_1 - (60 - 0.5q_1)]q_1 = (60 - 0.5q_1)q_1$.
+          \item CPO líder: $60 - q_1 = 0 \implies q_1^* = \mathbf{60}$, $q_2^* = \mathbf{30}$.
+          \item $Q^* = \mathbf{90}$, $P^* = \mathbf{40}$, $\pi_1 = 1{,}800 > \pi_2 = 900$.
+        \end{enumerate}
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{En Stackelberg el líder expande producción, el precio cae de 50 a 40 y el bienestar del consumidor sube.}
+\end{frame}
+
+% SLIDE 12: MERCADOS DE FACTORES Y REGLA DE HOTELLING
+\begin{frame}{7. Mercados de Factores y Recursos Agotables (Hotelling)}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \tarjeta{azulPrincipal}{Demanda de Factores Productivos}{
+        \begin{itemize}
+          \item Competencia en producto y factor: $w = VPMg_L = P \cdot PMg_L$.
+          \item Monopolio en producto: $w = IPMg_L = IMg \cdot PMg_L < VPMg_L$.
+          \item Monopsonio laboral: $GMg_L > w \Rightarrow$ menor empleo y menor salario que en competencia.
+        \end{itemize}
+      }
+      \vspace{0.05cm}
+      \tarjeta{naranjaAcento}{Renta Ricardiana en Minería}{
+        Ganancia extraordinaria de yacimientos de alta ley (bajo $CMe$) frente al yacimiento marginal que fija el precio internacional.
+      }
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \indicador{Regla de Hotelling}{verdeAcento}{$\frac{\dot{p}_t - \dot{c}_t}{p_t - c_t} = r$}
+      \tarjeta{verdeAcento}{Dinámica de Extracción Óptima}{
+        \begin{itemize}
+          \item La renta de escasez ($p_t - c_t$) crece a la tasa de interés real $r$.
+          \item Si $p_0=120, c=20, r=10\%$: en $t=2$, $p_2 = 20 + 100(1.1)^2 = \mathbf{141}$.
+          \item Nuevos descubrimientos geológicos reducen la renta de escasez y moderan la senda de precios.
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{La regla de Hotelling equilibra el retorno de extraer hoy e invertir a tasa $r$ frente a conservar el mineral.}
+\end{frame}
+
+% SLIDE 13: FALLAS DE MERCADO Y EXTERNALIDADES (TIKZ #4)
+\begin{frame}{8. Fallas de Mercado: Externalidades y Bienes Públicos}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.72]
+        \draw[->, thick, aceroAcento] (0,0) -- (6.0,0) node[right, font=\scriptsize] {$Q$};
+        \draw[->, thick, aceroAcento] (0,0) -- (0,4.5) node[above, font=\scriptsize] {$P, C$};
+        % Demanda: P = 4.2 - 0.6Q
+        \draw[azulPrincipal, very thick] (0.2,4.08) -- (5.5,0.9) node[right, font=\scriptsize] {$D$};
+        % CMg privado: 0.6 + 0.5Q
+        \draw[verdeAcento, very thick] (0.2,0.7) -- (5.2,3.2) node[right, font=\scriptsize] {$CMg_p$};
+        % CMg social: 0.6 + 1.0Q
+        \draw[rojoAcento, very thick] (0.2,0.8) -- (3.8,4.4) node[right, font=\scriptsize] {$CMg_s$};
+        % Q_opt: 4.2-0.6Q = 0.6+1.0Q => 1.6Q = 3.6 => Q=2.25, P=2.85, CMgp=1.725
+        % Q_priv: 4.2-0.6Q = 0.6+0.5Q => 1.1Q = 3.6 => Q=3.27, P=2.24, CMgs=3.87
+        \fill[rojoAcento!20] (2.25,2.85) -- (3.27,2.24) -- (3.27,3.87) -- cycle;
+        \draw[dashed, gray] (2.25,0) node[below, font=\tiny] {$Q_{\text{ópt}}$} -- (2.25,2.85);
+        \draw[dashed, gray] (3.27,0) node[below, font=\tiny] {$Q_{\text{priv}}$} -- (3.27,2.24);
+        \draw[<->, thick, naranjaAcento] (2.25,1.725) -- (2.25,2.85) node[midway, left, font=\tiny\bfseries] {$t^*$};
+        \fill[rojoAcento] (2.25,2.85) circle (2.5pt);
+        \fill[verdeAcento] (3.27,2.24) circle (2.5pt);
+        \node[font=\tiny\bfseries, rojoAcento] at (2.92,3.05) {PIE};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \tarjeta{rojoAcento}{Corrección de Externalidades}{
+        \begin{itemize}
+          \item Externalidad negativa: $CMg_s = CMg_p + DMg \Rightarrow Q_{\text{priv}} > Q_{\text{ópt}}$.
+          \item \textbf{Impuesto Pigouviano:} $t^* = DMg(Q_{\text{ópt}})$.
+          \item \textbf{Teorema de Coase:} negociación eficiente si hay derechos claros y bajos costos de transacción.
+        \end{itemize}
+      }
+      \tarjeta{azulPrincipal}{Bienes Públicos e Información}{
+        \begin{itemize}
+          \item \textbf{Bien público:} no rival y no excluyente (free-rider).
+          \item \textbf{Selección adversa} (ex-ante) vs \textbf{Riesgo moral} (ex-post).
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{Sin internalización de costos ambientales, el mercado sobreproduce respecto al óptimo social.}
+\end{frame}
+
+% SLIDE 14: APLICACIÓN SECTORIAL: CONCESIONES MINERAS E INGEMMET
+\begin{frame}{9. Aplicación Sectorial: Concesiones Mineras e INGEMMET}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \tarjeta{azulPrincipal}{Rol Económico de INGEMMET}{
+        \begin{itemize}
+          \item \textbf{Carta Geológica y GEOCATMIN:} bien público puro que reduce la asimetría informativa y los costos de exploración temprana.
+          \item \textbf{Catastro Minero Nacional:} derechos exclusivos por cuadrículas que evitan la tragedia de los comunes.
+          \item \textbf{Derecho de Vigencia y Penalidad:} desincentivan el acaparamiento especulativo sin inversión productiva.
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \tarjeta{verdeAcento}{Tributación Minera y Estructura de Mercado}{
+        \begin{itemize}
+          \item \textbf{Regalía ad valorem (sobre ventas):} eleva $CMg$ efectivo, sube la ley de corte (\textit{high-grading}) y reduce reservas recuperables.
+          \item \textbf{Impuesto a la utilidad operativa:} captura renta ricardiana con mínima distorsión marginal.
+          \item \textbf{Precio-aceptantes:} precios del cobre/oro se fijan en LME/COMEX; altos costos hundidos hacen inelástica la oferta de corto plazo.
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{INGEMMET corrige fallas de información y derechos de propiedad para atraer inversión minera eficiente.}
+\end{frame}
+
+% SLIDE 15: SÍNTESIS Y CLAVES DE EXAMEN
+\begin{frame}{Síntesis y Claves de Examen — Módulo I}
+  \vspace{0.05cm}
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}
+      \tarjeta{azulPrincipal}{Fórmulas Imprescindibles}{
+        \begin{itemize}
+          \item $\text{RMS} = p_x/p_y$; $\text{TMST} = w/r$.
+          \item $L = (P-CMg)/P = -1/\varepsilon_d$.
+          \item $IMg = P(1 + 1/\varepsilon_d)$.
+          \item Hotelling: $\dot{\lambda}/\lambda = r$.
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \tarjeta{rojoAcento}{Trampas Frecuentes}{
+        \begin{itemize}
+          \item Confundir cierre ($\min CVMe$) con nivelación ($\min CMe$).
+          \item Olvidar que el monopolio nunca opera con $|\varepsilon_d| < 1$.
+          \item Confundir bien inferior con bien Giffen.
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \tarjeta{verdeAcento}{Enfoque INGEMMET}{
+        \begin{itemize}
+          \item Cartografía geológica = bien público.
+          \item Regalía ad valorem distorsiona ley de corte; impuesto a utilidad es más neutral.
+          \item Activos específicos $\Rightarrow$ riesgo de \textit{hold-up}.
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \vspace{0.15cm}
+  \recuadroclave{
+    \small\textbf{Checklist de resolución:} (1) Identifica la estructura de mercado, (2) plantea la condición marginal ($IMg=CMg$ o $P=CMg$), (3) verifica elasticidades, signos y unidades antes de marcar.
+  }
+  \mensajefinal{Dominar la lógica marginal y las fallas de mercado asegura alto rendimiento en Microeconomía.}
+\end{frame}
+
+\end{document}

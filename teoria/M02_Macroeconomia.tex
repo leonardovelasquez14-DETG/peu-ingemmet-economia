@@ -1,0 +1,466 @@
+\documentclass[aspectratio=169, 10pt]{beamer}
+\usepackage{backbone_beamer}
+
+% ==============================================================================
+% METADATOS DEL MÓDULO
+% ==============================================================================
+\title[Módulo II: Macroeconomía]{Módulo II: Macroeconomía}
+\subtitle{I PEU INGEMMET 2027 · Economía y Estadística}
+\author[I PEU INGEMMET · Economía]{BackBone Academy}
+\institute{Preparación Integral para Cursos de Extensión Universitaria}
+\date[2027]{2027}
+
+\begin{document}
+
+% SLIDE 1: PORTADA
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+% SLIDE 2: MAPA CONCEPTUAL
+\begin{frame}{Mapa Conceptual del Módulo II: Macroeconomía}
+  \vspace{0.05cm}
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}
+      \tarjeta{azulPrincipal}{1. Medición y Corto Plazo}{
+        \begin{itemize}
+          \item Cuentas nacionales: PBI, PNB, deflactor e IPC.
+          \item Ciclo económico, brecha y Ley de Okun.
+          \item Modelo IS-LM, multiplicadores y desplazamiento.
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \tarjeta{naranjaAcento}{2. Economía Abierta y Precios}{
+        \begin{itemize}
+          \item Mundell-Fleming: cambio fijo vs flexible y trilema.
+          \item Términos de intercambio mineros y $TCR$.
+          \item DA-OA, inflación y Curva de Phillips.
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \tarjeta{verdeAcento}{3. Crecimiento y Perú}{
+        \begin{itemize}
+          \item Modelo de Solow, estado estacionario y Regla de Oro.
+          \item Enfermedad holandesa y Regla de Hartwick.
+          \item Balanza de pagos, BCRP, regla fiscal y FEF.
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+
+  \vspace{0.15cm}
+  \recuadroclave{
+    \small\textbf{Idea fuerza:} La macroeconomía explica los ciclos, la inflación y el crecimiento de economías pequeñas y abiertas como el Perú, altamente expuestas a los términos de intercambio mineros.
+  }
+  \mensajefinal{Clave del módulo: integrar IS-LM, Mundell-Fleming, DA-OA y crecimiento en economías mineras.}
+\end{frame}
+
+% SLIDE 3: CUENTAS NACIONALES
+\begin{frame}{1. Cuentas Nacionales: PBI, PNB, Deflactor e IPC}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \tarjeta{azulPrincipal}{Identidad Fundamental del PBI}{
+        Valor de mercado de bienes y servicios \textbf{finales} producidos dentro del territorio en un periodo:
+        \[Y = C + I + G + (X - M)\]
+        \begin{itemize}
+          \item Excluye bienes intermedios y usados para evitar doble contabilización.
+          \item Tres métodos equivalentes: gasto, valor agregado e ingreso.
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \indicador{Deflactor del PBI}{naranjaAcento}{$\text{Defl} = \frac{\text{PBI Nominal}}{\text{PBI Real}}\times 100$}
+      \tarjeta{verdeAcento}{Distinciones Clave de Examen}{
+        \begin{itemize}
+          \item $\text{PNB} = \text{PBI} + \text{SNFE}$. En el Perú, $\text{PNB} < \text{PBI}$ por utilidades mineras remitidas al exterior.
+          \item \textbf{IPC (Laspeyres):} canasta fija de consumo, incluye importados.
+          \item \textbf{Deflactor (Paasche):} producción corriente interna, excluye importados.
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{El PBI mide producción territorial (geográfica); el PNB mide ingresos de residentes nacionales.}
+\end{frame}
+
+% SLIDE 4: CICLO ECONÓMICO E IDENTIDAD AHORRO-INVERSIÓN
+\begin{frame}{2. Ciclo Económico, Brecha y Ahorro--Inversión}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \indicador{Identidad Macroeconómica}{azulPrincipal}{$(S - I) + (T - G) = X - M$}
+      \tarjeta{azulPrincipal}{Lectura de Déficits Gemelos}{
+        \begin{itemize}
+          \item Si el ahorro privado iguala la inversión ($S = I$), un déficit fiscal ($T < G$) se refleja en déficit comercial ($X < M$).
+          \item \textbf{Equivalencia Ricardiana:} un recorte tributario con deuda no altera demanda agregada si los hogares ahorran para impuestos futuros.
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \tarjeta{verdeAcento}{Brecha del Producto y Ley de Okun}{
+        \begin{itemize}
+          \item \textbf{Brecha del producto:} $(Y - Y^*)/Y^*$; indica presiones inflacionarias de demanda.
+          \item \textbf{Ley de Okun:} $u_t - u_{t-1} = -\theta(g_Y - \bar{g}_Y)$ relaciona crecimiento real y caída del desempleo.
+          \item \textbf{Perú (BCRP):} separa PBI \textit{primario} (minería, pesca, agro) de \textit{no primario} (indicador directo de demanda interna).
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{El saldo externo ($XN$) refleja exactamente el exceso o déficit de ahorro nacional frente a la inversión.}
+\end{frame}
+
+% SLIDE 5: MODELO IS-LM (TIKZ #1)
+\begin{frame}{3. Modelo IS-LM y Políticas Macroeconómicas}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.72]
+        \draw[->, thick, aceroAcento] (0,0) -- (6.2,0) node[right, font=\scriptsize] {$Y$};
+        \draw[->, thick, aceroAcento] (0,0) -- (0,4.5) node[above, font=\scriptsize] {$i$};
+        \draw[azulPrincipal, very thick] (0.8,3.8) -- (4.3,0.6) node[right, font=\scriptsize] {$IS_0$};
+        \draw[naranjaAcento, very thick] (2.0,3.8) -- (5.5,0.6) node[right, font=\scriptsize] {$IS_1$};
+        \draw[verdeAcento, very thick] (0.8,0.8) -- (5.2,3.6) node[right, font=\scriptsize] {$LM$};
+        \fill[azulPrincipal] (2.72,2.04) circle (2.6pt) node[left=4pt, font=\tiny\bfseries] {$E_0$};
+        \draw[dashed, gray] (2.72,0) node[below, font=\tiny] {$Y_0$} -- (2.72,2.04) -- (0,2.04) node[left, font=\tiny] {$i_0$};
+        \fill[rojoAcento] (3.43,2.49) circle (2.6pt) node[above=3pt, font=\tiny\bfseries] {$E_1$};
+        \draw[dashed, gray] (3.43,0) node[below, font=\tiny] {$Y_1$} -- (3.43,2.49) -- (0,2.49) node[left, font=\tiny] {$i_1$};
+        \draw[->, thick, naranjaAcento] (3.5,1.6) -- (4.3,1.6);
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \indicador{Multiplicador Fiscal}{azulPrincipal}{$k_G = \frac{1}{1 - c(1-t)}$}
+      \tarjeta{naranjaAcento}{Mecanismos IS-LM}{
+        \begin{itemize}
+          \item \textbf{IS:} equilibrio en bienes; más plana cuanto mayor sea la sensibilidad de $I$ a $i$.
+          \item \textbf{LM:} equilibrio monetario ($M/P = L(Y,i)$).
+          \item \textbf{Crowding-out:} mayor $G$ eleva $i$ y desplaza parte de la inversión privada.
+          \item \textbf{Trampa de liquidez:} LM horizontal; política monetaria inefectiva y fiscal máxima.
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{El efecto desplazamiento modera el impacto fiscal salvo que la política monetaria sea acomodaticia.}
+\end{frame}
+
+% SLIDE 6: EJERCICIO RESUELTO 1 (IS-LM Y MULTIPLICADORES)
+\begin{frame}{Ejercicio Resuelto 1: Equilibrio IS-LM y Multiplicadores}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \tarjeta{azulPrincipal}{A. Equilibrio IS-LM}{
+        \textbf{Enunciado:} IS: $Y = 1000 - 25i$; LM: $Y = 500 + 25i$ ($i$ en \%). Hallar $(Y^*, i^*)$.\\[4pt]
+        \textbf{Resolución paso a paso:}
+        \begin{enumerate}
+          \item Igualar IS y LM: $1000 - 25i = 500 + 25i$.
+          \item Despejar $i$: $50i = 500 \implies i^* = \mathbf{10\%}$.
+          \item Sustituir en IS: $Y^* = 1000 - 25(10) = \mathbf{750}$.
+        \end{enumerate}
+      }
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \tarjeta{verdeAcento}{B. Multiplicador Fiscal y Monetario}{
+        \textbf{Fiscal:} $c=0.75, t=0.20, \Delta G = 40$.
+        \begin{itemize}
+          \item $k_G = \frac{1}{1 - 0.75(0.80)} = \frac{1}{0.40} = \mathbf{2.5}$.
+          \item $\Delta Y = 2.5 \times 40 = \mathbf{100}$ (sin crowding-out).
+        \end{itemize}
+        \textbf{Monetario:} $c_u = 0.25, r = 0.15, B = 80$.
+        \begin{itemize}
+          \item $m = \frac{1+0.25}{0.25+0.15} = \mathbf{3.125} \implies M = 3.125(80) = \mathbf{250}$.
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{Recuerda: impuestos proporcionales ($t$) actúan como estabilizadores automáticos reduciendo $k_G$.}
+\end{frame}
+
+% SLIDE 7: MUNDELL-FLEMING (TIKZ #2)
+\begin{frame}{4. Modelo Mundell-Fleming y Trilema Monetario}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.68]
+        \draw[->, thick, aceroAcento] (0,0) -- (5.8,0) node[right, font=\scriptsize] {$Y$};
+        \draw[->, thick, aceroAcento] (0,0) -- (0,4.2) node[above, font=\scriptsize] {$e$};
+        % LM*0 vertical en x=2.2
+        \draw[verdeAcento, very thick] (2.2,0.4) -- (2.2,3.8) node[above, font=\scriptsize] {$LM^*_0$};
+        % LM*1 vertical en x=3.8 (expansión monetaria)
+        \draw[naranjaAcento, very thick] (3.8,0.4) -- (3.8,3.8) node[above, font=\scriptsize] {$LM^*_1$};
+        % IS* con pendiente negativa (e = soles/USD: mayor e = depreciación => mayor XN => mayor Y)
+        % En plano (Y, e) con e = soles/USD, IS* tiene pendiente POSITIVA!
+        \draw[azulPrincipal, very thick] (0.8,0.9) -- (5.0,3.5) node[right, font=\scriptsize] {$IS^*$};
+        \fill[azulPrincipal] (2.2,1.77) circle (2.6pt) node[left=3pt, font=\tiny\bfseries] {$E_0$};
+        \fill[rojoAcento] (3.8,2.76) circle (2.6pt) node[right=3pt, font=\tiny\bfseries] {$E_1$};
+        \draw[->, thick, naranjaAcento] (2.35,1.2) -- (3.65,1.2) node[midway, below, font=\tiny] {$\uparrow M$};
+      \end{tikzpicture}
+      \vspace{-0.05cm}
+      {\tiny\color{grisTexto} Tipo de cambio flexible ($e =$ soles/USD): $\uparrow M$ deprecia $e$ y expande $Y$.}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      {\scriptsize
+      \begin{tabular}{@{}l@{\hspace{6pt}}c@{\hspace{6pt}}c@{}}
+        \toprule
+        \textbf{Régimen} & \textbf{Fiscal ($\uparrow G$)} & \textbf{Monetaria ($\uparrow M$)} \\
+        \midrule
+        \textbf{Flexible} & Inefectiva ($\Delta Y=0$) & Efectiva ($\uparrow Y$) \\
+        \textbf{Fijo} & Efectiva ($\uparrow Y$) & Inefectiva ($\Delta Y=0$) \\
+        \bottomrule
+      \end{tabular}
+      }
+      \vspace{0.10cm}
+      \tarjeta{azulPrincipal}{Trilema (Trinidad Imposible)}{
+        Imposible mantener a la vez: (1) tipo de cambio fijo, (2) libre movilidad de capitales y (3) política monetaria autónoma.
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{Bajo tipo de cambio flexible y libre movilidad, una expansión fiscal aprecia la moneda y desplaza $XN$.}
+\end{frame}
+
+% SLIDE 8: TÉRMINOS DE INTERCAMBIO Y TIPO DE CAMBIO REAL
+\begin{frame}{5. Términos de Intercambio Mineros y Tipo de Cambio Real}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \indicador{Tipo de Cambio Real}{azulPrincipal}{$TCR = \frac{e \cdot P^*}{P}$}
+      \tarjeta{azulPrincipal}{Interpretación y Paridad de Tasas}{
+        \begin{itemize}
+          \item $\uparrow TCR$: \textbf{depreciación real} (gana competitividad).
+          \item $\downarrow TCR$: \textbf{apreciación real} (pierde competitividad).
+          \item \textbf{Paridad descubierta (UIP):} $i \approx i^* + \frac{e^e - e}{e}$.
+          \item \textbf{Fisher exacta:} $1 + i = (1+r)(1+\pi^e)$.
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \tarjeta{verdeAcento}{Canal Minero en el Perú ($TI = P_X / P_M$)}{
+        \begin{itemize}
+          \item Alza del cobre/oro $\Rightarrow$ mejora $TI$, eleva superávit comercial, recaudación fiscal e ingreso de divisas.
+          \item Mayor oferta de dólares presiona a la \textbf{apreciación} del sol ($\downarrow e$).
+          \item Desaceleración de China $\Rightarrow$ caen $TI$, exportaciones y crecimiento interno.
+        \end{itemize}
+      }
+      \recuadroclave{
+        \scriptsize\textbf{Cálculo rápido:} Si $e=3.70, P^*=120, P=148 \Rightarrow TCR = 3.70(120)/148 = \mathbf{3.00}$.
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{Si la inflación doméstica supera a la externa con $e$ estable, el $TCR$ se aprecia y resta competitividad.}
+\end{frame}
+
+% SLIDE 9: DA-OA Y CURVA DE PHILLIPS (TIKZ #3)
+\begin{frame}{6. Oferta y Demanda Agregada y Curva de Phillips}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.72]
+        \draw[->, thick, aceroAcento] (0,0) -- (6.2,0) node[right, font=\scriptsize] {$Y$};
+        \draw[->, thick, aceroAcento] (0,0) -- (0,4.5) node[above, font=\scriptsize] {$P$};
+        \draw[aceroAcento, very thick, dashed] (3.0,0) node[below, font=\tiny] {$Y^*$} -- (3.0,4.2) node[above, font=\scriptsize] {$OA_{LP}$};
+        \draw[verdeAcento, very thick] (0.9,0.7) -- (5.1,3.3) node[right, font=\scriptsize] {$OA_0$};
+        \draw[rojoAcento, thick, dashed] (0.9,1.7) -- (5.1,4.3) node[right, font=\scriptsize] {$OA_1$};
+        \draw[azulPrincipal, very thick] (0.9,3.5) -- (5.1,0.5) node[right, font=\scriptsize] {$DA_0$};
+        \draw[naranjaAcento, very thick] (1.9,3.9) -- (5.6,1.25) node[right, font=\scriptsize] {$DA_1$};
+        \fill[azulPrincipal] (3.0,2.0) circle (2.6pt) node[left=4pt, font=\tiny\bfseries] {$E_0$};
+        \fill[naranjaAcento] (3.73,2.45) circle (2.6pt) node[right=3pt, font=\tiny\bfseries] {$E_1$};
+        \fill[rojoAcento] (3.0,3.0) circle (2.6pt) node[left=4pt, font=\tiny\bfseries] {$E_2$};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \indicador{Curva de Phillips Aumentada}{rojoAcento}{$\pi_t = \pi_t^e - \beta(u_t - u_n) + \nu_t$}
+      \tarjeta{azulPrincipal}{Dinámica de Precios y Shocks}{
+        \begin{itemize}
+          \item Corto plazo: $\uparrow DA$ eleva $Y$ y $P$ ($E_0 \to E_1$).
+          \item Largo plazo: neutralidad monetaria; $Y$ vuelve a $Y^*$ con mayor $P$ ($E_2$).
+          \item \textbf{Estanflación:} shock adverso de oferta ($\nu_t > 0$) sube $\pi$ y reduce $Y$.
+          \item \textbf{Principio de Taylor:} subir $i$ más que $\pi$ para elevar $r$.
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{En el largo plazo la curva de Phillips es vertical en la NAIRU ($u_n$) y no existe dilema inflación--desempleo.}
+\end{frame}
+
+% SLIDE 10: EJERCICIO RESUELTO 2 (PHILLIPS, OKUN Y CUANTITATIVA)
+\begin{frame}{Ejercicio Resuelto 2: Phillips, Okun y Teoría Cuantitativa}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \tarjeta{rojoAcento}{A. Desinflación en Curva de Phillips}{
+        \textbf{Enunciado:} $\pi_t = \pi_t^e - 0.5(u_t - u_n)$, con $u_n = 6\%$ y $\pi_t^e = 4\%$. ¿Qué $u_t$ se requiere para bajar $\pi_t$ a $2\%$?\\[4pt]
+        \textbf{Resolución paso a paso:}
+        \begin{enumerate}
+          \item $2 = 4 - 0.5(u_t - 6)$.
+          \item $0.5(u_t - 6) = 2 \implies u_t - 6 = 4$.
+          \item \textbf{Resultado:} $u_t = \mathbf{10\%}$ (4 pp sobre la NAIRU).
+        \end{enumerate}
+      }
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \tarjeta{azulPrincipal}{B. Ley de Okun y Teoría Cuantitativa}{
+        \textbf{Okun:} $u_t - u_{t-1} = -0.4(g_Y - 3\%)$, $u_{t-1}=7\%$, $g_Y = 8\%$.
+        \begin{itemize}
+          \item $\Delta u = -0.4(8\% - 3\%) = -2\% \implies u_t = \mathbf{5.0\%}$.
+        \end{itemize}
+        \textbf{Teoría Cuantitativa ($g_M + g_V = \pi + g_Y$):}
+        \begin{itemize}
+          \item Si $g_V = 0$, $g_M = 8\%$ y $g_Y = 3.5\%$:
+          \item $\pi = 8.0\% - 3.5\% = \mathbf{4.5\%}$ anual.
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{Anclar expectativas ($\pi^e$) reduce el costo en desempleo de cualquier proceso desinflacionario.}
+\end{frame}
+
+% SLIDE 11: MODELO DE SOLOW (TIKZ #4)
+\begin{frame}{7. Crecimiento Económico: Modelo de Solow}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.72]
+        \draw[->, thick, aceroAcento] (0,0) -- (6.0,0) node[right, font=\scriptsize] {$k$};
+        \draw[->, thick, aceroAcento] (0,0) -- (0,4.5) node[above, font=\scriptsize] {$y, i$};
+        % Producción y = 2.0*sqrt(x)
+        \draw[azulPrincipal, very thick, domain=0:5.2, smooth] plot (\x, {1.8*sqrt(\x)}) node[right, font=\scriptsize] {$f(k)$};
+        % Ahorro sf(k) = 1.0*sqrt(x)
+        \draw[verdeAcento, very thick, domain=0:5.2, smooth] plot (\x, {1.05*sqrt(\x)}) node[right, font=\scriptsize] {$sf(k)$};
+        % Depreciación (n+d)k = 0.6x
+        \draw[rojoAcento, very thick] (0,0) -- (5.2,3.12) node[right, font=\scriptsize] {$(n+\delta)k$};
+        % Estado estacionario: 1.05*sqrt(k) = 0.6k => sqrt(k) = 1.75 => k* = 3.0625, y_s = 1.8375
+        \fill[naranjaAcento] (3.06,1.84) circle (2.8pt);
+        \draw[dashed, gray] (3.06,0) node[below, font=\tiny] {$k^*$} -- (3.06,3.15);
+        \fill[azulPrincipal] (3.06,3.15) circle (2.4pt);
+        \draw[<->, thick, aceroAcento] (3.06,1.84) -- (3.06,3.15) node[midway, right, font=\tiny\bfseries] {$c^*$};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \indicador{Estado Estacionario}{verdeAcento}{$s f(k^*) = (n + \delta) k^*$}
+      \tarjeta{azulPrincipal}{Resultados Fundamentales}{
+        \begin{itemize}
+          \item $\uparrow s$ eleva el \textbf{nivel} $y^*$, pero no su tasa de crecimiento de largo plazo.
+          \item \textbf{Regla de Oro:} $f'(k_{\text{oro}}) = n + \delta$ maximiza consumo per cápita $c^*$.
+          \item \textbf{Convergencia condicional:} economías más pobres crecen más rápido hacia su propio $y^*$.
+          \item Solo el progreso tecnológico ($g$) sostiene crecimiento perpetuo de $y$.
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{Por rendimientos decrecientes del capital, acumular capital sin tecnología tiene límite estacionario.}
+\end{frame}
+
+% SLIDE 12: EJERCICIO RESUELTO 3 (SOLOW Y REGLA DE ORO)
+\begin{frame}{Ejercicio Resuelto 3: Estado Estacionario y Regla de Oro}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \tarjeta{azulPrincipal}{A. Estado Estacionario}{
+        \textbf{Enunciado:} $y = k^{0.5}$, $s = 0.30$, $n = 0.02$, $\delta = 0.08$. Hallar $k^*$ y $y^*$.\\[4pt]
+        \textbf{Resolución paso a paso:}
+        \begin{enumerate}
+          \item Condición: $s k^{0.5} = (n + \delta) k$.
+          \item Sustituir: $0.30 k^{0.5} = 0.10 k \implies k^{0.5} = 3$.
+          \item \textbf{Resultado:} $k^* = \mathbf{9}$, $y^* = 9^{0.5} = \mathbf{3.00}$.
+        \end{enumerate}
+      }
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \tarjeta{verdeAcento}{B. Capital y Consumo de Regla de Oro}{
+        \textbf{Enunciado:} $y = 2k^{0.5}$, $n = 0.02$, $\delta = 0.08$. Hallar $k_{\text{oro}}$ y $c_{\text{oro}}$.\\[4pt]
+        \textbf{Resolución paso a paso:}
+        \begin{enumerate}
+          \item Derivada: $f'(k) = k^{-0.5}$.
+          \item Regla de Oro: $k^{-0.5} = 0.10 \implies k^{0.5} = 10 \implies k_{\text{oro}} = \mathbf{100}$.
+          \item Producto: $y_{\text{oro}} = 2(10) = 20$.
+          \item Consumo: $c_{\text{oro}} = 20 - 0.10(100) = \mathbf{10.0}$.
+        \end{enumerate}
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{Si una economía ahorra por encima de la Regla de Oro ($k^* > k_{\text{oro}}$), es dinámicamente ineficiente.}
+\end{frame}
+
+% SLIDE 13: ENFERMEDAD HOLANDESA Y REGLA DE HARTWICK
+\begin{frame}{8. Enfermedad Holandesa y Sostenibilidad de Recursos}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \tarjeta{rojoAcento}{Enfermedad Holandesa (Corden--Neary)}{
+        Un auge minero sostenido opera mediante dos canales:
+        \begin{itemize}
+          \item \textbf{Efecto gasto:} mayor ingreso eleva demanda y precios de \textit{no transables}, apreciando el $TCR$.
+          \item \textbf{Efecto movimiento de recursos:} capital y trabajo migran hacia minería y servicios, contrayendo manufactura y agroindustria transable.
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \tarjeta{verdeAcento}{Regla de Hartwick y Calidad Institucional}{
+        \begin{itemize}
+          \item \textbf{Regla de Hartwick:} reinvertir la renta neta del recurso agotable en capital físico, humano y tecnológico preserva el consumo intergeneracional.
+          \item \textbf{Maldición de los recursos:} no es inevitable; depende de gobernanza fiscal, transparencia e inversión productiva (ej. Canon bien ejecutado).
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{Transformar riqueza del subsuelo en capital humano e infraestructura evita la maldición de los recursos.}
+\end{frame}
+
+% SLIDE 14: BALANZA DE PAGOS, BCRP Y REGLA FISCAL EN EL PERÚ
+\begin{frame}{9. Balanza de Pagos, BCRP y Política Fiscal en el Perú}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \tarjeta{azulPrincipal}{Balanza de Pagos ($\text{CC} + \text{CF} + \text{EO} = \Delta\text{RIN}$)}{
+        \begin{itemize}
+          \item \textbf{Balanza comercial:} exportaciones mineras superan el $60\%$ del total exportado.
+          \item \textbf{Renta de factores:} estructuralmente negativa por utilidades de la IED minera.
+          \item \textbf{RIN elevadas:} autoseguro ante choques externos, \textit{sudden stops} y dolarización parcial.
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \tarjeta{verdeAcento}{Anclas Institucionales Peruanas}{
+        \begin{itemize}
+          \item \textbf{BCRP autónomo:} metas explícitas de inflación (1\%--3\%) con tasa de referencia y flotación administrada; evita inconsistencia temporal.
+          \item \textbf{Regla Fiscal y FEF:} ahorra excedentes mineros transitorios en bonanza y evita financiar gasto corriente permanente con ingresos cíclicos.
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{Autonomía del BCRP, RIN sólidas y regla fiscal contracíclica sostienen la estabilidad macro peruana.}
+\end{frame}
+
+% SLIDE 15: SÍNTESIS Y CLAVES DE EXAMEN
+\begin{frame}{Síntesis y Claves de Examen — Módulo II}
+  \vspace{0.05cm}
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}
+      \tarjeta{azulPrincipal}{Fórmulas Imprescindibles}{
+        \begin{itemize}
+          \item $Y = C+I+G+X-M$.
+          \item $k_G = 1/[1-c(1-t)]$.
+          \item $TCR = e \cdot P^* / P$.
+          \item Solow: $sf(k^*)=(n+\delta)k^*$.
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \tarjeta{rojoAcento}{Trampas Frecuentes}{
+        \begin{itemize}
+          \item Invertir efectividad fiscal/monetaria en Mundell-Fleming.
+          \item Confundir $e$ nominal con $TCR$.
+          \item Creer que mayor ahorro eleva el crecimiento perpetuo en Solow.
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \tarjeta{verdeAcento}{Enfoque INGEMMET / Perú}{
+        \begin{itemize}
+          \item Boom del cobre $\Rightarrow$ superávit comercial y apreciación del sol.
+          \item Renta de factores negativa $\Rightarrow$ $PNB < PBI$.
+          \item FEF y Regla de Hartwick evitan política procíclica.
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \vspace{0.15cm}
+  \recuadroclave{
+    \small\textbf{Checklist de resolución:} (1) Identifica corto vs largo plazo, (2) verifica economía cerrada vs abierta y régimen cambiario, (3) chequea signos en identidades contables.
+  }
+  \mensajefinal{Conectar teoría macroeconómica con la realidad minero-exportadora peruana asegura el puntaje.}
+\end{frame}
+
+\end{document}

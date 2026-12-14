@@ -1,0 +1,511 @@
+\documentclass[aspectratio=169, 10pt]{beamer}
+\usepackage{backbone_beamer}
+
+% ==============================================================================
+% METADATOS DEL MÓDULO
+% ==============================================================================
+\title[Módulo VI: Estadística]{Módulo VI: Estadística}
+\subtitle{I PEU INGEMMET 2027 · Economía y Estadística}
+\author[I PEU INGEMMET · Economía]{BackBone Academy}
+\institute{Preparación Integral para Cursos de Extensión Universitaria}
+\date[2027]{2027}
+
+\begin{document}
+
+% ==============================================================================
+% SLIDE 1: PORTADA
+% ==============================================================================
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+% ==============================================================================
+% SLIDE 2: MAPA CONCEPTUAL
+% ==============================================================================
+\begin{frame}{Mapa Conceptual del Módulo VI}
+  \vspace{0.08cm}
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}
+      \tarjeta{azulPrincipal}{1. Descriptiva y Probabilidad}{
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item Tendencia central, dispersión, asimetría y curtosis.
+          \item Axiomas de Kolmogorov y probabilidad condicional.
+          \item Teorema de Bayes en exploración geológica.
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \tarjeta{naranjaAcento}{2. Distribuciones y Estimación}{
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item Binomial, Poisson, Normal, $t$, $\chi^2$ y $F$.
+          \item Distribuciones muestrales y Teorema del Límite Central.
+          \item Insesgamiento, eficiencia, consistencia y EMV.
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \tarjeta{verdeAcento}{3. Inferencia y Datos Mineros}{
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item Intervalos de confianza y tamaño muestral.
+          \item Errores Tipo I ($\alpha$), Tipo II ($\beta$), potencia y $p$-valor.
+          \item ANOVA, pruebas no paramétricas y leyes minerales.
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+
+  \vspace{0.22cm}
+  \recuadroclave{
+    \small\textbf{Idea fuerza:} La inferencia estadística permite cuantificar incertidumbre en leyes minerales, reservas y recaudación a partir de muestras finitas.
+  }
+  \mensajefinal{Dominar distribuciones muestrales y pruebas de hipótesis asegura rigor en el análisis geoeconómico.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 3: ESTADÍSTICA DESCRIPTIVA, ASIMETRÍA Y CURTOSIS
+% ==============================================================================
+\begin{frame}{1. Estadística Descriptiva: Posición, Dispersión y Forma}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.72]
+        \draw[->, thick, aceroAcento] (0,0) -- (6.3,0) node[right, font=\scriptsize] {Ley (\%)};
+        \draw[->, thick, aceroAcento] (0,0) -- (0,4.0) node[above, font=\scriptsize] {$f(x)$};
+        \draw[azulPrincipal, very thick, smooth]
+          plot coordinates {(0.15,0.05) (0.55,1.35) (1.10,3.20) (1.65,3.35) (2.30,2.45) (3.10,1.45) (4.00,0.75) (5.00,0.32) (6.00,0.10)};
+        \fill[azulPrincipal!14, smooth]
+          (0.15,0.05) -- plot coordinates {(0.15,0.05) (0.55,1.35) (1.10,3.20) (1.65,3.35) (2.30,2.45) (3.10,1.45) (4.00,0.75) (5.00,0.32) (6.00,0.10)} -- (6.00,0) -- (0.15,0) -- cycle;
+        \draw[verdeAcento, dashed, thick] (1.45,0) -- (1.45,3.42) node[above, font=\scriptsize\bfseries] {Mo};
+        \draw[naranjaAcento, dashed, thick] (2.05,0) -- (2.05,2.85) node[above, font=\scriptsize\bfseries] {Me};
+        \draw[rojoAcento, dashed, thick] (2.75,0) -- (2.75,1.90) node[above, font=\scriptsize\bfseries] {$\bar{X}$};
+        \node[font=\scriptsize, text=rojoAcento, align=center] at (4.75,1.75) {Asimetría positiva\\($\text{Mo} < \text{Me} < \bar{X}$)\\típica en leyes minerales};
+        \draw[->, rojoAcento, thin] (4.30,1.20) -- (3.85,0.88);
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \indicador{Coeficiente de Variación (adimensional)}{azulPrincipal}{$CV = \frac{s}{\bar{x}} \times 100\%$}
+      \indicador{Asimetría ($g_1$) y Exceso de Curtosis ($g_2$)}{naranjaAcento}{\large $g_1 = \frac{m_3}{s^3},\;\; g_2 = \frac{m_4}{s^4} - 3$}
+      {\footnotesize
+        $\bullet$ \textbf{Robustos a atípicos:} mediana ($Me$) y rango intercuartílico ($RIC = Q_3 - Q_1$).\\[3pt]
+        $\bullet$ \textbf{Curtosis:} $g_2 > 0$ leptocúrtica (colas pesadas); $g_2 = 0$ mesocúrtica; $g_2 < 0$ platicúrtica.\\[3pt]
+        $\bullet$ \textbf{Minería:} el \textit{nugget effect} sesga $\bar{X}$ hacia arriba; $Me$ refleja mejor la ley típica.
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{Ante sesgo positivo y valores extremos, la mediana y el RIC son más robustos que la media.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 4: EJERCICIO RESUELTO 1 (DESCRIPTIVA Y CV EN MINERÍA)
+% ==============================================================================
+\begin{frame}{Ejercicio Resuelto 1: Varianza Muestral y Coeficiente de Variación}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \tarjeta{azulPrincipal}{Enunciado A: Leyes de Cobre (\% Cu)}{
+        Cinco testigos reportan: $0.6,\; 0.8,\; 1.0,\; 1.2,\; 1.4$. Calcule $\bar{x}$, $s^2$ y $s$.\\[4pt]
+        \textbf{Paso 1 (Media):} $\bar{x} = \dfrac{0.6+0.8+1.0+1.2+1.4}{5} = \mathbf{1.0\%}$.\\[4pt]
+        \textbf{Paso 2 (Desviaciones al cuadrado):}
+        $(-0.4)^2+(-0.2)^2+0^2+0.2^2+0.4^2 = 0.40$.\\[4pt]
+        \textbf{Paso 3 (Varianza insesgada, $n-1=4$):}
+        $s^2 = \dfrac{0.40}{4} = \mathbf{0.10} \;\Rightarrow\; s = \sqrt{0.10} \approx \mathbf{0.316\%}$.
+      }
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \tarjeta{verdeAcento}{Enunciado B: Comparar Oro vs Cobre}{
+        Un proyecto polimetálico registra:\\
+        $\bullet$ Oro: $\bar{x}_{\text{Au}} = 4.0$ g/t, $s_{\text{Au}} = 1.2$ g/t.\\
+        $\bullet$ Cobre: $\bar{x}_{\text{Cu}} = 0.8\%$, $s_{\text{Cu}} = 0.16\%$.\\[4pt]
+        \textbf{Cálculo adimensional ($CV = s/\bar{x}$):}
+        \[
+          CV_{\text{Au}} = \frac{1.2}{4.0} = \mathbf{30\%} \quad > \quad CV_{\text{Cu}} = \frac{0.16}{0.8} = \mathbf{20\%}
+        \]
+        \textbf{Conclusión:} el oro presenta mayor dispersión relativa pese a tener distintas unidades.
+      }
+    \end{column}
+  \end{columns}
+  \vspace{0.12cm}
+  \recuadroclave{
+    \footnotesize\textbf{Atención en examen:} Dividir la suma de cuadrados entre $n$ (en vez de $n-1$) subestima $\sigma^2$ y produce un estimador sesgado.
+  }
+  \mensajefinal{Use $s^2$ con denominador $n-1$ para estimación insesgada y $CV$ para comparar escalas distintas.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 5: PROBABILIDAD: AXIOMAS, CONDICIONAL E INDEPENDENCIA
+% ==============================================================================
+\begin{frame}{2. Probabilidad: Axiomas, Condicional e Independencia}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \tarjeta{azulPrincipal}{Reglas Fundamentales de Kolmogorov}{
+        \begin{itemize}\setlength{\itemsep}{3pt}
+          \item $0 \le P(A) \le 1$, $P(\Omega)=1$, $P(A^c)=1-P(A)$.
+          \item \textbf{Adición:} $P(A\cup B)=P(A)+P(B)-P(A\cap B)$.
+          \item \textbf{Condicional:} $P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}$, si $P(B)>0$.
+          \item \textbf{Multiplicación:} $P(A\cap B)=P(A\mid B)P(B)$.
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \tarjeta{rojoAcento}{Trampa Clásica: Excluyentes vs Independientes}{
+        Sean $P(A)>0$ y $P(B)>0$:
+        \begin{itemize}\setlength{\itemsep}{3pt}
+          \item \textbf{Mutuamente excluyentes:} $P(A\cap B)=0$.
+          \item \textbf{Independientes:} $P(A\cap B)=P(A)P(B)>0$.
+          \item \textbf{Conclusión:} dos eventos positivos excluyentes \textbf{nunca} son independientes.
+        \end{itemize}
+      }
+      \vspace{0.08cm}
+      \recuadroclave{
+        \scriptsize\textbf{Ejemplo:} Si $P(A)=0.50$, $P(B)=0.40$ y $P(A\cup B)=0.70$, entonces $P(A\cap B)=0.20$ y $P(A\mid B)=0.20/0.40=\mathbf{0.50}$ (son independientes).
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{Verifique siempre si $P(A\cap B)=P(A)P(B)$ antes de asumir independencia entre eventos.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 6: TEOREMA DE BAYES EN EXPLORACIÓN GEOLÓGICA
+% ==============================================================================
+\begin{frame}{3. Teorema de Bayes en Exploración Geológica}
+  \begin{columns}[T]
+    \begin{column}{0.47\textwidth}
+      \tarjeta{verdeAcento}{Fórmula de Bayes}{
+        \[
+          P(A_i \mid B) = \frac{P(B \mid A_i)\,P(A_i)}{\sum_{j=1}^{k} P(B \mid A_j)\,P(A_j)}
+        \]
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item $P(A_i)$: probabilidad previa (\textit{prior}).
+          \item $P(B\mid A_i)$: verosimilitud de la evidencia.
+          \item Denominador: $P(B)$ por probabilidad total.
+        \end{itemize}
+      }
+      \vspace{0.08cm}
+      \recuadroclave{
+        \scriptsize $P(Y\mid +) = \dfrac{0.90(0.10)}{0.90(0.10)+0.15(0.90)} = \dfrac{0.09}{0.225} = \mathbf{40\%}$
+      }
+    \end{column}
+    \begin{column}{0.50\textwidth}
+      \centering
+      \textbf{\footnotesize Árbol de Probabilidades (Prospecto INGEMMET)}\\[4pt]
+      \begin{tikzpicture}[scale=0.76,
+        nodo/.style={rectangle, rounded corners=2pt, draw=azulPrincipal, fill=azulClaroFondo, font=\scriptsize, inner sep=3pt, align=center},
+        hoja/.style={rectangle, rounded corners=2pt, draw=aceroAcento, fill=white, font=\scriptsize, inner sep=2.5pt, align=center}
+      ]
+        \node[nodo] (root) at (0,1.6) {Prospecto\\minero};
+        \node[nodo, draw=verdeAcento] (y) at (2.3,2.6) {Yacimiento ($Y$)\\$P(Y)=0.10$};
+        \node[nodo, draw=rojoAcento] (ny) at (2.3,0.6) {Estéril ($Y^c$)\\$P(Y^c)=0.90$};
+        \node[hoja] (yp) at (5.1,3.2) {Anomalía $+$\\$P(+\mid Y)=0.90$};
+        \node[hoja] (yn) at (5.1,2.0) {Anomalía $-$\\$P(-\mid Y)=0.10$};
+        \node[hoja] (nyp) at (5.1,1.2) {Falso $+$\\$P(+\mid Y^c)=0.15$};
+        \node[hoja] (nyn) at (5.1,0.0) {Anomalía $-$\\$P(-\mid Y^c)=0.85$};
+        \draw[->, thick, verdeAcento] (root) -- (y);
+        \draw[->, thick, rojoAcento] (root) -- (ny);
+        \draw[->, aceroAcento] (y) -- (yp);
+        \draw[->, aceroAcento] (y) -- (yn);
+        \draw[->, aceroAcento] (ny) -- (nyp);
+        \draw[->, aceroAcento] (ny) -- (nyn);
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+  \mensajefinal{Con probabilidad previa baja, Bayes evita la falacia de tasa base frente a falsos positivos.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 7: VARIABLES ALEATORIAS Y DISTRIBUCIONES CLAVE
+% ==============================================================================
+\begin{frame}{4. Variables Aleatorias y Distribuciones de Probabilidad}
+  \centering
+  {\scriptsize
+  \begin{tabular}{llllp{4.8cm}}
+    \toprule
+    \textbf{Distribución} & \textbf{Tipo} & \textbf{Media $E[X]$} & \textbf{Varianza $\text{Var}(X)$} & \textbf{Uso típico en Economía / Minería} \\
+    \midrule
+    Binomial $B(n,p)$ & Discreta & $np$ & $np(1-p)$ & Nº de sondajes positivos en $n$ perforaciones. \\
+    Poisson $\text{Pois}(\lambda)$ & Discreta & $\lambda$ & $\lambda$ & Conteo de eventos raros (fallas, petitorios/hora). \\
+    Normal $\mathcal{N}(\mu,\sigma^2)$ & Continua & $\mu$ & $\sigma^2$ & Errores de medición, rendimientos, límite TLC. \\
+    $t$-Student $t_{\nu}$ & Continua & $0$ ($\nu>1$) & $\frac{\nu}{\nu-2}$ ($\nu>2$) & Inferencia de $\mu$ con $\sigma$ desconocida; colas pesadas. \\
+    Chi-cuadrado $\chi^2_{\nu}$ & Continua & $\nu$ & $2\nu$ & Inferencia de $\sigma^2$, bondad de ajuste e independencia. \\
+    Fisher $F_{\nu_1,\nu_2}$ & Continua & $\frac{\nu_2}{\nu_2-2}$ & Dep. $\nu_1,\nu_2$ & Razón de varianzas, ANOVA y significancia conjunta. \\
+    \bottomrule
+  \end{tabular}
+  }
+  \vspace{0.12cm}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \tarjeta{azulPrincipal}{Esperanza y Varianza Lineal}{
+        $E[aX+b] = aE[X]+b$, \quad $\text{Var}(aX+b)=a^2\text{Var}(X)$.\\
+        $\text{Var}(X\pm Y)=\text{Var}(X)+\text{Var}(Y)\pm 2\text{Cov}(X,Y)$.
+      }
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \tarjeta{naranjaAcento}{Relaciones Clave}{
+        Si $Z\sim\mathcal{N}(0,1)$, entonces $Z^2\sim\chi^2_1$.\\
+        Si $Z\perp V$ con $V\sim\chi^2_\nu$, entonces $Z/\sqrt{V/\nu}\sim t_\nu$ y $t_\nu^2 \sim F_{1,\nu}$.
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{Identificar el soporte y los parámetros de cada distribución determina el estadístico correcto.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 8: EJERCICIO RESUELTO 2 (BINOMIAL, POISSON Y COVARIANZA)
+% ==============================================================================
+\begin{frame}{Ejercicio Resuelto 2: Binomial, Poisson y Combinaciones Lineales}
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}
+      \tarjeta{azulPrincipal}{1. Sondajes (Binomial)}{
+        $n=4$ perforaciones independientes con $p=0.25$. ¿$P(X=2)$?\\[4pt]
+        $P(X=2)=\binom{4}{2}(0.25)^2(0.75)^2$\\[3pt]
+        $=6\times 0.0625\times 0.5625$\\[3pt]
+        $=\dfrac{27}{128} \approx \mathbf{0.2109}$.
+      }
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \tarjeta{naranjaAcento}{2. Petitorios (Poisson)}{
+        Ingresan $\lambda=2$ petitorios/hora. ¿$P(X\ge 1)$? ($e^{-2}\approx 0.1353$).\\[4pt]
+        $P(X\ge 1) = 1 - P(X=0)$\\[3pt]
+        $= 1 - \dfrac{e^{-2} 2^0}{0!} = 1 - 0.1353$\\[3pt]
+        $= \mathbf{0.8647}$ (86.47\%).
+      }
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \tarjeta{verdeAcento}{3. Portafolio Minero}{
+        $\text{Var}(X)=4$, $\text{Var}(Y)=9$, $\text{Cov}(X,Y)=2$. ¿$\text{Var}(2X-Y)$?\\[4pt]
+        $= 2^2(4) + (-1)^2(9)$\\
+        $\quad + 2(2)(-1)(2)$\\[3pt]
+        $= 16 + 9 - 8 = \mathbf{17}$.
+      }
+    \end{column}
+  \end{columns}
+  \vspace{0.18cm}
+  \recuadroclave{
+    \footnotesize\textbf{Clave rápida:} En Binomial nunca olvide el combinatorio $\binom{n}{k}$; en Poisson para ``al menos uno'' use siempre el complemento $1 - e^{-\lambda}$.
+  }
+  \mensajefinal{Las reglas de conteo discreto y varianza de combinaciones lineales aparecen recurrentemente en exámenes.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 9: DISTRIBUCIONES MUESTRALES Y TEOREMA DEL LÍMITE CENTRAL
+% ==============================================================================
+\begin{frame}{5. Distribuciones Muestrales y Teorema del Límite Central}
+  \begin{columns}[T]
+    \begin{column}{0.51\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.78]
+        \draw[->, thick, aceroAcento] (0,0) -- (6.3,0) node[right, font=\scriptsize] {$\bar{X}$};
+        \draw[->, thick, aceroAcento] (0,0) -- (0,3.9) node[above, font=\scriptsize] {Densidad};
+        \draw[naranjaAcento, thick, dashed, smooth]
+          plot coordinates {(0.3,0.1) (0.9,1.2) (1.6,1.65) (2.5,1.35) (3.5,0.85) (4.7,0.40) (5.7,0.12)};
+        \draw[azulPrincipal, thick, smooth]
+          plot coordinates {(0.7,0.05) (1.5,0.55) (2.3,1.75) (3.0,2.35) (3.7,1.70) (4.5,0.60) (5.3,0.08)};
+        \draw[verdeAcento, very thick, smooth]
+          plot coordinates {(1.7,0.04) (2.2,0.55) (2.6,2.15) (3.0,3.45) (3.4,2.15) (3.8,0.55) (4.3,0.04)};
+        \draw[aceroAcento, dotted, thick] (3.0,0) -- (3.0,3.7) node[above, font=\scriptsize\bfseries] {$\mu$};
+        \node[font=\scriptsize, text=naranjaAcento, right] at (3.9,3.3) {- - Población ($n=1$)};
+        \node[font=\scriptsize, text=azulPrincipal, right] at (3.9,2.8) {--- $\bar{X}$ con $n=10$};
+        \node[font=\scriptsize, text=verdeAcento, right] at (3.9,2.3) {\textbf{--- $\bar{X}$ con $n=40$}};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \indicador{Error Estándar de la Media}{azulPrincipal}{$EE(\bar{X}) = \frac{\sigma}{\sqrt{n}}$}
+      \indicador{Teorema del Límite Central (TLC)}{verdeAcento}{\large $\frac{\bar{X}-\mu}{\sigma/\sqrt{n}} \xrightarrow{d} \mathcal{N}(0,1)$}
+      {\footnotesize
+        $\bullet$ Válido para cualquier población con $\mu$ y $\sigma^2<\infty$ si $n$ es grande ($n\ge 30$).\\[3pt]
+        $\bullet$ Proporciones: $\hat{p}\approx \mathcal{N}\!\left(p,\;\frac{p(1-p)}{n}\right)$.\\[3pt]
+        $\bullet$ Varianza normal: $\frac{(n-1)S^2}{\sigma^2}\sim \chi^2_{n-1}$.\\[3pt]
+        $\bullet$ Cuadruplicar $n$ reduce a la mitad el error estándar.
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{El TLC garantiza normalidad asintótica de $\bar{X}$ y reducción de su dispersión proporcional a $1/\sqrt{n}$.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 10: ESTIMACIÓN PUNTUAL Y MÁXIMA VEROSIMILITUD
+% ==============================================================================
+\begin{frame}{6. Estimación Puntual: Propiedades y Máxima Verosimilitud}
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}
+      \tarjeta{azulPrincipal}{Insesgamiento y ECM}{
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item \textbf{Insesgado:} $E[\hat{\theta}]=\theta$.
+          \item \textbf{ECM:} $\text{Var}(\hat{\theta}) + [\text{Sesgo}(\hat{\theta})]^2$.
+          \item Un estimador ligeramente sesgado puede tener menor ECM si reduce mucho la varianza.
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \tarjeta{naranjaAcento}{Eficiencia y Cramér-Rao}{
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item \textbf{Eficiencia relativa:} menor varianza entre insesgados.
+          \item \textbf{Cota Cramér-Rao:} límite inferior $\text{Var}(\hat{\theta}) \ge [I_n(\theta)]^{-1}$.
+          \item Alcanzarla define un estimador óptimo (UMVUE).
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \tarjeta{verdeAcento}{Consistencia y EMV}{
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item \textbf{Consistencia:} $\hat{\theta}_n \xrightarrow{p} \theta$ al crecer $n$.
+          \item \textbf{EMV:} maximiza $\ell(\theta)=\sum \ln f(x_i;\theta)$.
+          \item Asintóticamente normal, consistente, eficiente e invariante.
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \vspace{0.18cm}
+  \recuadroclave{
+    \footnotesize\textbf{Distinción clave:} El insesgamiento es propiedad de \textbf{muestra finita}; la consistencia es propiedad \textbf{asintótica} ($n\to\infty$). El EMV de $\sigma^2$ ($\div n$) es sesgado en muestras finitas pero consistente.
+  }
+  \mensajefinal{Un estimador consistente no requiere ser insesgado en muestras finitas si su sesgo y varianza tienden a cero.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 11: INTERVALOS DE CONFIANZA Y TAMAÑO MUESTRAL (CON EJERCICIO)
+% ==============================================================================
+\begin{frame}{7. Intervalos de Confianza y Tamaño Muestral (Ejercicio)}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \tarjeta{azulPrincipal}{Fórmulas Clave}{
+        \begin{itemize}\setlength{\itemsep}{3pt}
+          \item \textbf{$\mu$ ($\sigma$ conocida):} $\bar{x} \pm z_{\alpha/2}\dfrac{\sigma}{\sqrt{n}}$.
+          \item \textbf{$\mu$ ($\sigma$ desc., normal):} $\bar{x} \pm t_{\alpha/2,\,n-1}\dfrac{s}{\sqrt{n}}$.
+          \item \textbf{Proporción $p$:} $\hat{p} \pm z_{\alpha/2}\sqrt{\dfrac{\hat{p}(1-\hat{p})}{n}}$.
+          \item \textbf{Tamaño muestral:} $n \ge \left(\dfrac{z_{\alpha/2}\sigma}{E}\right)^2$.
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \tarjeta{verdeAcento}{Ejercicio Resuelto: Ley de Zinc y Catastro}{
+        \textbf{A. IC 95\%:} $\bar{x}=2.50\%$, $\sigma=0.40\%$, $n=64$, $z=1.96$.\\[2pt]
+        $EE = 0.40/\sqrt{64} = 0.05\% \;\Rightarrow\; ME = 1.96(0.05) = 0.098\%$.\\
+        $IC_{95\%} = \mathbf{[2.402\%,\; 2.598\%]}$.\\[5pt]
+        \textbf{B. $n$ conservador ($p=0.5$, $E=0.05$, 95\%):}
+        \[
+          n \ge \frac{1.96^2 \times 0.25}{0.05^2} = 384.16 \;\Rightarrow\; \mathbf{n = 385}.
+        \]
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{Un IC al 95\% significa que el 95\% de muestras repetidas generan intervalos que cubren el parámetro fijo.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 12: PRUEBAS DE HIPÓTESIS, ERRORES TIPO I/II Y POTENCIA
+% ==============================================================================
+\begin{frame}{8. Pruebas de Hipótesis, Errores, Potencia y $p$-valor}
+  \begin{columns}[T]
+    \begin{column}{0.51\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.72]
+        \draw[->, thick, aceroAcento] (-3.1,0) -- (3.3,0) node[right, font=\scriptsize] {$Z$};
+        \draw[->, thick, aceroAcento] (0,0) -- (0,2.9) node[above, font=\scriptsize] {$f(z)$};
+        \fill[rojoAcento!35] (1.65,0) -- plot[domain=1.65:3.0, samples=30] (\x, {2.5*exp(-0.5*\x*\x)}) -- (3.0,0) -- cycle;
+        \draw[azulPrincipal, very thick] plot[domain=-2.9:3.0, samples=80] (\x, {2.5*exp(-0.5*\x*\x)});
+        \draw[rojoAcento, dashed, thick] (1.65,0) -- (1.65,1.20);
+        \node[font=\scriptsize, below] at (1.65,0) {$z_{\alpha}$};
+        \node[font=\scriptsize\bfseries, text=rojoAcento] at (2.45,0.68) {Rechazo ($\alpha$)};
+        \node[font=\scriptsize, text=azulPrincipal] at (-1.1,1.95) {No rechazo $H_0$};
+        \node[font=\scriptsize, text=verdeAcento, align=center] at (-1.75,0.70) {Regla: si $p<\alpha$\\$\Rightarrow$ rechazar $H_0$};
+      \end{tikzpicture}
+      \vspace{0.05cm}
+      {\scriptsize
+      \begin{tabular}{lcc}
+        \toprule
+        \textbf{Decisión} & \textbf{$H_0$ Verdadera} & \textbf{$H_0$ Falsa} \\
+        \midrule
+        No rechazar $H_0$ & Correcto ($1-\alpha$) & Error Tipo II ($\beta$) \\
+        Rechazar $H_0$ & Error Tipo I ($\alpha$) & \textbf{Potencia ($1-\beta$)} \\
+        \bottomrule
+      \end{tabular}
+      }
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \tarjeta{azulPrincipal}{Contexto Minero de Errores}{
+        Si $H_0$: ``yacimiento no alcanza ley de corte'':
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item \textbf{Error Tipo I ($\alpha$):} invertir en un yacimiento estéril (falso positivo).
+          \item \textbf{Error Tipo II ($\beta$):} descartar un yacimiento rentable (falso negativo).
+          \item \textbf{$p$-valor:} $P(\text{dato extremo}\mid H_0)$, \textbf{no} es $P(H_0\text{ verdadera})$.
+          \item \textbf{Elevar potencia:} aumentar $n$ reduce $\beta$ sin subir $\alpha$.
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{Reducir $\alpha$ eleva $\beta$ para $n$ fijo; aumentar $n$ reduce ambos errores y sube la potencia.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 13: ANOVA Y PRUEBAS NO PARAMÉTRICAS (CON EJERCICIO)
+% ==============================================================================
+\begin{frame}{9. ANOVA de un Factor y Pruebas No Paramétricas}
+  \begin{columns}[T]
+    \begin{column}{0.53\textwidth}
+      {\scriptsize\setlength{\tabcolsep}{4pt}
+      \begin{tabular}{lll}
+        \toprule
+        \textbf{Escenario} & \textbf{Paramétrica} & \textbf{No Paramétrica} \\
+        \midrule
+        2 grupos indep. & Prueba $t$ indep. & \textbf{Mann-Whitney U} \\
+        2 muestras pareadas & Prueba $t$ pareada & \textbf{Wilcoxon} (signos) \\
+        $k\ge 3$ grupos indep. & \textbf{ANOVA ($F$)} & \textbf{Kruskal-Wallis} \\
+        2 var. categóricas & --- & \textbf{Chi-cuadrado ($\chi^2$)} \\
+        \bottomrule
+      \end{tabular}
+      }
+      \vspace{0.12cm}
+      \tarjeta{azulPrincipal}{¿Por qué ANOVA y no múltiples pruebas $t$?}{
+        Ejecutar varias pruebas $t$ pareadas infla la probabilidad global de error Tipo I; ANOVA contrasta $H_0:\mu_1=\dots=\mu_k$ en un solo paso bajo normalidad, independencia y homocedasticidad.
+      }
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \tarjeta{verdeAcento}{Ejercicio Resuelto: ANOVA en 4 Zonas}{
+        $k=4$ zonas, $N=24$ muestras, $SCE=36$, $SCD=80$.\\[4pt]
+        \textbf{1. Grados de libertad:}
+        $gl_1 = k-1 = 3$, \quad $gl_2 = N-k = 20$.\\[4pt]
+        \textbf{2. Cuadrados medios:}
+        $CME = 36/3 = 12$, \quad $CMD = 80/20 = 4$.\\[4pt]
+        \textbf{3. Estadístico $F$:}
+        \[
+          F = \frac{CME}{CMD} = \frac{12}{4} = \mathbf{3.00} \;\sim F_{3,20}.
+        \]
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{Cuando fallan normalidad u homocedasticidad en muestras sesgadas, use pruebas no paramétricas.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 14: SÍNTESIS Y CLAVES DE EXAMEN
+% ==============================================================================
+\begin{frame}{Síntesis y Claves de Examen (Módulo VI)}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \tarjeta{rojoAcento}{Trampas Frecuentes en Exámenes}{
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item Confundir \textbf{excluyentes} ($P(A\cap B)=0$) con \textbf{independientes} ($P(A\cap B)=P(A)P(B)$).
+          \item Interpretar el \textbf{$p$-valor} como $P(H_0\text{ cierta})$: es $P(\text{dato extremo}\mid H_0)$.
+          \item Usar $\div n$ en vez de $\div (n-1)$ al estimar $\sigma^2$.
+          \item Ignorar correlación espacial en sondajes (estrecha artificialmente los IC).
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \tarjeta{verdeAcento}{Reglas de Oro para Resolver Rápido}{
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item \textbf{Leyes sesgadas:} use mediana, $RIC$, logaritmo o pruebas no paramétricas.
+          \item \textbf{$n<30$ y $\sigma$ desc.:} use $t_{n-1}$ si la población es normal.
+          \item \textbf{Escalas distintas} (g/t vs \%): compare vía $CV = s/\bar{x}$.
+          \item \textbf{Precisión doble ($E/2$):} requiere $4\times$ el tamaño muestral $n$.
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \vspace{0.10cm}
+  \recuadroclave{
+    \footnotesize\textbf{Control rápido:} \quad $F = t^2$ (1 g.l. num.), \quad $\text{ECM}(\hat{\theta}) = \text{Var}(\hat{\theta}) + [\text{Sesgo}(\hat{\theta})]^2$, \quad $\text{Potencia} = 1 - \beta$.
+  }
+  \mensajefinal{Verifique siempre normalidad, independencia y $\sigma$ antes de elegir el estadístico de prueba.}
+\end{frame}
+
+\end{document}

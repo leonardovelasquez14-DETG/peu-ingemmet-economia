@@ -1,0 +1,53 @@
+\newpage
+\section*{Solucionario completo}
+
+\sol{1}{B}{La mediana y el rango intercuartílico dependen únicamente de la posición central y de los cuartiles, por lo que resisten valores extremos que distorsionan la media, la varianza y el rango total.}
+\sol{2}{A}{El coeficiente de variación es una medida adimensional al dividir la desviación estándar entre la media, permitiendo comparar la variabilidad relativa de variables con escalas o unidades distintas.}
+\sol{3}{C}{En una distribución unimodal sesgada a la derecha, los valores altos de la cola derecha arrastran la media por encima de la mediana, quedando $\text{Mo} < \text{Me} < \bar{X}$.}
+\sol{4}{D}{Un exceso de curtosis $g_2 > 0$ define una distribución leptocúrtica, que presenta colas más pesadas y mayor concentración de valores extremos respecto a la distribución Normal ($g_2 = 0$).}
+\sol{5}{B}{Si $A$ y $B$ son mutuamente excluyentes, $P(A \cap B) = 0$. Como $P(A)P(B) > 0$, es imposible que $P(A \cap B) = P(A)P(B)$; por lo tanto, son dependientes.}
+\sol{6}{A}{Por definición de probabilidad condicional, $P(A \mid B) = P(A \cap B)/P(B)$, de donde se obtiene directamente $P(A \cap B) = P(A \mid B)P(B)$.}
+\sol{7}{C}{Por el teorema de la probabilidad total, $\sum_j P(B \mid A_j)P(A_j) = P(B)$, actuando como constante de normalización para que las probabilidades posteriores sumen $1$.}
+\sol{8}{D}{La esperanza es un operador lineal ($E[aX+b]=aE[X]+b$), mientras que la varianza es invariante ante traslaciones y escala cuadráticamente ($\text{Var}(aX+b)=a^2\text{Var}(X)$).}
+\sol{9}{B}{Al expandir $\text{Var}(X - Y) = \text{Var}(X + (-1)Y) = \text{Var}(X) + (-1)^2\text{Var}(Y) + 2(1)(-1)\text{Cov}(X,Y) = \text{Var}(X) + \text{Var}(Y) - 2\text{Cov}(X,Y)$.}
+\sol{10}{A}{La distribución Binomial exige $n$ ensayos de Bernoulli independientes, cada uno con solo dos resultados (éxito/fracaso) y probabilidad de éxito $p$ constante.}
+\sol{11}{C}{En la distribución $\text{Poisson}(\lambda)$, se cumple $E[X] = \text{Var}(X) = \lambda$, y su soporte son todos los enteros no negativos $\{0, 1, 2, \dots\}$.}
+\sol{12}{D}{Restar $\mu$ centra la variable en $0$ y dividir por $\sigma$ escala su varianza a $1$, obteniéndose $Z \sim \mathcal{N}(0, 1)$.}
+\sol{13}{B}{La distribución $t_\nu$ es simétrica en torno a $0$, tiene varianza $\nu/(\nu - 2) > 1$ (colas más pesadas para reflejar la estimación de $\sigma$) y converge a $\mathcal{N}(0, 1)$ cuando $\nu \to \infty$.}
+\sol{14}{A}{Bajo normalidad poblacional, el teorema de Cochran establece que $(n-1)S^2/\sigma^2 \sim \chi^2_{n-1}$, base para intervalos y pruebas sobre $\sigma^2$.}
+\sol{15}{C}{Si $U \sim \chi^2_{\nu_1}$ y $V \sim \chi^2_{\nu_2}$ son independientes, entonces $(U/\nu_1)/(V/\nu_2) \sim F_{\nu_1, \nu_2}$.}
+\sol{16}{D}{El TLC garantiza que la distribución muestral de la media estandarizada converge en distribución a la Normal estándar a medida que $n$ tiende a infinito, sin requerir normalidad de la población.}
+\sol{17}{B}{Al descomponer $E[(\hat{\theta}-\theta)^2]$ sumando y restando $E[\hat{\theta}]$, se obtiene $\text{ECM}(\hat{\theta}) = \text{Var}(\hat{\theta}) + [E(\hat{\theta}) - \theta]^2$.}
+\sol{18}{A}{La cota de Cramér-Rao fija el límite inferior para la varianza de todo estimador insesgado bajo condiciones de regularidad; alcanzarla garantiza eficiencia óptima (UMVUE).}
+\sol{19}{C}{El insesgamiento ($E[\hat{\theta}]=\theta$) es una propiedad de muestra finita, mientras que la consistencia ($\hat{\theta}_n \xrightarrow{p} \theta$) es asintótica; un estimador puede ser sesgado en muestras finitas y aun así consistente.}
+\sol{20}{D}{Aunque el EMV puede presentar sesgo en muestras finitas (como $\hat{\sigma}^2_{\text{EMV}}$ con divisor $n$), asintóticamente es consistente, normal, eficiente y satisface invarianza: $\widehat{g(\theta)}_{\text{EMV}} = g(\hat{\theta}_{\text{EMV}})$.}
+\sol{21}{C}{En el enfoque frecuentista, $\mu$ es una constante fija y el intervalo es el objeto aleatorio: el nivel de confianza del 95\% describe la tasa de cobertura del procedimiento en muestras repetidas.}
+\sol{22}{B}{El $p$-valor es el menor nivel de significancia $\alpha$ al cual se rechazaría $H_0$: equivale a $P(\text{dato tan o más extremo} \mid H_0\text{ verdadera})$, nunca a $P(H_0\text{ verdadera})$.}
+\sol{23}{A}{La media es $(0.6+0.8+1.0+1.2+1.4)/5 = 1.0\%$. La suma de desviaciones al cuadrado es $(-0.4)^2+(-0.2)^2+0^2+0.2^2+0.4^2 = 0.40$. Dividiendo entre $n-1=4$, $s^2 = 0.40/4 = 0.10$ y $s = \sqrt{0.10} \approx 0.316\%$.}
+\sol{24}{B}{$CV_{\text{Au}} = (1.2 / 4.0) \times 100\% = 30\%$ y $CV_{\text{Cu}} = (0.16 / 0.8) \times 100\% = 20\%$. En términos relativos, el oro exhibe mayor variabilidad.}
+\sol{25}{C}{Por la regla de la adición, $P(A \cap B) = P(A) + P(B) - P(A \cup B) = 0.50 + 0.40 - 0.70 = 0.20$. Luego, $P(A \mid B) = P(A \cap B)/P(B) = 0.20 / 0.40 = 0.50$.}
+\sol{26}{D}{Por Bayes: $P(Y \mid +) = \frac{0.80(0.20)}{0.80(0.20) + 0.10(0.80)} = \frac{0.16}{0.16 + 0.08} = \frac{0.16}{0.24} = \frac{2}{3} \approx 66.7\%$.}
+\sol{27}{A}{$P(X = 2) = \binom{4}{2}(0.25)^2(0.75)^2 = 6 \times 0.0625 \times 0.5625 = 6 \times \frac{9}{256} = \frac{27}{128} \approx 0.2109$.}
+\sol{28}{B}{Para $X \sim \text{Poisson}(2)$, $P(X \ge 1) = 1 - P(X = 0) = 1 - \frac{e^{-2} 2^0}{0!} = 1 - 0.1353 = 0.8647$.}
+\sol{29}{C}{$\text{Var}(2X - Y) = 4\text{Var}(X) + \text{Var}(Y) - 4\text{Cov}(X,Y) = 4(4) + 9 - 4(2) = 16 + 9 - 8 = 17$.}
+\sol{30}{D}{El error estándar es $EE(\bar{X}) = \sigma/\sqrt{n} = 0.30/\sqrt{36} = 0.05\%$. El puntaje estandarizado es $Z = (1.30 - 1.20)/0.05 = 2.0$, cuya probabilidad de cola derecha es $P(Z > 2.0) \approx 0.0228$.}
+\sol{31}{A}{El error estándar es $0.40 / \sqrt{64} = 0.05\%$. El margen de error al 95\% es $1.96 \times 0.05 = 0.098\%$, generando $[2.50 - 0.098,\; 2.50 + 0.098] = [2.402\%,\; 2.598\%]$.}
+\sol{32}{B}{La fórmula es $n \ge (z_{\alpha/2}\sigma / E)^2 = (1.96 \times 0.50 / 0.10)^2 = (9.8)^2 = 96.04$. Redondeando al entero superior para garantizar el margen de error, se requieren $n = 97$.}
+\sol{33}{C}{Sin información previa se adopta el máximo de $p(1-p) = 0.25$ (en $p=0.5$). Así, $n \ge (1.96^2 \times 0.25) / 0.05^2 = 0.9604 / 0.0025 = 384.16 \Rightarrow n = 385$.}
+\sol{34}{D}{El error estándar muestral es $s/\sqrt{n} = 0.40/\sqrt{16} = 0.10$. Luego, $t = (1.45 - 1.25)/0.10 = 2.00$ con $\nu = n - 1 = 15$ grados de libertad.}
+\sol{35}{A}{Bajo $H_0: p = 0.50$, el error estándar es $\sqrt{0.50 \times 0.50 / 100} = 0.05$. Por tanto, $Z = (0.62 - 0.50) / 0.05 = 2.40$.}
+\sol{36}{B}{El estadístico de prueba para una varianza normal es $\chi^2 = (n-1)s^2/\sigma_0^2 = 20 \times 0.36 / 0.25 = 7.2 / 0.25 = 28.80$ con $20$ grados de libertad.}
+\sol{37}{C}{Los grados de libertad son $k - 1 = 3$ y $N - k = 20$. Así, $CME = 36/3 = 12$, $CMD = 80/20 = 4$, y el estadístico es $F = 12/4 = 3.00$.}
+\sol{38}{D}{En depósitos auríferos con efecto pepita y fuerte sesgo positivo, unos pocos valores muy altos inflan la media y la varianza; la mediana y el RIC describen con mayor fidelidad la distribución típica.}
+\sol{39}{A}{Con muestras pequeñas independientes ($n_1=12, n_2=14$) y fuerte asimetría que viola la normalidad, la prueba no paramétrica $U$ de Mann-Whitney (o suma de rangos de Wilcoxon) es la alternativa apropiada frente a la prueba $t$ independiente.}
+\sol{40}{B}{Al realizar múltiples comparaciones por pares con pruebas $t$ al nivel $\alpha$, la tasa de error Tipo I familiar aumenta por encima de $\alpha$; el ANOVA contrasta $H_0: \mu_1=\mu_2=\mu_3$ en una sola prueba controlando $\alpha$.}
+\sol{41}{C}{La prueba de Kruskal-Wallis generaliza Mann-Whitney a $k \ge 3$ grupos independientes utilizando rangos, siendo el sustituto no paramétrico estándar del ANOVA de un factor.}
+\sol{42}{A}{El conteo de eventos discretos (ingresos de petitorios) que ocurren de forma independiente a una tasa media constante en un intervalo continuo de tiempo se modela naturalmente con la distribución de Poisson.}
+\sol{43}{B}{El error Tipo I consiste en rechazar $H_0$ cuando es verdadera: en este caso, concluir que el depósito es rentable y autorizar inversión cuando en realidad su ley media no supera el punto de corte.}
+\sol{44}{C}{Para evaluar asociación entre dos variables cualitativas organizadas en una tabla de contingencia se utiliza la prueba $\chi^2$ de independencia comparando frecuencias observadas y esperadas.}
+\sol{45}{D}{Aumentar la confianza del 95\% al 99\% incrementa el factor crítico $z_{\alpha/2}$ ($1.96 \to 2.576$), elevando el margen de error y ensanchando el intervalo para lograr mayor cobertura.}
+\sol{46}{A}{Como $E = z_{\alpha/2}\sigma/\sqrt{n}$, para obtener $E/2$ se necesita $\sqrt{n'} = 2\sqrt{n}$, es decir, $n' = 4n$.}
+\sol{47}{B}{Al tratarse de mediciones repetidas sobre las mismas 15 muestras (datos pareados) con diferencias no normales, la prueba de rangos con signo de Wilcoxon es la alternativa no paramétrica a la prueba $t$ pareada.}
+\sol{48}{C}{Con correlación positiva entre observaciones, la varianza real de $\bar{X}$ incluye términos positivos de covarianza; usar $s^2/n$ subestima la incertidumbre, estrecha artificialmente los IC e infla el error Tipo I.}
+\sol{49}{D}{El EMV aprovecha la verosimilitud paramétrica completa, logrando consistencia, eficiencia asintótica (alcanzando la cota de Cramér-Rao en el límite) e invarianza funcional para estimar confiabilidad.}
+\sol{50}{D}{Con $\alpha$ fijo, incrementar el tamaño de la muestra $n$ estrecha la distribución muestral del estadístico, reduciendo la probabilidad de error Tipo II ($\beta$) y elevando la potencia ($1 - \beta$).}

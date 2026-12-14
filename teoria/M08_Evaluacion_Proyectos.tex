@@ -1,0 +1,543 @@
+\documentclass[aspectratio=169, 10pt]{beamer}
+\usepackage{backbone_beamer}
+
+% ==============================================================================
+% METADATOS DEL MÓDULO
+% ==============================================================================
+\title[Módulo VIII: Evaluación de Proyectos]{Módulo VIII: Evaluación Económica de Proyectos de Inversión}
+\subtitle{I PEU INGEMMET 2027 · Economía y Estadística}
+\author[I PEU INGEMMET · Economía]{BackBone Academy}
+\institute{Preparación Integral para Cursos de Extensión Universitaria}
+\date[2027]{2027}
+
+\begin{document}
+
+% ==============================================================================
+% SLIDE 1: PORTADA
+% ==============================================================================
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+% ==============================================================================
+% SLIDE 2: MAPA CONCEPTUAL
+% ==============================================================================
+\begin{frame}{Mapa Conceptual del Módulo}
+  \vspace{0.05cm}
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}
+      \tarjeta{azulPrincipal}{1. Flujos y Criterios Privados}{
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item Valor del dinero en el tiempo e inflación (Fisher).
+          \item Flujo de Caja Económico (FCE) vs.\ Financiero (FCF).
+          \item VAN, TIR, B/C, VAE/CAUE y Payback descontado.
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \tarjeta{naranjaAcento}{2. Costo de Capital y Riesgo}{
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item WACC, CAPM emergente y fórmula de Hamada.
+          \item Sensibilidad (Tornado), escenarios y Monte Carlo.
+          \item Árboles de decisión y opciones reales mineras.
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \tarjeta{verdeAcento}{3. Evaluación Social e Invierte.pe}{
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item Precios sombra (RPC), externalidades y TSD (8\%).
+          \item Análisis Costo-Beneficio vs.\ Costo-Efectividad (ICE).
+          \item Ciclo de Inversión del MEF (Invierte.pe) e IOARR.
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+
+  \vspace{0.18cm}
+  \recuadroclave{
+    \small\textbf{Idea fuerza:} Evaluar un proyecto exige proyectar flujos incrementales consistentes, descontarlos a la tasa acorde a su riesgo y distinguir rentabilidad privada de bienestar social.
+  }
+  \mensajefinal{La regla de oro en evaluación de proyectos es maximizar el Valor Actual Neto (VAN).}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 3: VALOR DEL DINERO EN EL TIEMPO E INFLACIÓN (FISHER)
+% ==============================================================================
+\begin{frame}{1. Valor del Dinero en el Tiempo e Inflación (Fisher)}
+  \vspace{0.05cm}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \tarjeta{azulPrincipal}{Fórmulas de Equivalencia Financiera}{
+        \begin{itemize}\setlength{\itemsep}{3pt}
+          \item \textbf{Valor Presente simple:} $VP = \dfrac{VF}{(1+r)^n}$.
+          \item \textbf{Anualidad vencida:} $VP = C \cdot \dfrac{1 - (1+r)^{-n}}{r}$.
+          \item \textbf{Perpetuidad simple:} $VP = \dfrac{C}{r}$.
+          \item \textbf{Perpetuidad creciente ($g < r$):} $VP = \dfrac{C_1}{r - g}$.
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \tarjeta{naranjaAcento}{Ecuación de Fisher y Consistencia}{
+        \[1 + r_n = (1 + r_r)(1 + \pi) \implies r_r = \frac{1 + r_n}{1 + \pi} - 1\]
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item \textbf{Regla de oro:} flujos nominales con tasa nominal ($r_n$); flujos reales con tasa real ($r_r$).
+          \item \textbf{Ejemplo:} si $r_n = 15.5\%$ y $\pi = 5\%$, entonces $r_r = \frac{1.155}{1.05} - 1 = \mathbf{10.0\%}$ (no $10.5\%$).
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \vspace{0.12cm}
+  \recuadroclave{
+    \small\textbf{Atención:} Mezclar flujos reales con tasa nominal subestima el VAN; descontar flujos nominales con tasa real sobreestima artificialmente la rentabilidad.
+  }
+  \mensajefinal{Flujos nominales y reales producen el mismo VAN solo si se respeta la relación de Fisher.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 4: FLUJOS DE CAJA INCREMENTALES: FCE VS FCF
+% ==============================================================================
+\begin{frame}{2. Flujos de Caja Incrementales: FCE vs.\ FCF}
+  \vspace{0.05cm}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \tarjeta{azulPrincipal}{Principios del Flujo Incremental}{
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item \textbf{Excluir costos hundidos:} estudios pasados ya pagados no alteran la decisión actual.
+          \item \textbf{Incluir costos de oportunidad:} valor alternativo de terrenos o equipos propios.
+          \item \textbf{Capital de trabajo:} registrar variaciones anuales y su recuperación al cierre.
+          \item \textbf{Depreciación:} no es salida de caja, pero genera escudo tributario ($Dep \cdot T$); se resta para calcular $IR$ y luego se suma de vuelta.
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \tarjeta{verdeAcento}{FCE vs.\ FCF (Consistencia de Tasa)}{
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item \textbf{Flujo de Caja Económico (FCE):} mide rentabilidad del activo puro (sin deuda). Se descuenta al \textbf{WACC}.
+          \[FCE_{\text{op}} = EBIT(1-T) + Dep\]
+          \item \textbf{Flujo de Caja Financiero (FCF):} añade préstamo ($+D$), amortización ($-A$), intereses ($-I$) y escudo fiscal ($+I\cdot T$). Se descuenta al \textbf{$K_e$}.
+          \item \textbf{Ejemplo:} Ingresos 500, Costos 200, Dep 100, $T=30\% \Rightarrow EBIT=200 \Rightarrow FCE = 140+100 = \mathbf{240}$.
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{Nunca descuentes un flujo financiero con el WACC ni un flujo económico con el costo patrimonial.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 5: CRITERIOS DE DECISIÓN: VAN, TIR, B/C Y VAE
+% ==============================================================================
+\begin{frame}{3. Criterios de Decisión: VAN, TIR, B/C y VAE}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.72]
+        % Ejes
+        \draw[->, thick, aceroAcento] (0,0.9) -- (6.3,0.9) node[right, font=\scriptsize] {$r$ (Tasa)};
+        \draw[->, thick, aceroAcento] (0,0) -- (0,4.6) node[above, font=\scriptsize] {$VAN(r)$};
+        % Proyecto A
+        \draw[azulPrincipal, very thick] (0.2,4.3) .. controls (1.8,2.6) and (3.0,1.4) .. (4.4,0.2) node[right, font=\scriptsize\bfseries] {$A$};
+        % Proyecto B
+        \draw[naranjaAcento, very thick] (0.2,3.1) .. controls (2.2,2.2) and (3.8,1.5) .. (5.5,0.3) node[right, font=\scriptsize\bfseries] {$B$};
+        % Interseccion Fisher
+        \coordinate (F) at (2.15,2.28);
+        \draw[dashed, verdeAcento, thick] (2.15,0.9) -- (F);
+        \fill[verdeAcento] (F) circle (3pt) node[above right, font=\scriptsize\bfseries] {Fisher};
+        \node[below, font=\scriptsize\bfseries, verdeAcento] at (2.15,0.9) {$r_F$};
+        % TIRs
+        \fill[azulPrincipal] (3.62,0.9) circle (2.5pt) node[below left, font=\tiny\bfseries] {$TIR_A$};
+        \fill[naranjaAcento] (4.72,0.9) circle (2.5pt) node[below right, font=\tiny\bfseries] {$TIR_B$};
+        % Zona conflicto
+        \draw[<->, thick, rojoAcento] (0.25,0.45) -- (2.10,0.45) node[midway, below, font=\tiny\bfseries] {$VAN_A > VAN_B$ (conflicto)};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \indicador{Valor Actual Neto}{azulPrincipal}{$VAN = -I_0 + \displaystyle\sum_{t=1}^{n}\dfrac{FC_t}{(1+r)^t}$}
+      \indicador{Valor Anual Equivalente}{verdeAcento}{$VAE = VAN \cdot \dfrac{r(1+r)^n}{(1+r)^n - 1}$}
+      {\footnotesize
+        $\bullet$ \textbf{Mutuamente excluyentes:} si $r < r_F$, VAN y TIR discrepan $\Rightarrow$ prima siempre el \textbf{VAN}.\\[2pt]
+        $\bullet$ \textbf{Vidas útiles distintas} (repetibles): usar \textbf{VAE} o \textbf{CAUE}.\\[2pt]
+        $\bullet$ \textbf{TIR múltiples:} surgen en flujos no convencionales (ej.\ costos de cierre de minas).
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{Ante conflictos entre VAN y TIR en proyectos excluyentes, el VAN siempre maximiza riqueza.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 6: EJERCICIO RESUELTO - VAN, TIR Y VAE
+% ==============================================================================
+\begin{frame}{4. Ejercicio Resuelto: VAN, TIR y VAE en Minería}
+  \vspace{0.05cm}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \tarjeta{azulPrincipal}{Caso 1: VAN y Payback Descontado ($r = 10\%$)}{
+        Proyecto con $I_0 = 1{,}000$, $FC_1 = 660$, $FC_2 = 726$:
+        \begin{enumerate}\setlength{\itemsep}{2pt}
+          \item \textbf{Descuento de flujos:}
+          \[VP_1 = \frac{660}{1.10} = 600, \quad VP_2 = \frac{726}{1.21} = 600\]
+          \item \textbf{Valor Actual Neto:}
+          \[VAN = -1{,}000 + 600 + 600 = \mathbf{+200} > 0\]
+          \item \textbf{Payback descontado:} falta $400$ en el año 2 ($VP_2 = 600$) $\Rightarrow 1 + \frac{400}{600} = \mathbf{1.67\text{ años}}$.
+        \end{enumerate}
+      }
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \tarjeta{verdeAcento}{Caso 2: Equipos de Distinta Vida Útil ($r = 10\%$)}{
+        Dos equipos repetibles excluyentes:
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item \textbf{Equipo A:} $n = 2$ años, $VAN_A = 210$.
+          \item \textbf{Equipo B:} $n = 3$ años, $VAN_B = 331$.
+        \end{itemize}
+        Aplicando $VAE = VAN \cdot \frac{r(1+r)^n}{(1+r)^n - 1}$:
+        \[VAE_A = 210 \cdot \frac{0.10(1.21)}{0.21} = \mathbf{121.0}\]
+        \[VAE_B = 331 \cdot \frac{0.10(1.331)}{0.331} = \mathbf{133.1} > VAE_A\]
+        \textbf{Decisión:} elegir el \textbf{Equipo B} (mayor flujo anual).
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{El VAE estandariza proyectos repetibles de distinta duración en una anualidad comparable.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 7: COSTO DE OPORTUNIDAD DEL CAPITAL: WACC, CAPM Y HAMADA
+% ==============================================================================
+\begin{frame}{5. Costo de Oportunidad del Capital: WACC y CAPM}
+  \vspace{0.05cm}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \tarjeta{azulPrincipal}{Costo Promedio Ponderado (WACC)}{
+        \[WACC = \frac{E}{D+E}\,K_e + \frac{D}{D+E}\,K_d\,(1 - T)\]
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item $E, D$: valores \textbf{de mercado} del patrimonio y la deuda (nunca valores contables).
+          \item $K_d(1-T)$: costo neto de deuda por escudo fiscal de intereses deducibles.
+          \item Supone estructura $D/E$ objetivo constante.
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \tarjeta{naranjaAcento}{CAPM Emergente y Beta (Hamada)}{
+        \[K_e = R_f + \beta_L\,(E[R_m] - R_f) + CRP\]
+        \[\beta_L = \beta_U \left[1 + (1 - T)\,\frac{D}{E}\right]\]
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item $\beta_U$: riesgo sistemático operativo del sector.
+          \item $CRP$: prima de riesgo país (EMBIG Perú).
+          \item Mayor apalancamiento ($D/E$) eleva $\beta_L$ y $K_e$.
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \vspace{0.12cm}
+  \recuadroclave{
+    \small\textbf{Clave conceptual:} El CAPM remunera únicamente el \textbf{riesgo sistemático} (no diversificable); el riesgo específico del proyecto se trata en los flujos esperados, no inflando arbitrariamente la tasa.
+  }
+  \mensajefinal{El WACC pondera deuda neta de impuestos y patrimonio según el riesgo sistemático.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 8: EJERCICIO RESUELTO - HAMADA, CAPM Y WACC
+% ==============================================================================
+\begin{frame}{6. Ejercicio Resuelto: Hamada, CAPM y WACC}
+  \vspace{0.05cm}
+  \recuadroclave{
+    \footnotesize\textbf{Datos:} Un proyecto minero tiene $\beta_U = 0.80$, relación objetivo $D/E = 0.50$, tasa $T = 30\%$, $R_f = 4.0\%$, prima de mercado $PRM = 6.0\%$, riesgo país $CRP = 1.5\%$ y costo de deuda $K_d = 8.0\%$. Calcule $\beta_L$, $K_e$ y $WACC$.
+  }
+  \vspace{0.06cm}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \tarjeta{naranjaAcento}{Paso 1 y 2: Beta Apalancado y $K_e$}{
+        \begin{enumerate}\setlength{\itemsep}{2pt}
+          \item \textbf{Apalancamiento de Beta (Hamada):}
+          \[\beta_L = 0.80\,[1 + 0.70(0.50)] = \mathbf{1.08}\]
+          \item \textbf{Costo del patrimonio (CAPM emergente):}
+          \[K_e = 4.0\% + 1.08(6.0\%) + 1.5\% = \mathbf{11.98\%}\]
+        \end{enumerate}
+      }
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \tarjeta{azulPrincipal}{Paso 3: Ponderaciones y WACC}{
+        \begin{enumerate}\setcounter{enumi}{2}\setlength{\itemsep}{2pt}
+          \item \textbf{Ponderaciones a partir de $D/E = 0.50$:}
+          \[w_D = \frac{0.5}{1.5} = \frac{1}{3}, \qquad w_E = \frac{1.0}{1.5} = \frac{2}{3}\]
+          \item \textbf{Cálculo del WACC:}
+          \[WACC = \tfrac{2}{3}(11.98\%) + \tfrac{1}{3}(8.0\%)(0.70)\]
+          \[WACC = 7.99\% + 1.87\% = \mathbf{9.85\%}\]
+        \end{enumerate}
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{El escudo tributario reduce el costo efectivo de la deuda de 8.0\% a 5.6\% anual.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 9: ANÁLISIS DE RIESGO: SENSIBILIDAD, TORNADO Y MONTE CARLO
+% ==============================================================================
+\begin{frame}{7. Riesgo: Sensibilidad, Tornado y Monte Carlo}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.72]
+        % Eje central VAN base = 150
+        \draw[dashed, aceroAcento, thick] (3.2,0.3) -- (3.2,4.1);
+        \node[above, font=\scriptsize\bfseries, aceroAcento] at (3.2,4.1) {$VAN_{\text{base}} = 150$};
+        \draw[->, thick, aceroAcento] (0.2,0.3) -- (6.3,0.3) node[right, font=\scriptsize] {$VAN$};
+        % Barras tornado (Precio Cu, Ley, CAPEX, OPEX)
+        % Precio Cu
+        \fill[rojoAcento!75] (0.6,3.25) rectangle (3.2,3.75);
+        \fill[verdeAcento!80] (3.2,3.25) rectangle (5.9,3.75);
+        \node[left, font=\scriptsize\bfseries] at (0.55,3.5) {Precio Cu};
+        % Ley mineral
+        \fill[rojoAcento!75] (1.2,2.45) rectangle (3.2,2.95);
+        \fill[verdeAcento!80] (3.2,2.45) rectangle (5.1,2.95);
+        \node[left, font=\scriptsize\bfseries] at (1.15,2.7) {Ley min.};
+        % CAPEX
+        \fill[rojoAcento!75] (1.8,1.65) rectangle (3.2,2.15);
+        \fill[verdeAcento!80] (3.2,1.65) rectangle (4.5,2.15);
+        \node[left, font=\scriptsize\bfseries] at (1.75,1.9) {CAPEX};
+        % OPEX
+        \fill[rojoAcento!75] (2.3,0.85) rectangle (3.2,1.35);
+        \fill[verdeAcento!80] (3.2,0.85) rectangle (4.0,1.35);
+        \node[left, font=\scriptsize\bfseries] at (2.25,1.1) {OPEX};
+        % Leyenda
+        \node[font=\tiny\bfseries, rojoAcento] at (1.9,0.0) {Escenario desfavorable};
+        \node[font=\tiny\bfseries, verdeAcento] at (4.6,0.0) {Escenario favorable};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \tarjeta{azulPrincipal}{Herramientas de Análisis de Riesgo}{
+        \begin{itemize}\setlength{\itemsep}{3pt}
+          \item \textbf{Sensibilidad / Tornado:} varía una variable a la vez (\textit{ceteris paribus}) para identificar las variables críticas del VAN.
+          \item \textbf{Análisis de escenarios:} evalúa combinaciones coherentes (optimista, base, pesimista) y calcula $E[VAN] = \sum p_s VAN_s$.
+          \item \textbf{Simulación Monte Carlo:} asigna distribuciones conjuntas y correlaciones para obtener la probabilidad $P(VAN > 0)$.
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{El diagrama de tornado prioriza la gestión de riesgos sobre las variables más sensibles del VAN.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 10: ÁRBOLES DE DECISIÓN Y OPCIONES REALES EN MINERÍA
+% ==============================================================================
+\begin{frame}{8. Árboles de Decisión y Opciones Reales en Minería}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.72, every node/.style={font=\scriptsize}]
+        % Nodo decision 1
+        \node[draw=azulPrincipal, fill=azulClaroFondo, rectangle, thick, minimum size=0.55cm] (D1) at (0,2.2) {D1};
+        % Nodo azar
+        \node[draw=naranjaAcento, fill=naranjaAcento!15, circle, thick, minimum size=0.55cm] (A1) at (2.2,2.2) {E};
+        % Decision 2
+        \node[draw=verdeAcento, fill=verdeAcento!15, rectangle, thick, minimum size=0.55cm] (D2) at (4.4,3.3) {D2};
+        % Fracaso
+        \node[right, rojoAcento] (F) at (4.4,1.0) {Abandonar ($0$)};
+        % Resultados D2
+        \node[right, verdeAcento] (Ex) at (6.0,3.9) {\textbf{Explotar} ($VP_+$)};
+        \node[right, gray] (Ab) at (6.0,2.6) {Abandonar ($0$)};
+        % Flechas
+        \draw[->, thick, azulPrincipal] (D1) -- node[above, font=\tiny] {Explorar} node[below, font=\tiny] {$-I_1$} (A1);
+        \draw[->, thick, verdeAcento] (A1) -- node[above left, font=\tiny] {$p$ (Hallazgo)} (D2);
+        \draw[->, thick, rojoAcento] (A1) -- node[below left, font=\tiny] {$1-p$ (Estéril)} (F);
+        \draw[->, thick, verdeAcento] (D2) -- node[above, font=\tiny] {$-I_2$} (Ex);
+        \draw[->, thick, gray] (D2) -- (Ab);
+      \end{tikzpicture}
+      \vspace{4pt}
+      {\scriptsize
+        \textbf{Inducción hacia atrás:} $E[VAN] = -I_1 + \dfrac{p \cdot \max(VP_+ - I_2,\, 0)}{1+r}$
+      }
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \indicador{VAN Expandido}{azulPrincipal}{$VAN_{\text{total}} = VAN_{\text{estático}} + \text{Opción}$}
+      {\footnotesize
+        $\bullet$ \textbf{Opción de diferir:} esperar nueva información de precios antes de invertir el CAPEX.\\[2pt]
+        $\bullet$ \textbf{Opción de expandir / cerrar temporalmente:} ajustar producción al ciclo minero.\\[2pt]
+        $\bullet$ \textbf{Opción de abandono:} limita pérdidas si la exploración resulta estéril.\\[2pt]
+        $\bullet$ Mayor \textbf{volatilidad} incrementa el valor de la opción.
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{Las opciones reales valoran la flexibilidad gerencial que el VAN estático ignora.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 11: EJERCICIO RESUELTO - OPCIÓN REAL DE ABANDONO
+% ==============================================================================
+\begin{frame}{9. Ejercicio Resuelto: Opción Real en Exploración Minera}
+  \vspace{0.05cm}
+  \recuadroclave{
+    \footnotesize\textbf{Enunciado:} Una campaña exploratoria cuesta $I_1 = 20$ millones en $t=0$ ($r = 10\%$). En $t=1$, con probabilidad $p = 40\%$ se halla un yacimiento con $VP_+ = 110$ millones requiriendo desarrollo $I_2 = 33$ millones; con $60\%$ resulta estéril (valor $0$). Calcule $E[VAN]$ con opción de abandono.
+  }
+  \vspace{0.08cm}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \tarjeta{verdeAcento}{Paso 1 y 2: Inducción hacia Atrás ($t=1$)}{
+        \begin{enumerate}\setlength{\itemsep}{2pt}
+          \item \textbf{Escenario hallazgo ($p = 0.40$):}
+          \[\max(VP_+ - I_2,\; 0) = \max(110 - 33,\; 0) = \mathbf{77}\]
+          \item \textbf{Escenario estéril ($1-p = 0.60$):}
+          Se ejerce la \textbf{opción de abandono} (no se invierte $I_2$) $\Rightarrow \text{Flujo} = \mathbf{0}$.
+          \item \textbf{Valor esperado en $t = 1$:}
+          \[E[V_1] = 0.40(77) + 0.60(0) = \mathbf{30.8}\]
+        \end{enumerate}
+      }
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \tarjeta{azulPrincipal}{Paso 3: Descuento a $t=0$ y Contraste}{
+        \begin{enumerate}\setcounter{enumi}{3}\setlength{\itemsep}{2pt}
+          \item \textbf{VAN esperado con flexibilidad:}
+          \[E[VAN] = -20 + \frac{30.8}{1.10} = -20 + 28 = \mathbf{+8.0\text{ M}}\]
+          \item \textbf{Sin flexibilidad} (si se comprometiera $I_2 = 33$ sin poder abandonar):
+          \[E[VAN_{\text{est}}] = -20 + \frac{30.8 - 19.8}{1.10} = \mathbf{-10\text{ M}}\]
+        \end{enumerate}
+        \textbf{Valor de la opción de abandono:} $8 - (-10) = \mathbf{18.0\text{ M}}$.
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{Dividir la inversión minera en etapas (exploración y desarrollo) crea valor sustancial.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 12: EVALUACIÓN SOCIAL DE PROYECTOS Y PRECIOS SOMBRA
+% ==============================================================================
+\begin{frame}{10. Evaluación Social de Proyectos y Precios Sombra}
+  \vspace{0.05cm}
+  {\scriptsize\renewcommand{\arraystretch}{1.05}
+  \begin{tabular}{@{}p{2.9cm}p{4.6cm}p{5.2cm}@{}}
+    \toprule
+    \textbf{Dimensión} & \textbf{Evaluación Privada} & \textbf{Evaluación Social (Económica)} \\
+    \midrule
+    \textbf{Objetivo} & Maximizar riqueza privada ($VAN_P$). & Maximizar bienestar agregado ($VAN_S$). \\[2pt]
+    \textbf{Precios} & Precios de mercado vigentes. & \textbf{Precios sombra / cuenta} ($P_s = P_m \times RPC$). \\[2pt]
+    \textbf{Impuestos / Subsidios} & Costos o ingresos efectivos del flujo. & \textbf{Transferencias puras:} se excluyen del flujo social. \\[2pt]
+    \textbf{Externalidades} & Ignoradas (salvo regulación o multas). & \textbf{Internalizadas} (ambientales, ahorro de tiempo, salud). \\[2pt]
+    \textbf{Tasa de descuento} & WACC / COK privado. & \textbf{Tasa Social de Descuento (TSD = 8\% en Perú)}. \\
+    \bottomrule
+  \end{tabular}
+  }
+  \vspace{0.14cm}
+  \recuadroclave{
+    \small\textbf{ACB vs.\ ACE:} Se usa \textbf{Análisis Costo-Beneficio} ($VAN_S > 0$) cuando los beneficios son monetizables; cuando no lo son (educación, salud, cartografía geológica), se aplica \textbf{Análisis Costo-Efectividad} minimizando $ICE = VAC_S / \text{Meta}$.
+  }
+  \mensajefinal{Cuando $VAN_S > 0 > VAN_P$, el proyecto aumenta el bienestar y justifica apoyo estatal.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 13: EJERCICIO RESUELTO - PRECIOS SOMBRA E ICE
+% ==============================================================================
+\begin{frame}{11. Ejercicio Resuelto: Precios Sombra y Costo-Efectividad}
+  \vspace{0.05cm}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \tarjeta{azulPrincipal}{Caso 1: Conversión a Precios Sociales (RPC)}{
+        Una vía pública de acceso minero cuesta S/ 100M a precios de mercado: S/ 50M en mano de obra no calificada ($RPC = 0.60$) y S/ 50M en insumos transables ($RPC = 1.04$).
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item Mano de obra social: $50 \times 0.60 = \mathbf{30\text{ M}}$.
+          \item Insumos transables: $50 \times 1.04 = \mathbf{52\text{ M}}$.
+          \item \textbf{Inversión a precios sociales:} $30 + 52 = \mathbf{\text{S/ } 82\text{ M}}$.
+        \end{itemize}
+        {\scriptsize\textit{Nota:} $RPC < 1$ refleja desempleo estructural; $RPC > 1$ refleja escasez social de divisas.}
+      }
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \tarjeta{verdeAcento}{Caso 2: Selección por Índice Costo-Efectividad}{
+        Dos alternativas de red de monitoreo geológico de igual calidad técnica:
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item \textbf{Alt.\ 1:} $VAC_S = \text{S/ } 12\text{M}$, atiende $4{,}000$ pobladores:
+          \[ICE_1 = \frac{12{,}000{,}000}{4{,}000} = \mathbf{\text{S/ } 3{,}000\text{ / benef.}}\]
+          \item \textbf{Alt.\ 2:} $VAC_S = \text{S/ } 15\text{M}$, atiende $6{,}000$ pobladores:
+          \[ICE_2 = \frac{15{,}000{,}000}{6{,}000} = \mathbf{\text{S/ } 2{,}500\text{ / benef.}}\]
+        \end{itemize}
+        \textbf{Decisión:} elegir \textbf{Alt.\ 2} por tener menor $ICE$.
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{En el enfoque ACE gana la alternativa con menor costo social por unidad de meta lograda.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 14: INVIERTE.PE Y APLICACIÓN A MINERÍA E INGEMMET
+% ==============================================================================
+\begin{frame}{12. Ciclo Invierte.pe y Proyectos Mineros / INGEMMET}
+  \vspace{0.08cm}
+  \centering
+  \begin{tikzpicture}[scale=0.78, node distance=0.38cm, every node/.style={font=\scriptsize}]
+    \node[draw=azulPrincipal, fill=azulPrincipal, text=white, rounded corners=4pt, text width=2.8cm, align=center, minimum height=1.3cm] (F1)
+      {\textbf{1. PMI}\\Programación Multianual y cierre de brechas};
+    \node[draw=naranjaAcento, fill=naranjaAcento, text=white, rounded corners=4pt, text width=2.8cm, align=center, minimum height=1.3cm, right=of F1] (F2)
+      {\textbf{2. Formulación y Evaluación}\\Fichas técnicas / Perfil y Viabilidad};
+    \node[draw=verdeAcento, fill=verdeAcento, text=white, rounded corners=4pt, text width=2.8cm, align=center, minimum height=1.3cm, right=of F2] (F3)
+      {\textbf{3. Ejecución}\\Expediente técnico y ejecución física};
+    \node[draw=aceroAcento, fill=aceroAcento, text=white, rounded corners=4pt, text width=2.8cm, align=center, minimum height=1.3cm, right=of F3] (F4)
+      {\textbf{4. Funcionamiento}\\Operación, mant.\ y Evaluación Ex Post};
+    \draw[->, very thick, grisTexto] (F1) -- (F2);
+    \draw[->, very thick, grisTexto] (F2) -- (F3);
+    \draw[->, very thick, grisTexto] (F3) -- (F4);
+    \draw[->, thick, dashed, grisTexto] (F4.south) -- ++(0,-0.4) -| (F1.south);
+  \end{tikzpicture}
+
+  \vspace{0.15cm}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \tarjeta{azulPrincipal}{Instrumentos Clave en Perú}{
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item \textbf{IOARR:} optimización, ampliación marginal, reposición y rehabilitación ágil (ej.\ reposición de equipos de laboratorio).
+          \item \textbf{Obras por Impuestos (OxI):} empresas mineras ejecutan obras públicas viables a cuenta de su IR.
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \tarjeta{verdeAcento}{Particularidades Mineras e INGEMMET}{
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item \textbf{Minería:} ley de corte define reservas; costos de cierre ambiental pueden originar TIR múltiples; uso de \textit{Project Finance}.
+          \item \textbf{INGEMMET:} red volcánica y Carta Geológica evaluadas por \textbf{ACE} con TSD del 8\%.
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{Invierte.pe vincula el presupuesto público al cierre de brechas a lo largo de cuatro fases.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 15: SÍNTESIS Y CLAVES DE EXAMEN
+% ==============================================================================
+\begin{frame}{13. Síntesis y Claves de Examen (Módulo VIII)}
+  \vspace{0.05cm}
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}
+      \tarjeta{azulPrincipal}{Fórmulas Imprescindibles}{
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item $VAN = -I_0 + \sum \frac{FC_t}{(1+r)^t}$.
+          \item $VAE = VAN \cdot \frac{r(1+r)^n}{(1+r)^n-1}$.
+          \item $WACC = w_E K_e + w_D K_d(1-T)$.
+          \item $\beta_L = \beta_U[1 + (1-T)(D/E)]$.
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \tarjeta{naranjaAcento}{Trampas Frecuentes}{
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item Incluir costos hundidos (estudios ya pagados) en $I_0$.
+          \item Elegir por TIR cuando proyectos excluyentes difieren en escala.
+          \item Incluir IGV o IR como costo real en evaluación social.
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \tarjeta{verdeAcento}{Claves Sector Público}{
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item TSD general en Perú: \textbf{8\%} real anual (Invierte.pe).
+          \item $VAN_S > 0 > VAN_P \Rightarrow$ justificable subsidio estatal.
+          \item Beneficios no monetizables $\Rightarrow$ elegir menor $ICE$.
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \vspace{0.18cm}
+  \recuadroclave{
+    \small\textbf{Recomendación:} Verifica siempre si el problema pide FCE o FCF, si las tasas son reales o nominales y si los proyectos son excluyentes o de distinta vida útil.
+  }
+  \mensajefinal{Consistencia entre flujo, tasa y enfoque (privado o social) asegura la respuesta correcta.}
+\end{frame}
+
+\end{document}

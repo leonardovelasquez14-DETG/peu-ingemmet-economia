@@ -1,0 +1,39 @@
+{
+  "slug": "peu-ingemmet-economia",
+  "storage_prefix": "ingemmet_peu",
+  "title": "Simulador I PEU INGEMMET 2027 · Economía y Estadística | BackBone Academy",
+  "hero_title": "Simulador de Admisión I PEU INGEMMET 2027 · Economía y Estadística",
+  "institution": "INGEMMET",
+  "institution_full": "INSTITUTO GEOLÓGICO, MINERO Y METALÚRGICO",
+  "program": "I PROGRAMA DE EXTENSIÓN UNIVERSITARIA (I PEU 2027)",
+  "specialty": "Economía y Estadística",
+  "brand_name": "BackBone Academy",
+  "logo": "teoria/backbone_logo_azul.png",
+  "instagram": "https://www.instagram.com/backbone.academy",
+  "tiktok": "https://www.tiktok.com/@backbone.academy",
+  "repo_url": "https://github.com/leonardovelasquez14-DETG/peu-ingemmet-economia",
+  "data_file": "banco_preguntas_consolidado.json",
+  "export_filename": "progreso_simulador_ingemmet.json",
+  "reviews_api_url": "",
+  "reviews_cta_subject": "del I PEU INGEMMET 2027",
+  "exam_presets": [
+    { "value": 20, "label": "Express (20 preguntas)" },
+    { "value": 30, "label": "Especialidad Oficial (30 preguntas)", "default": true },
+    { "value": 50, "label": "Simulacro Completo (50 preguntas)" }
+  ],
+  "blocks": {
+    "A": "Fundamentos Teóricos",
+    "B": "Cálculo y Modelamiento",
+    "C": "Sector Minero y Casos INGEMMET"
+  },
+  "modules": [
+    { "num": 1, "name": "Módulo I: Microeconomía", "bank_pdf": "01/Banco_Preguntas_PEU_INGEMMET_Modulo_I.pdf", "slides_pdf": "teoria/M01_Microeconomia.pdf" },
+    { "num": 2, "name": "Módulo II: Macroeconomía", "bank_pdf": "02/Banco_Preguntas_PEU_INGEMMET_Modulo_II.pdf", "slides_pdf": "teoria/M02_Macroeconomia.pdf" },
+    { "num": 3, "name": "Módulo III: Economía de los Recursos Naturales", "bank_pdf": "03/Banco_Preguntas_PEU_INGEMMET_Modulo_III.pdf", "slides_pdf": "teoria/M03_Economia_Recursos_Naturales.pdf" },
+    { "num": 4, "name": "Módulo IV: Economía Ambiental", "bank_pdf": "04/Banco_Preguntas_PEU_INGEMMET_Modulo_IV.pdf", "slides_pdf": "teoria/M04_Economia_Ambiental.pdf" },
+    { "num": 5, "name": "Módulo V: Economía Pública", "bank_pdf": "05/Banco_Preguntas_PEU_INGEMMET_Modulo_V.pdf", "slides_pdf": "teoria/M05_Economia_Publica.pdf" },
+    { "num": 6, "name": "Módulo VI: Estadística", "bank_pdf": "06/Banco_Preguntas_PEU_INGEMMET_Modulo_VI.pdf", "slides_pdf": "teoria/M06_Estadistica.pdf" },
+    { "num": 7, "name": "Módulo VII: Econometría", "bank_pdf": "07/Banco_Preguntas_PEU_INGEMMET_Modulo_VII.pdf", "slides_pdf": "teoria/M07_Econometria.pdf" },
+    { "num": 8, "name": "Módulo VIII: Evaluación Económica de Proyectos de Inversión", "bank_pdf": "08/Banco_Preguntas_PEU_INGEMMET_Modulo_VIII.pdf", "slides_pdf": "teoria/M08_Evaluacion_Proyectos.pdf" }
+  ]
+}

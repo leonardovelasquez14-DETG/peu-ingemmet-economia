@@ -1,0 +1,522 @@
+\documentclass[aspectratio=169, 10pt]{beamer}
+\usepackage{backbone_beamer}
+
+% ==============================================================================
+% METADATOS DEL MÓDULO
+% ==============================================================================
+\title[Módulo III: Economía de los Recursos Naturales]{Módulo III: Economía de los Recursos Naturales}
+\subtitle{I PEU INGEMMET 2027 · Economía y Estadística}
+\author[I PEU INGEMMET · Economía]{BackBone Academy}
+\institute{Preparación Integral para Cursos de Extensión Universitaria}
+\date[2027]{2027}
+
+\begin{document}
+
+% ------------------------------------------------------------------------------
+% SLIDE 1: PORTADA
+% ------------------------------------------------------------------------------
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 2: MAPA CONCEPTUAL
+% ------------------------------------------------------------------------------
+\begin{frame}{Mapa Conceptual del Módulo}
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}
+      \tarjeta{azulPrincipal}{1. Recursos No Renovables}{
+        \begin{itemize}\setlength{\itemsep}{1pt}
+          \item Regla de Hotelling y renta de escasez ($\lambda_t$).
+          \item Costos dependientes del stock y tecnología \textit{backstop}.
+          \item Monopolio, regalías y ejercicios de extracción óptima.
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \tarjeta{naranjaAcento}{2. Recursos Renovables}{
+        \begin{itemize}\setlength{\itemsep}{1pt}
+          \item Crecimiento logístico $G(S)$ y Rendimiento Máximo Sostenible (RMS).
+          \item Óptimo bioeconómico vs.\ acceso abierto.
+          \item Modelo Gordon--Schaefer, Ostrom y cuotas (ITQ/LMCE).
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \tarjeta{verdeAcento}{3. Minería, Transición e INGEMMET}{
+        \begin{itemize}\setlength{\itemsep}{1pt}
+          \item Minerales críticos, tierras raras y transición energética.
+          \item Dinámica de reservas y posición del Perú.
+          \item Exploración geológica como bien público (INGEMMET).
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+
+  \vspace{0.04cm}
+  \recuadroclave{
+    \small\textbf{Idea fuerza:} Un recurso natural es un activo de capital cuya asignación intertemporal eficiente iguala el rendimiento marginal de conservarlo en el yacimiento con el costo de oportunidad del capital ($r$).
+  }
+  \mensajefinal{Un recurso natural combina optimización intertemporal, derechos de propiedad e información geológica.}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 3: REGLA DE HOTELLING (GRÁFICO TIKZ 1)
+% ------------------------------------------------------------------------------
+\begin{frame}{1. Recursos No Renovables y la Regla de Hotelling}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.76]
+        % Ejes
+        \draw[->, thick, aceroAcento] (0,0) -- (6.8,0) node[right, font=\scriptsize] {$t$ (tiempo)};
+        \draw[->, thick, aceroAcento] (0,0) -- (0,4.6) node[above, font=\scriptsize] {$p_t, \lambda_t$};
+        % Precio Backstop
+        \draw[dashed, rojoAcento, thick] (0,3.8) -- (6.2,3.8);
+        \node[left, rojoAcento, font=\scriptsize\bfseries] at (0,3.8) {$p_B$};
+        \node[above, rojoAcento, font=\tiny] at (5.3,3.8) {Tecnología \textit{backstop}};
+        % Costo marginal constante c
+        \draw[dashed, aceroAcento] (0,1.0) -- (6.2,1.0);
+        \node[left, aceroAcento, font=\scriptsize] at (0,1.0) {$c$};
+        % Curva de precio p_t = c + lambda_0 e^{rt}
+        \draw[azulPrincipal, very thick, domain=0:4.8, samples=40] plot (\x, {1.0 + 0.48*exp(0.368*\x)});
+        \node[azulPrincipal, font=\scriptsize\bfseries] at (2.8,3.25) {$p_t = c + \lambda_0 e^{rt}$};
+        % Curva de renta de escasez lambda_t
+        \draw[verdeAcento, very thick, domain=0:4.8, samples=40] plot (\x, {0.48*exp(0.368*\x)});
+        \node[verdeAcento, font=\scriptsize\bfseries] at (3.6,1.35) {$\lambda_t = \lambda_0 e^{rt}$};
+        % Punto de agotamiento T
+        \draw[dotted, thick, black!70] (4.8,0) -- (4.8,3.8);
+        \fill[rojoAcento] (4.8,3.8) circle (2.8pt);
+        \node[below, font=\scriptsize\bfseries] at (4.8,0) {$T$};
+        % Renta inicial
+        \draw[<->, naranjaAcento, thick] (0.25,1.0) -- (0.25,1.48);
+        \node[right, naranjaAcento, font=\tiny\bfseries] at (0.28,1.24) {$\lambda_0$};
+        \node[left, azulPrincipal, font=\scriptsize] at (0,1.48) {$p_0$};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \indicador{Regla de Hotelling (costos constantes)}{azulPrincipal}{$\dfrac{\dot{\lambda}_t}{\lambda_t} = \dfrac{\dot{p}_t}{p_t - c} = r$}
+      \indicador{Condición de precio óptimo}{verdeAcento}{$p_t = CMg_t + \lambda_t$}
+      {\footnotesize
+        $\bullet$ $\lambda_t$: \textbf{renta de escasez} o costo de uso (\textit{user cost}).\\[3pt]
+        $\bullet$ En $t = T$, el stock se agota ($S_T = 0$) y el precio alcanza el sustituto perfecto $p_T = p_B$.\\[3pt]
+        $\bullet$ Con $c > 0$, la tasa de crecimiento del precio bruto cumple $\dot{p}_t / p_t = r(p_t - c)/p_t < r$.
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{En competencia con costo marginal constante, la renta de escasez crece exactamente a la tasa de interés $r$.}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 4: FORMULACIÓN DINÁMICA Y NO ARBITRAJE
+% ------------------------------------------------------------------------------
+\begin{frame}{2. Formulación Dinámica y Condición de No Arbitraje}
+  \vspace{0.02cm}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \tarjeta{azulPrincipal}{Problema de Optimización Intertemporal}{
+        Maximizar el valor presente de los beneficios netos sujeto a la restricción del stock inicial $S_0$:
+        \[
+          \max_{\{q_t\}} \int_0^T e^{-rt}\big[p_t q_t - C(q_t)\big]\,dt \quad \text{s.a.} \quad \dot{S}_t = -q_t
+        \]
+        El Hamiltoniano en valor corriente es:
+        \[
+          \mathcal{H} = p_t q_t - C(q_t) - \lambda_t q_t
+        \]
+        \begin{itemize}\setlength{\itemsep}{1pt}
+          \item CPO en $q_t$: $\partial \mathcal{H}/\partial q_t = 0 \Rightarrow p_t - CMg(q_t) = \lambda_t$.
+          \item Ecuación de coestado: $\dot{\lambda}_t = r\lambda_t - \partial \mathcal{H}/\partial S_t = r\lambda_t$.
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \tarjeta{verdeAcento}{Intuición Económica: Arbitraje de Activos}{
+        El propietario decide entre dos alternativas para una tonelada marginal en el yacimiento:
+        \begin{enumerate}\setlength{\itemsep}{2pt}
+          \item \textbf{Extraer hoy:} gana $\lambda_t = p_t - c$ y lo invierte al interés $r$, obteniendo $(1+r)\lambda_t$ mañana.
+          \item \textbf{Conservar bajo tierra:} extrae mañana y obtiene $\lambda_{t+1} = p_{t+1} - c$.
+        \end{enumerate}
+        En equilibrio sin arbitraje, ambos rendimientos deben igualarse: $\lambda_{t+1} = (1+r)\lambda_t$.
+      }
+      \vspace{0.05cm}
+      \recuadroclave{
+        \footnotesize Si $\dot{\lambda}/\lambda > r$, conviene diferir la extracción; si $\dot{\lambda}/\lambda < r$, conviene acelerar la venta hoy.
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{La regla de Hotelling es una condición de no arbitraje entre el activo mineral y el activo financiero.}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 5: EXTENSIONES DE HOTELLING (STOCK Y BACKSTOP)
+% ------------------------------------------------------------------------------
+\begin{frame}{3. Extensiones: Costos Dependientes del Stock y Tecnología Backstop}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \tarjeta{azulPrincipal}{Degradación de Ley: Costos $C(q_t, S_t)$}{
+        Cuando la ley del mineral cae al disminuir la reserva ($\partial C / \partial S_t < 0$), la ecuación de coestado se modifica:
+        \[
+          \dot{\lambda}_t = r \lambda_t + \frac{\partial C(q_t, S_t)}{\partial S_t} \;\Longrightarrow\; \frac{\dot{\lambda}_t}{\lambda_t} < r
+        \]
+        \begin{itemize}\setlength{\itemsep}{1pt}
+          \item La renta crece a una tasa \textbf{menor que $r$}.
+          \item El agotamiento es \textbf{económico} (no físico): se deja mineral remanente cuando $p_T = CMg(S_T)$.
+        \end{itemize}
+      }
+      \tarjeta{naranjaAcento}{Choque en la Tecnología \textit{Backstop}}{
+        Una caída en $p_B$ (p.\ ej., baterías sin cobalto o energía solar) reduce $\lambda_0$, baja $p_t$ y \textbf{acelera} el agotamiento.
+      }
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \centering
+      {\footnotesize\textbf{Estática comparativa en recursos agotables}}\\[4pt]
+      \scriptsize
+      \begin{tabular}{@{}p{2.3cm}p{3.9cm}@{}}
+        \toprule
+        \textbf{Choque / Escenario} & \textbf{Efecto sobre la trayectoria óptima} \\
+        \midrule
+        Mayor tasa de interés ($\uparrow r$) & Cae $\lambda_0$ y $p_0$; se \textbf{acelera} la extracción inicial y se reduce $T$. \\[4pt]
+        Nuevas reservas ($\uparrow S_0$) & Cae $\lambda_0$ y $p_0$; mayor extracción inicial y se extiende el horizonte $T$. \\[4pt]
+        Menor precio \textit{backstop} ($\downarrow p_B$) & Cae $\lambda_0$ y $p_0$; mayor consumo presente y menor horizonte $T$. \\[4pt]
+        Progreso técnico ($\downarrow c$) & Sube $\lambda_0$, cae $p_0$, aumenta la extracción recuperable económicamente. \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+  \end{columns}
+  \mensajefinal{Mayores tasas $r$ o menor precio backstop aceleran la extracción; costos crecientes en stock frenan la renta.}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 6: MONOPOLIO E IMPUESTOS EN RECURSOS AGOTABLES
+% ------------------------------------------------------------------------------
+\begin{frame}{4. Monopolio y Tributación en Recursos No Renovables}
+  \vspace{0.02cm}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \tarjeta{azulPrincipal}{Monopolio vs.\ Competencia (Stiglitz, 1976)}{
+        El monopolista iguala la tasa de crecimiento del \textbf{ingreso marginal neto} a $r$:
+        \[
+          \frac{\dot{IMg}_t}{IMg_t - c} = r
+        \]
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item \textbf{Elasticidad constante y $c=0$:} el monopolista replica \textbf{exactamente} la senda competitiva.
+          \item \textbf{Demanda lineal ($\varepsilon_d$ creciente con $p$):} el monopolista fija un $p_0$ más alto, extrae más lento y alarga $T$ (``el monopolio es amigo del conservacionista'').
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \tarjeta{verdeAcento}{Efecto Económico de Regalías e Impuestos}{
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item \textbf{Regalía \textit{ad valorem} constante ($\tau$):} neutral si $c=0$; con $c>0$, eleva la \textbf{ley de corte} (\textit{cut-off grade}) y puede causar cierre prematuro (\textit{high-grading}).
+          \item \textbf{Impuesto sobre utilidad operativa / renta pura:} minimiza distorsiones sobre la ley de corte y la senda óptima de extracción.
+          \item \textbf{Reforma peruana (2011):} migró la regalía minera hacia una escala progresiva sobre la \textbf{utilidad operativa} para mejorar eficiencia fiscal.
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{Gravar la utilidad operativa distorsiona menos la ley de corte y la extracción que gravar las ventas brutas.}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 7: EJERCICIO RESUELTO I (HOTELLING Y BACKSTOP)
+% ------------------------------------------------------------------------------
+\begin{frame}{5. Ejercicio Resuelto I: Senda de Hotelling y Backstop}
+  \vspace{0.02cm}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \tarjeta{azulPrincipal}{Problema A: Extracción en Dos Periodos}{
+        Stock $S_0 = 90$, demanda $p_t = 110 - q_t$ ($t=0,1$), costo marginal $c = 10$ y tasa $r = 20\%$. Halle $(q_0^*, q_1^*)$ y $(p_0, p_1)$.\\[4pt]
+        \textbf{Resolución paso a paso:}
+        \begin{enumerate}\setlength{\itemsep}{1pt}
+          \item Condición de Hotelling: $\lambda_1 = (1+r)\lambda_0 \Rightarrow p_1 - 10 = 1.2(p_0 - 10)$.
+          \item Sustituir demanda y restricción $q_1 = 90 - q_0$:
+          \[
+            100 - (90 - q_0) = 1.2(100 - q_0)
+          \]
+          \item Despejar: $10 + q_0 = 120 - 1.2 q_0 \Rightarrow 2.2 q_0 = 110 \Rightarrow \mathbf{q_0^* = 50,\; q_1^* = 40}$.
+          \item Precios: $\mathbf{p_0 = 60,\; p_1 = 70}$ ($\lambda_0=50, \lambda_1=60$).
+        \end{enumerate}
+      }
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \tarjeta{naranjaAcento}{Problema B: Tiempo de Agotamiento ($T$)}{
+        En tiempo continuo: $c = 20$, $\lambda_0 = 20$, $r = 10\%$ y tecnología \textit{backstop} a $p_B = 100$. Halle $T$ y $\dot{p}_0/p_0$.\\[4pt]
+        \textbf{Resolución paso a paso:}
+        \begin{enumerate}\setlength{\itemsep}{1pt}
+          \item En $t=T$, el precio alcanza el \textit{backstop}:
+          \[
+            p_T = c + \lambda_0 e^{rT} = p_B \Rightarrow 20 + 20 e^{0.10 T} = 100
+          \]
+          \item Despejar $T$: $e^{0.10 T} = 4 \Rightarrow \mathbf{T = \dfrac{\ln 4}{0.10} \approx 13.86\text{ años}}$.
+          \item Tasa inicial del precio ($p_0 = 40$):
+          \[
+            \frac{\dot{p}_0}{p_0} = r\frac{p_0 - c}{p_0} = 0.10\left(\frac{20}{40}\right) = \mathbf{5.0\% < 10\%}
+          \]
+        \end{enumerate}
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{Aplica siempre la tasa $r$ a la renta de escasez $(p_t - c)$, nunca al precio bruto cuando $c > 0$.}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 8: RECURSOS RENOVABLES (GRÁFICO TIKZ 2)
+% ------------------------------------------------------------------------------
+\begin{frame}{6. Recursos Renovables: Crecimiento Logístico y Óptimo Bioeconómico}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.76]
+        % Ejes
+        \draw[->, thick, aceroAcento] (0,0) -- (6.8,0) node[right, font=\scriptsize] {$S$ (stock)};
+        \draw[->, thick, aceroAcento] (0,0) -- (0,4.5) node[above, font=\scriptsize] {$G(S), h$};
+        % Curva logística G(S) = g S (1 - S/K)
+        \draw[azulPrincipal, very thick, domain=0:6.0, samples=50] plot (\x, {0.4*\x*(6-\x)});
+        \node[azulPrincipal, font=\scriptsize\bfseries] at (4.9,3.3) {$G(S) = gS\left(1-\frac{S}{K}\right)$};
+        % Tangente de pendiente r en S*
+        \draw[naranjaAcento, thick, dashed] (0.8, 2.34) -- (3.6, 4.35);
+        \node[naranjaAcento, font=\tiny\bfseries] at (1.55,3.7) {pendiente $= r$};
+        % RMS en S = 3
+        \draw[dotted, thick, verdeAcento] (3.0,0) -- (3.0,3.6);
+        \fill[verdeAcento] (3.0,3.6) circle (2.8pt);
+        \node[below, verdeAcento, font=\scriptsize\bfseries] at (3.0,0) {$S_{RMS}$};
+        \node[above, verdeAcento, font=\tiny\bfseries] at (3.0,3.65) {RMS};
+        % Optimo bioeconomico S* = 2.1
+        \draw[dotted, thick, naranjaAcento] (2.1,0) -- (2.1,3.276);
+        \fill[naranjaAcento] (2.1,3.276) circle (2.8pt);
+        \node[below, naranjaAcento, font=\scriptsize\bfseries] at (2.1,0) {$S^*$};
+        % Acceso abierto S_AA = 0.9
+        \draw[dotted, thick, rojoAcento] (0.9,0) -- (0.9,1.836);
+        \fill[rojoAcento] (0.9,1.836) circle (2.8pt);
+        \node[below, rojoAcento, font=\scriptsize\bfseries] at (0.9,0) {$S_{AA}$};
+        % Capacidad de carga K
+        \node[below, aceroAcento, font=\scriptsize\bfseries] at (6.0,0) {$K$};
+        \fill[aceroAcento] (6.0,0) circle (2.2pt);
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \indicador{Regla Fundamental (sin efecto stock)}{azulPrincipal}{$G'(S^*) = r$}
+      \indicador{Regla General (con efecto stock)}{verdeAcento}{$G'(S^*) - \dfrac{C_S(S^*)}{p - C_h(S^*)} = r$}
+      {\footnotesize
+        $\bullet$ \textbf{RMS:} criterio biológico donde $G'(S_{RMS}) = 0 \Rightarrow S_{RMS} = K/2$ y $G_{max} = gK/4$.\\[2pt]
+        $\bullet$ Sin efecto stock y con $r > 0$, se cumple $S^* < S_{RMS}$.\\[2pt]
+        $\bullet$ Con efecto stock ($C_S < 0$), $S^*$ aumenta y puede superar $S_{RMS}$. Si $r > g$ y $c \approx 0$, puede ser óptima la extinción (Clark).
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{El RMS es un criterio biológico; el óptimo económico incorpora la tasa de descuento $r$ y el efecto stock.}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 9: TRAGEDIA DE LOS COMUNES Y GORDON-SCHAEFER (GRÁFICO TIKZ 3)
+% ------------------------------------------------------------------------------
+\begin{frame}{7. Tragedia de los Comunes y Modelo de Gordon--Schaefer}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.70]
+        % Ejes
+        \draw[->, thick, aceroAcento] (0,0) -- (6.4,0) node[right, font=\scriptsize] {$E$ (esfuerzo)};
+        \draw[->, thick, aceroAcento] (0,0) -- (0,4.3) node[above, font=\scriptsize] {$IT, CT$};
+        % IT(E) = 1.6 E - 0.28 E^2 -> max en E=2.857, IT=2.286; cruza 0 en 5.71
+        % Escala mejor: IT(E) = 2.4 E - 0.4 E^2 (max en E=3, IT=3.6; cruza 0 en E=6)
+        % CT(E) = 0.6 E -> E_AA: 2.4 - 0.4E = 0.6 => E_AA = 4.5, IT=2.7
+        % E*: 2.4 - 0.8E = 0.6 => E* = 2.25, IT=3.375, CT=1.35, renta=2.025
+        \draw[azulPrincipal, very thick, domain=0:5.8, samples=50] plot (\x, {2.4*\x - 0.4*\x*\x});
+        \node[azulPrincipal, font=\scriptsize\bfseries] at (3.6,3.75) {$IT(E)$};
+        \draw[rojoAcento, very thick] (0,0) -- (5.8,3.48) node[right, font=\scriptsize\bfseries] {$CT(E) = wE$};
+        % Renta maxima en E* = 2.25
+        \draw[dotted, thick, verdeAcento] (2.25,0) -- (2.25,1.35);
+        \draw[<->, verdeAcento, very thick] (2.25,1.35) -- (2.25,3.375);
+        \node[left, verdeAcento, font=\scriptsize\bfseries] at (2.20,2.35) {$\pi^*$};
+        \fill[verdeAcento] (2.25,3.375) circle (2.4pt);
+        \node[below, verdeAcento, font=\scriptsize\bfseries] at (2.25,0) {$E^*$};
+        % Acceso abierto E_AA = 4.5
+        \draw[dotted, thick, rojoAcento] (4.5,0) -- (4.5,2.7);
+        \fill[rojoAcento] (4.5,2.7) circle (2.6pt);
+        \node[below, rojoAcento, font=\scriptsize\bfseries] at (4.5,0) {$E_{AA}$};
+        \node[above right, rojoAcento, font=\tiny\bfseries] at (4.5,2.7) {$\pi = 0$};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \tarjeta{rojoAcento}{Disipación de la Renta en Acceso Abierto}{
+        \begin{itemize}\setlength{\itemsep}{1pt}
+          \item \textbf{Óptimo social ($E^*$):} $IMg(E^*) = w \Rightarrow$ renta máxima $\pi^*$.
+          \item \textbf{Acceso abierto ($E_{AA}$):} $IMe(E_{AA}) = w \Rightarrow \pi = 0$ (sobreexplotación).
+        \end{itemize}
+      }
+      \tarjeta{verdeAcento}{Soluciones Institucionales (Ostrom e ITQ)}{
+        \begin{itemize}\setlength{\itemsep}{0pt}
+          \item \textbf{ITQ / LMCE (Perú):} cuotas individuales sobre la CTA eliminan la ``carrera olímpica''.
+          \item \textbf{Impuesto al esfuerzo:} fija $\tau = IMe(E^*) - w$.
+          \item \textbf{Ostrom:} exclusión y monitoreo comunitario evitan el acceso abierto.
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{En acceso abierto se iguala el ingreso medio al costo marginal, disipando por completo la renta económica.}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 10: EJERCICIO RESUELTO II (RENOVABLES Y ACCESO ABIERTO)
+% ------------------------------------------------------------------------------
+\begin{frame}{8. Ejercicio Resuelto II: Óptimo Bioeconómico y Acceso Abierto}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \tarjeta{azulPrincipal}{Problema A: RMS vs.\ Óptimo Económico}{
+        Crecimiento $G(S) = 0.25 S(1 - S/1000)$, sin efecto stock, con $r = 5\%$. Compare RMS y óptimo económico.\\[2pt]
+        \textbf{Resolución paso a paso:}
+        \begin{enumerate}\setlength{\itemsep}{1pt}
+          \item \textbf{RMS:} $S_{RMS} = K/2 = \mathbf{500}$; $G_{max} = 0.25(1000)/4 = \mathbf{62.5}$.
+          \item \textbf{Derivada:} $G'(S) = 0.25 - 0.0005 S$.
+          \item \textbf{Óptimo económico} ($G'(S^*) = r$):
+          $0.25 - 0.0005 S^* = 0.05 \Rightarrow \mathbf{S^* = 400 < S_{RMS}}$.
+          \item \textbf{Cosecha sostenible:} $h^* = G(400) = 0.25(400)(0.6) = \mathbf{60}$.
+        \end{enumerate}
+      }
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \tarjeta{naranjaAcento}{Problema B: Gordon--Schaefer e Impuesto}{
+        Ingreso $IT(E) = 120E - 2E^2$ y costo $CT(E) = 20E$. Halle $E^*$, $E_{AA}$, $\pi^*$ y el impuesto óptimo $\tau$.\\[2pt]
+        \textbf{Resolución paso a paso:}
+        \begin{enumerate}\setlength{\itemsep}{1pt}
+          \item \textbf{Óptimo social} ($IMg = w$): $120 - 4E^* = 20 \Rightarrow \mathbf{E^* = 25}$.
+          \item \textbf{Renta máxima:} $\pi^* = (3000 - 1250) - 500 = \mathbf{1250}$.
+          \item \textbf{Acceso abierto} ($IMe = w$): $120 - 2E_{AA} = 20 \Rightarrow \mathbf{E_{AA} = 50}$ ($\pi = 0$).
+          \item \textbf{Impuesto óptimo:} $IMe(25) = 70 = 20 + \tau \Rightarrow \mathbf{\tau = 50}$.
+        \end{enumerate}
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{Frente al acceso abierto, el impuesto óptimo eleva el costo privado del esfuerzo hasta igualar $IMe(E^*)$.}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 11: MINERALES CRÍTICOS Y TRANSICIÓN ENERGÉTICA
+% ------------------------------------------------------------------------------
+\begin{frame}{9. Minerales Críticos, Tierras Raras y Transición Energética}
+  \vspace{0.02cm}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+      \centering
+      {\footnotesize\textbf{Demanda mineral de la transición energética}}\\[4pt]
+      \scriptsize
+      \begin{tabular}{@{}p{1.9cm}p{3.0cm}p{2.3cm}@{}}
+        \toprule
+        \textbf{Mineral} & \textbf{Uso en transición} & \textbf{Riesgo / Rol Perú} \\
+        \midrule
+        \textbf{Cobre (Cu)} & Redes eléctricas, solar, eólica, EV & Perú: top 2--3 productor mundial. \\[3pt]
+        \textbf{Litio (Li)} & Baterías ion-litio (EV y redes) & Potencial en Puno (Falchani). \\[3pt]
+        \textbf{Cobalto / Níquel} & Cátodos de alta densidad & Alta concentración (RDC / Indonesia). \\[3pt]
+        \textbf{Tierras Raras} & Imanes permanentes (Nd, Pr, Dy) & Dominio de China en refinación. \\[3pt]
+        \textbf{Plata / Zinc} & Paneles solares y galvanizado & Perú: líder global en reservas. \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \tarjeta{azulPrincipal}{Fundamentos Económicos}{
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item \textbf{Criticidad:} alta importancia tecnológica + elevado riesgo de suministro (alto $HHI$ geopolítico).
+          \item \textbf{Inelasticidad de corto plazo:} 10--15 años entre descubrimiento y mina operativa generan ciclos de precios volátiles.
+          \item \textbf{Tierras raras (REE):} no son escasas en la corteza, pero su refinación es compleja y contaminante.
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{La transición energética multiplica la intensidad mineral de la economía global y refuerza el rol del Perú.}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 12: POSICIÓN GEOECONÓMICA DEL PERÚ Y DINÁMICA DE RESERVAS
+% ------------------------------------------------------------------------------
+\begin{frame}{10. Dinámica de Reservas, Reciclaje y Desafíos del Sector Minero}
+  \vspace{0.02cm}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \tarjeta{azulPrincipal}{Recursos vs.\ Reservas y Ley de Mineral}{
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item \textbf{Reservas probadas:} concepto dinámico que depende de conocimiento geológico, precios y tecnología.
+          \item \textbf{Degradación de ley:} en pórfidos de cobre peruanos, menores leyes implican costos crecientes ($\partial C/\partial S < 0$) y mayor uso de energía y agua.
+          \item \textbf{Reciclaje (oferta secundaria):} amplía la elasticidad de oferta de largo plazo y modera alzas de precios.
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \tarjeta{rojoAcento}{Riesgos Macroeconómicos e Informales}{
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item \textbf{Enfermedad holandesa:} auges mineros aprecian el tipo de cambio real y restan competitividad a otros sectores transables.
+          \item \textbf{Minería ilegal/informal:} reproduce el equilibrio de \textbf{acceso abierto} con disipación de rentas y graves externalidades por mercurio.
+          \item \textbf{Sustitución tecnológica:} baterías de sodio actúan como \textit{backstop} parcial sobre la renta esperada del litio.
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{Las reservas minerales son dinámicas y responden a precios, innovación, reciclaje y calidad institucional.}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 13: EXPLORACIÓN GEOLÓGICA COMO BIEN PÚBLICO (INGEMMET)
+% ------------------------------------------------------------------------------
+\begin{frame}{11. Exploración Geológica como Bien Público: Rol del INGEMMET}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \tarjeta{azulPrincipal}{Fallas de Mercado y Rol del INGEMMET}{
+        \begin{itemize}\setlength{\itemsep}{1pt}
+          \item \textbf{Bien público de información:} los mapas geológicos son \textbf{no rivales} y generan \textit{spillovers} positivos que provocan subinversión privada.
+          \item \textbf{Carta Geológica Nacional y GEOCATMIN:} información geocientífica abierta (costo marginal de difusión $\approx 0$).
+          \item \textbf{SIDEMCAT y concesiones:} cuadrículas UTM que otorgan seguridad jurídica; la \textbf{penalidad por inactividad} combate el acaparamiento especulativo.
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \tarjeta{verdeAcento}{Ejemplo: Valor Esperado de la Información}{
+        Una empresa evalúa explorar con costo $C = 15$ M USD y beneficio neto $B = 100$ M USD si halla depósito:
+        \begin{itemize}\setlength{\itemsep}{1pt}
+          \item \textbf{Sin Carta Geológica} ($p = 10\%$):
+          \[
+            VE_0 = 0.10(100) - 15 = \mathbf{-5\text{ M USD}} \;(\text{no invierte})
+          \]
+          \item \textbf{Con Carta Geológica INGEMMET} ($p = 25\%$):
+          \[
+            VE_1 = 0.25(100) - 15 = \mathbf{+10\text{ M USD}} \;(\text{sí invierte})
+          \]
+          \item \textbf{Valor social de la información:} $\Delta VE = \mathbf{+15\text{ M USD}}$.
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{La información geocientífica precompetitiva del INGEMMET corrige la subinversión y atrae exploración formal.}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 14: SÍNTESIS Y CLAVES DE EXAMEN
+% ------------------------------------------------------------------------------
+\begin{frame}{Síntesis y Claves de Examen (Módulo III)}
+  \vspace{0.02cm}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \tarjeta{azulPrincipal}{Fórmulas Imprescindibles}{
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item \textbf{Hotelling básico:} $\lambda_t = \lambda_0 e^{rt}$, \; $p_t = c + \lambda_0 e^{rt}$.
+          \item \textbf{Tasa del precio ($c>0$):} $\dot{p}_t/p_t = r(p_t - c)/p_t < r$.
+          \item \textbf{Costos en stock:} $\dot{\lambda}_t = r\lambda_t + \partial C/\partial S_t < r\lambda_t$.
+          \item \textbf{Logística:} $S_{RMS} = K/2$, \; $G_{max} = gK/4$, \; $G'(S^*) = r$.
+          \item \textbf{Acceso abierto:} $IT(E_{AA}) = CT(E_{AA}) \Rightarrow \pi = 0$.
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \tarjeta{rojoAcento}{Trampas Frecuentes en Examen}{
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item Hacer crecer $p_t$ a la tasa $r$ cuando $c > 0$ (solo crece a $r$ la \textbf{renta} $p_t - c$).
+          \item Suponer que el RMS es el óptimo económico: con $r>0$ y $C_S=0$, siempre $S^* < S_{RMS}$.
+          \item Creer que el monopolio sobreexplota agotables: con demanda lineal es \textbf{más conservacionista}.
+          \item Confundir el rol del INGEMMET (geología y concesiones) con fiscalización ambiental (OEFA).
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{Domina Hotelling, el óptimo bioeconómico frente al acceso abierto y el valor público de la información geológica.}
+\end{frame}
+
+\end{document}

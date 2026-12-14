@@ -1,0 +1,53 @@
+\newpage
+\section*{Solucionario completo}
+
+\sol{1}{A}{El Teorema de Gauss-Markov establece que MCO es BLUE bajo linealidad, muestra aleatoria, no colinealidad perfecta, exogeneidad estricta y homocedasticidad; la normalidad solo se requiere para inferencia exacta ($t, F$) en muestras pequeñas.}
+\sol{2}{B}{Las condiciones de primer orden de MCO ($X'e = 0$) implican que cuando hay intercepto, $\sum e_i = 0$, $\sum x_{ij}e_i = 0$ y $\sum \hat{y}_i e_i = 0$.}
+\sol{3}{C}{Añadir un regresor nunca incrementa $SCR$, por lo que $R^2$ no puede bajar; sin embargo, $\bar{R}^2$ penaliza la pérdida de grados de libertad y solo sube si $|t| > 1$ para la variable agregada.}
+\sol{4}{D}{Para una única restricción lineal ($q = 1$), el estadístico $F$ con $(1, n-k-1)$ grados de libertad equivale exactamente a $t^2$, arrojando el mismo $p$-valor bilateral.}
+\sol{5}{A}{En un modelo log-lin, $\beta_1 = \frac{\partial \ln Y}{\partial X} \approx \frac{\Delta Y / Y}{\Delta X}$, por lo que un incremento unitario en $X$ implica una variación porcentual aproximada de $100\beta_1\%$ en $Y$.}
+\sol{6}{B}{La multicolinealidad imperfecta no viola los supuestos de Gauss-Markov: MCO sigue siendo BLUE, pero las altas covarianzas entre regresores inflan los errores estándar, ampliando los IC y reduciendo los estadísticos $t$.}
+\sol{7}{C}{La heterocedasticidad no afecta la exogeneidad ($E[u\mid X]=0$), por lo que MCO permanece insesgado y consistente; sin embargo, deja de ser de varianza mínima (no BLUE) y las fórmulas clásicas de errores estándar fallan.}
+\sol{8}{D}{La prueba de White regresa los residuos al cuadrado sobre los regresores originales, sus cuadrados y sus productos cruzados, detectando formas generales de heterocedasticidad sin asumir una especificación particular.}
+\sol{9}{A}{Si $y_{t-1}$ es regresor y $u_t$ está autocorrelacionado, entonces $y_{t-1}$ depende de $u_{t-1}$, que a su vez se correlaciona con $u_t$; esto viola la exogeneidad contemporánea y hace a MCO inconsistente.}
+\sol{10}{B}{El estadístico Durbin-Watson solo evalúa autocorrelación AR(1) y se sesga hacia $2$ en presencia de $y_{t-1}$; la prueba LM de Breusch-Godfrey evalúa orden superior $p$ y admite regresores endógenos rezagados.}
+\sol{11}{C}{Las tres fuentes clásicas de endogeneidad son: variable omitida relevante correlacionada con un regresor incluido, determinación simultánea (causalidad inversa) y error de medición clásico en una variable explicativa.}
+\sol{12}{D}{El sesgo por variable omitida es $\beta_2 \cdot \frac{\text{Cov}(X_1, X_2)}{\text{Var}(X_1)}$. Como $\beta_2 > 0$, $\text{Cov}(X_1, X_2) < 0$ y $\text{Var}(X_1) > 0$, el sesgo resultante es negativo.}
+\sol{13}{A}{Un instrumento válido debe estar suficientemente correlacionado con la variable endógena (relevancia, verificada con $F > 10$ en 1ª etapa) y afectar a $Y$ solo a través de $X$ (exogeneidad, $\text{Cov}(Z, u) = 0$).}
+\sol{14}{B}{Bajo $H_0$ de exogeneidad, tanto MCO como MC2E son consistentes, pero MCO es más eficiente; rechazar $H_0$ evidencia endogeneidad y justifica usar MC2E.}
+\sol{15}{C}{En el MPL, $\hat{y}_i$ puede ser menor que $0$ o mayor que $1$, la varianza condicional $p_i(1-p_i)$ es intrínsecamente heterocedástica y asume efectos marginales constantes en todo el dominio de $X$.}
+\sol{16}{D}{Como $\frac{\partial P(Y=1\mid X)}{\partial x_j} = g(X\beta)\beta_j$ y la densidad $g(\cdot) > 0$, el signo de $\beta_j$ coincide con el del efecto marginal, pero su magnitud depende del punto $X$ evaluado.}
+\sol{17}{A}{Efectos Fijos permite correlación arbitraria entre la heterogeneidad no observada $\alpha_i$ y los regresores $X_{it}$, mientras que Efectos Aleatorios requiere $\text{Cov}(\alpha_i, X_{it}) = 0$ para ser consistente.}
+\sol{18}{B}{Al transformar las variables restando su media temporal ($x_{it} - \bar{x}_i$), cualquier regresor constante en el tiempo (como ubicación geográfica o altitud) se convierte en cero y no es identificable.}
+\sol{19}{C}{La estacionariedad débil exige $E[y_t] = \mu$, $\text{Var}(y_t) = \sigma^2 < \infty$ y $\text{Cov}(y_t, y_{t-h}) = \gamma_h$, dependiendo únicamente de la distancia temporal $h$ y no del periodo $t$.}
+\sol{20}{D}{En la prueba ADF ($\Delta y_t = \alpha + \gamma y_{t-1} + \sum \delta_j \Delta y_{t-j} + \varepsilon_t$), $H_0: \gamma = 0$ indica raíz unitaria ($I(1)$); rechazarla con los valores críticos de Dickey-Fuller respalda estacionariedad.}
+\sol{21}{A}{Dos series $I(1)$ están cointegradas si comparten una tendencia estocástica común tal que existe un vector cointegrador $(1, -\beta)$ cuya combinación lineal $y_t - \beta x_t$ es estacionaria $I(0)$.}
+\sol{22}{B}{La causalidad de Granger es un concepto de precedencia predictiva: $X$ Granger-causa a $Y$ si los rezagos de $X$ son conjuntamente significativos (prueba $F$ o Wald) en la ecuación de $Y$.}
+\sol{23}{C}{Por MCO simple: $\hat{\beta}_1 = \text{Cov}(X,Y)/\text{Var}(X) = 12/8 = 1.50$, y el intercepto es $\hat{\beta}_0 = \bar{y} - \hat{\beta}_1\bar{x} = 10 - 1.50(4) = 4.00$.}
+\sol{24}{D}{$R^2 = SCE/SCT = 160/200 = 0.80$. Con $n-1=24$ y $n-k-1=20$, $\bar{R}^2 = 1 - (1 - 0.80)(24/20) = 1 - 0.20(1.2) = 1 - 0.24 = 0.76$.}
+\sol{25}{A}{$t = \hat{\beta}_1 / ee(\hat{\beta}_1) = 0.60 / 0.20 = 3.00$. El intervalo al 95\% es $0.60 \pm 2.0(0.20) = [0.20,\; 1.00]$, que no contiene al $0$.}
+\sol{26}{B}{El estadístico $F$ global es $F = \frac{R^2/k}{(1-R^2)/(n-k-1)} = \frac{0.60/3}{0.40/20} = \frac{0.20}{0.02} = 10.00$.}
+\sol{27}{C}{La fórmula del test $F$ de exclusión es $F = \frac{(SCR_R - SCR_{NR})/q}{SCR_{NR}/(n-k-1)} = \frac{(150-120)/2}{120/20} = \frac{15}{6} = 2.50$.}
+\sol{28}{D}{$\text{VIF}_j = \frac{1}{1 - R_j^2} = \frac{1}{1 - 0.92} = \frac{1}{0.08} = 12.50$. Al superar la regla práctica de $10$, indica multicolinealidad severa.}
+\sol{29}{A}{El estadístico Multiplicador de Lagrange de Breusch-Pagan es $LM = n R^2_{\text{aux}} = 80 \times 0.15 = 12.00$, que bajo $H_0$ de homocedasticidad sigue asintóticamente una $\chi^2_3$.}
+\sol{30}{B}{En muestras grandes, $DW \approx 2(1 - \hat{\rho}) = 2(1 - 0.70) = 0.60$. Al estar muy por debajo de $2$, evidencia fuerte autocorrelación positiva de primer orden.}
+\sol{31}{C}{El estimador IV simple (exactamente identificado) se define como $\hat{\beta}_{\text{IV}} = \frac{\text{Cov}(Z, Y)}{\text{Cov}(Z, X)} = \frac{18}{6} = 3.00$.}
+\sol{32}{D}{El sesgo de variable omitida es $E[\hat{\beta}_1] - \beta_1 = \beta_2 \frac{\text{Cov}(X_1, X_2)}{\text{Var}(X_1)} = 2.0 \times \frac{3.0}{6.0} = +1.0$.}
+\sol{33}{A}{En $z = X\hat{\beta} = 0$, $\hat{P} = \Lambda(0) = \frac{1}{1+e^0} = 0.50$. La densidad logística es $\Lambda(0)[1-\Lambda(0)] = 0.25$, por lo que el efecto marginal es $0.25 \times 0.80 = 0.20$.}
+\sol{34}{B}{En un modelo log-log, el coeficiente $\hat{\beta}_1 = 1.4$ representa directamente la elasticidad precio de la inversión minera: ante un aumento de $5\%$ en $P^{\text{Cu}}$, $I_t$ aumenta en $1.4 \times 5\% = 7.0\%$.}
+\sol{35}{C}{La media temporal de la región $i$ es $\bar{y}_i = (10 + 14 + 18)/3 = 14$. Al restar $\bar{y}_i$ se obtiene $[10-14,\; 14-14,\; 18-14] = [-4,\; 0,\; +4]$.}
+\sol{36}{D}{Como $|\phi| = 0.6 < 1$, el proceso es estacionario. Su media es $\mu = c/(1-\phi) = 4/0.4 = 10.0$ y su varianza es $\sigma_\varepsilon^2/(1-\phi^2) = 6.4/(1-0.36) = 6.4/0.64 = 10.0$.}
+\sol{37}{A}{Sustituyendo en el MCE: $E[\Delta y_t] = 0.5(4) - 0.25(8) = 2.0 - 2.0 = 0.0$. El choque positivo de corto plazo es neutralizado por el ajuste hacia abajo desde un nivel previo por encima del equilibrio.}
+\sol{38}{B}{Bajo $H_0$ del test de Hausman, $\text{Cov}(\alpha_i, X_{it}) = 0$ y EA es consistente y eficiente. Con $p = 0.004 < 0.05$ se rechaza $H_0$, evidenciando que EA es inconsistente y se debe usar Efectos Fijos.}
+\sol{39}{C}{La altitud media regional es una característica constante en el tiempo; la transformación *within* ($x_{it} - \bar{x}_i$) la convierte en cero y absorbe su efecto dentro del efecto fijo $\alpha_i$.}
+\sol{40}{D}{Granger y Newbold mostraron que regresar dos series $I(1)$ independientes genera $R^2$ artificialmente alto, estadísticos $t$ inflados y fuerte autocorrelación residual ($DW$ cercano a $0$, cumpliendo $DW < R^2$).}
+\sol{41}{A}{Cuando $y_t, x_t \sim I(1)$ están cointegradas ($\hat{u}_t \sim I(0)$), el teorema de representación de Granger establece que existe un MCE; estimar solo en primeras diferencias omitiría el ajuste al equilibrio de largo plazo.}
+\sol{42}{B}{Logit y Probit restringen las probabilidades predichas estrictamente al intervalo $(0, 1)$ y permiten que el impacto marginal del atraso varíe según el nivel de riesgo inicial de la concesión.}
+\sol{43}{C}{Para identificar una ecuación de oferta, el instrumento debe ser un desplazador exógeno de la demanda (ej. demanda industrial externa) que mueva el precio (relevancia) sin entrar en la función de costos de oferta (exclusión).}
+\sol{44}{D}{La regla de Staiger y Stock exige $F > 10$ en la primera etapa; con $F = 3.2$ el instrumento es débil, provocando que MC2E tenga gran varianza, sesgo hacia MCO en muestras finitas e intervalos de confianza distorsionados.}
+\sol{45}{A}{Ante heterocedasticidad en corte transversal, MCO sigue siendo consistente; reportar errores estándar robustos de White (HC) restablece la validez asintótica de las pruebas $t$ y $F$ sin especificar la forma exacta de $\sigma_i^2$.}
+\sol{46}{B}{Cuando existe una variable dependiente rezagada ($Y_{t-1}$), el estadístico $DW$ está sesgado hacia $2$ (ocultando autocorrelación); en ese contexto debe emplearse el test $h$ de Durbin o, preferiblemente, Breusch-Godfrey.}
+\sol{47}{C}{Los errores estándar de Newey-West (HAC: Heteroskedasticity and Autocorrelation Consistent) corrigen simultáneamente ambos problemas en series de tiempo manteniendo la estimación puntual MCO.}
+\sol{48}{D}{El síntoma clásico de multicolinealidad severa es un $R^2$ alto y prueba $F$ global significativa combinados con estadísticos $t$ individuales bajos y $\text{VIF} > 10$, reflejando que los regresores comparten casi la misma información.}
+\sol{49}{A}{La causalidad de Granger unidireccional significa que el historial del precio del oro ayuda a predecir los petitorios mineros más allá del propio historial de petitorios, sin constituir por sí sola prueba de causalidad estructural libre de terceros factores.}
+\sol{50}{B}{El error de medición clásico en un regresor induce correlación negativa entre $X$ y el error compuesto ($u - \beta_1 w$), generando sesgo de atenuación: $\text{plim}\,\hat{\beta}_1 = \beta_1 \frac{\text{Var}(X^*)}{\text{Var}(X^*) + \text{Var}(w)}$, acercándolo a cero.}

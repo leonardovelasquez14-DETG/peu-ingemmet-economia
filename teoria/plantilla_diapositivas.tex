@@ -1,0 +1,82 @@
+\documentclass[aspectratio=169, 10pt]{beamer}
+\usepackage{backbone_beamer}
+
+% ==============================================================================
+% METADATOS DEL MÓDULO (Editar para cada curso / módulo)
+% ==============================================================================
+\title[Módulo I: Nombre del Módulo]{Módulo I: Nombre Completo del Módulo}
+\subtitle{Curso de Extensión Universitaria · Especialidad}
+\author[CEU INSTITUCIÓN · Especialidad]{BackBone Academy}
+\institute{Preparación Integral para Cursos de Extensión Universitaria}
+\date[2026]{2026}
+
+\begin{document}
+
+% PORTADA
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+% MAPA CONCEPTUAL (3 TARJETAS + RECUADRO CLAVE + MENSAJE FINAL)
+\begin{frame}{Mapa Conceptual del Módulo}
+  \vspace{0.05cm}
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}
+      \tarjeta{azulPrincipal}{1. Bloque Teórico}{
+        \begin{itemize}
+          \item Concepto central 1.
+          \item Propiedad o teorema clave.
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \tarjeta{naranjaAcento}{2. Herramientas Cuantitativas}{
+        \begin{itemize}
+          \item Modelo / formulación matemática.
+          \item Optimización y estática comparativa.
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \tarjeta{verdeAcento}{3. Aplicación Institucional}{
+        \begin{itemize}
+          \item Marco regulatorio o sectorial.
+          \item Casos tipo examen de admisión.
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+
+  \vspace{0.15cm}
+  \recuadroclave{
+    \small\textbf{Idea fuerza:} Resuma aquí el principio unificador del módulo en 1--2 líneas claras.
+  }
+  \mensajefinal{Conclusión de una sola línea sin desborde vertical.}
+\end{frame}
+
+% DIAPOSITIVA CON GRÁFICO TIKZ + INDICADORES
+\begin{frame}{1. Tema Principal y Análisis Gráfico}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.75]
+        \draw[->, thick, aceroAcento] (0,0) -- (6.2,0) node[right, font=\scriptsize] {$X$};
+        \draw[->, thick, aceroAcento] (0,0) -- (0,4.5) node[above, font=\scriptsize] {$Y$};
+        \draw[azulPrincipal, very thick] (0.6,3.8) -- (5.4,0.8) node[right, font=\scriptsize] {$D$};
+        \draw[rojoAcento, very thick] (0.6,0.8) -- (5.4,3.8) node[right, font=\scriptsize] {$S$};
+        \fill[verdeAcento] (3.0,2.3) circle (3pt) node[above=4pt, font=\scriptsize\bfseries] {$E^*$};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \indicador{Condición de Equilibrio}{azulPrincipal}{$CMg = IMg$}
+      \indicador{Relación Clave}{verdeAcento}{$\Delta W > 0$}
+      {\footnotesize
+        $\bullet$ Punto analítico 1.\\[3pt]
+        $\bullet$ Punto analítico 2.
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{Mensaje clave de síntesis para el postulante.}
+\end{frame}
+
+\end{document}

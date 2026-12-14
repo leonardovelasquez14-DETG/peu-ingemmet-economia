@@ -1,0 +1,405 @@
+\section*{Bloque A. Fundamentos Teóricos}
+
+\q{Ante una muestra de datos económicos con presencia severa de valores atípicos extremos en la cola derecha, ¿qué par de estadísticos descriptivos mantiene mayor robustez?}
+\begin{opts}
+    \item La media aritmética junto con la varianza muestral corregida por grados de libertad.
+    \item La mediana junto con el rango intercuartílico ($Q_3 - Q_1$).
+    \item La media geométrica junto con el rango total calculado entre máximo y mínimo.
+    \item La desviación estándar muestral junto con el coeficiente de asimetría de Fisher.
+\end{opts}
+
+\q{¿Qué medida estadística permite comparar directamente la dispersión relativa de dos variables expresadas en unidades de medida diferentes (por ejemplo, gramos por tonelada frente a porcentajes)?}
+\begin{opts}
+    \item El coeficiente de variación ($CV = s / \bar{x}$).
+    \item La varianza muestral corregida calculada con denominador $n - 1$.
+    \item El rango intercuartílico expresado en las unidades originales de la serie.
+    \item La desviación media absoluta respecto a la mediana de cada conjunto.
+\end{opts}
+
+\q{En una distribución unimodal continua con asimetría positiva pronunciada (sesgada hacia la derecha), ¿qué relación de orden suele cumplirse entre sus medidas de tendencia central?}
+\begin{opts}
+    \item La media aritmética resulta menor que la mediana y esta a su vez es menor que la moda.
+    \item La moda, la mediana y la media aritmética coinciden exactamente en el mismo valor central.
+    \item La moda es menor que la mediana y la mediana es menor que la media aritmética.
+    \item La mediana supera simultáneamente a la moda y a la media aritmética por el sesgo derecho.
+\end{opts}
+
+\q{¿Cómo se clasifica una distribución de probabilidad cuyo coeficiente de exceso de curtosis ($g_2 = m_4/s^4 - 3$) resulta estrictamente positivo?}
+\begin{opts}
+    \item Platicúrtica, caracterizada por una densidad más aplanada y colas más ligeras que la Normal.
+    \item Mesocúrtica, con un grado de apuntamiento y peso de colas equivalente a la distribución Normal.
+    \item Asimétrica negativa, con mayor concentración de observaciones extremas en el cuadrante izquierdo.
+    \item Leptocúrtica, con colas más pesadas y mayor probabilidad de valores extremos que la Normal.
+\end{opts}
+
+\q{Sean $A$ y $B$ dos eventos con probabilidades estrictamente positivas ($P(A) > 0$ y $P(B) > 0$). Si $A$ y $B$ son mutuamente excluyentes, ¿qué se concluye sobre su independencia?}
+\begin{opts}
+    \item Son necesariamente independientes porque la ocurrencia de uno no altera al otro evento.
+    \item No pueden ser independientes, pues $P(A \cap B) = 0 \neq P(A)P(B)$.
+    \item Son independientes únicamente cuando la suma $P(A) + P(B)$ resulta exactamente igual a uno.
+    \item Su independencia depende de si ambos eventos pertenecen a una partición del espacio muestral.
+\end{opts}
+
+\q{Según la regla de la multiplicación de probabilidades, ¿a qué equivale la probabilidad conjunta $P(A \cap B)$ para dos eventos cualesquiera con $P(B) > 0$?}
+\begin{opts}
+    \item Al producto de la probabilidad condicional $P(A \mid B)$ por la probabilidad marginal $P(B)$.
+    \item A la suma de las probabilidades marginales $P(A) + P(B)$ menos la probabilidad condicional $P(A \mid B)$.
+    \item Al cociente entre la probabilidad de la unión $P(A \cup B)$ y la probabilidad marginal $P(B)$.
+    \item Al producto simple $P(A)P(B)$ sin requerir ninguna condición adicional sobre la relación entre ambos.
+\end{opts}
+
+\q{En el marco del teorema de Bayes, ¿qué función cumple el denominador $\sum_j P(B \mid A_j)P(A_j)$ en el cálculo de la probabilidad posterior $P(A_i \mid B)$?}
+\begin{opts}
+    \item Representa la probabilidad previa del evento $A_i$ antes de incorporar la evidencia muestral observada.
+    \item Mide la verosimilitud condicional de observar la hipótesis $A_i$ dado que la evidencia $B$ no ocurrió.
+    \item Expresa la probabilidad total de la evidencia $P(B)$ y normaliza las probabilidades posteriores.
+    \item Cuantifica la probabilidad conjunta de que ocurran simultáneamente todas las hipótesis de la partición.
+\end{opts}
+
+\q{Si $X$ es una variable aleatoria con media $\mu$ y varianza $\sigma^2$, y se define la transformación lineal $Y = aX + b$ con constantes reales $a, b$, ¿cuáles son $E[Y]$ y $\text{Var}(Y)$?}
+\begin{opts}
+    \item $E[Y] = a\mu + b$ y $\text{Var}(Y) = a\sigma^2 + b^2$, manteniendo el efecto aditivo de la constante $b$.
+    \item $E[Y] = a\mu$ y $\text{Var}(Y) = a^2\sigma^2 + b$, dado que la traslación modifica solo la dispersión.
+    \item $E[Y] = a\mu + b$ y $\text{Var}(Y) = |a|\sigma^2$, puesto que la varianza escala linealmente con la pendiente.
+    \item $E[Y] = a\mu + b$ y $\text{Var}(Y) = a^2\sigma^2$, pues la constante aditiva $b$ no altera la varianza.
+\end{opts}
+
+\q{Dadas dos variables aleatorias $X$ y $Y$ con varianzas finitas y covarianza $\text{Cov}(X, Y) \neq 0$, ¿cuál es la expresión correcta para $\text{Var}(X - Y)$?}
+\begin{opts}
+    \item $\text{Var}(X) - \text{Var}(Y) - 2\text{Cov}(X, Y)$, restando tanto la varianza de $Y$ como la covarianza.
+    \item $\text{Var}(X) + \text{Var}(Y) - 2\text{Cov}(X, Y)$, sumando ambas varianzas y restando el doble covarianza.
+    \item $\text{Var}(X) + \text{Var}(Y) + 2\text{Cov}(X, Y)$, independientemente del signo que acompañe a la variable $Y$.
+    \item $\text{Var}(X) - \text{Var}(Y) + 2\text{Cov}(X, Y)$, debido a que el signo negativo invierte la dispersión de $Y$.
+\end{opts}
+
+\q{¿Cuál de los siguientes requisitos es indispensable para modelar el número de éxitos en $n$ ensayos mediante una distribución Binomial $B(n, p)$?}
+\begin{opts}
+    \item Ensayos independientes con dos resultados posibles y probabilidad $p$ constante.
+    \item Ensayos dependientes realizados sin reposición sobre una población finita de tamaño reducido.
+    \item Una variable aleatoria continua definida sobre toda la recta real con simetría respecto a $np$.
+    \item Una probabilidad de éxito $p$ que cambia en cada repetición según el resultado inmediato anterior.
+\end{opts}
+
+\q{¿Qué propiedad distintiva caracteriza a una variable aleatoria discreta $X$ que sigue una distribución de Poisson con parámetro $\lambda > 0$?}
+\begin{opts}
+    \item Su varianza es estrictamente menor que su media en proporción igual a $(1 - \lambda)$.
+    \item Su distribución es perfectamente simétrica alrededor de $\lambda$ para cualquier valor positivo del parámetro.
+    \item Su esperanza matemática y su varianza son numéricamente iguales al parámetro $\lambda$.
+    \item Su soporte está acotado superiormente por un número máximo fijo de ensayos independientes $n$.
+\end{opts}
+
+\q{Al estandarizar una variable aleatoria Normal $X \sim \mathcal{N}(\mu, \sigma^2)$ mediante $Z = (X - \mu)/\sigma$, ¿qué distribución resulta?}
+\begin{opts}
+    \item Una distribución $t$-Student centrada en cero con $n - 1$ grados de libertad determinados por la muestra.
+    \item Una distribución Normal con media igual a $\mu/\sigma$ y varianza igual a $\sigma^2$.
+    \item Una distribución Chi-cuadrado con un grado de libertad definida sobre valores no negativos.
+    \item Una distribución Normal estándar con media igual a $0$ y varianza igual a $1$.
+\end{opts}
+
+\q{Al comparar la distribución $t$-Student con $\nu$ grados de libertad frente a la Normal estándar $\mathcal{N}(0, 1)$, ¿qué afirmación es correcta?}
+\begin{opts}
+    \item La distribución $t$ presenta colas más ligeras y menor varianza que la Normal estándar para todo $\nu$.
+    \item La distribución $t$ posee colas más pesadas que la Normal y converge a ella cuando $\nu \to \infty$.
+    \item La distribución $t$ es asimétrica positiva para grados de libertad bajos y simétrica solo si $\nu > 30$.
+    \item La distribución $t$ tiene varianza constante igual a $1$ sin depender de los grados de libertad $\nu$.
+\end{opts}
+
+\q{Si $X_1, \dots, X_n$ es una muestra aleatoria de una población Normal $\mathcal{N}(\mu, \sigma^2)$ con varianza muestral $S^2$, ¿qué distribución sigue el estadístico $(n-1)S^2/\sigma^2$?}
+\begin{opts}
+    \item Una distribución Chi-cuadrado con $n - 1$ grados de libertad ($\chi^2_{n-1}$).
+    \item Una distribución $t$-Student con $n - 1$ grados de libertad centrada en la varianza poblacional.
+    \item Una distribución Normal estándar independientemente del tamaño muestral seleccionado.
+    \item Una distribución $F$ de Fisher con $1$ grado de libertad en el numerador y $n$ en el denominador.
+\end{opts}
+
+\q{¿Cómo se construye teóricamente una variable aleatoria con distribución $F$ de Fisher con $(\nu_1, \nu_2)$ grados de libertad?}
+\begin{opts}
+    \item Como la suma ponderada de dos variables Normales estándar independientes elevadas al cuadrado.
+    \item Como el cociente entre una variable Normal estándar y la raíz cuadrada de una variable Chi-cuadrado.
+    \item Como el cociente de dos variables Chi-cuadrado independientes divididas por sus grados de libertad.
+    \item Como la diferencia estandarizada entre dos medias muestrales provenientes de poblaciones con igual varianza.
+\end{opts}
+
+\q{¿Qué establece el Teorema del Límite Central (TLC) respecto a la media muestral $\bar{X}$ de una muestra aleatoria i.i.d. de tamaño $n$ con media $\mu$ y varianza finita $\sigma^2$?}
+\begin{opts}
+    \item Que la distribución de la población original se aproxima necesariamente a una curva Normal al crecer $n$.
+    \item Que $\bar{X}$ es exactamente Normal para cualquier $n \ge 2$ sin importar la forma de la población original.
+    \item Que la varianza poblacional $\sigma^2$ disminuye a tasa $1/\sqrt{n}$ conforme se agregan más observaciones.
+    \item Que $(\bar{X} - \mu)/(\sigma/\sqrt{n})$ converge en distribución a $\mathcal{N}(0, 1)$ al crecer $n$.
+\end{opts}
+
+\q{¿Cuál es la relación exacta entre el Error Cuadrático Medio ($\text{ECM}$), la varianza y el sesgo de un estimador puntual $\hat{\theta}$ del parámetro $\theta$?}
+\begin{opts}
+    \item $\text{ECM}(\hat{\theta}) = \text{Var}(\hat{\theta}) + |\text{Sesgo}(\hat{\theta})|$, sumando el sesgo en valor absoluto.
+    \item $\text{ECM}(\hat{\theta}) = \text{Var}(\hat{\theta}) + [\text{Sesgo}(\hat{\theta})]^2$, igualando la varianza si es insesgado.
+    \item $\text{ECM}(\hat{\theta}) = \text{Var}(\hat{\theta}) - [\text{Sesgo}(\hat{\theta})]^2$, penalizando la dispersión con el sesgo.
+    \item $\text{ECM}(\hat{\theta}) = [\text{Var}(\hat{\theta})]^2 + [\text{Sesgo}(\hat{\theta})]^2$, combinando ambos términos al cuadrado.
+\end{opts}
+
+\q{En la teoría de estimación puntual, ¿qué indica que un estimador insesgado alcance la cota inferior de Cramér-Rao?}
+\begin{opts}
+    \item Que posee la mínima varianza posible entre todos los estimadores insesgados (es eficiente).
+    \item Que su sesgo muestral es ligeramente positivo pero converge a cero con mayor rapidez asintótica.
+    \item Que requiere necesariamente una muestra de tamaño infinito para superar a cualquier otro estimador.
+    \item Que minimiza la suma de errores absolutos incluso cuando la función de verosimilitud no es diferenciable.
+\end{opts}
+
+\q{¿Qué diferencia conceptual existe entre un estimador insesgado y un estimador consistente?}
+\begin{opts}
+    \item El insesgamiento es una propiedad asintótica para $n \to \infty$, mientras la consistencia aplica solo a muestras pequeñas.
+    \item Todo estimador consistente debe ser obligatoriamente insesgado para cualquier tamaño muestral finito $n$.
+    \item El insesgamiento refiere a $E[\hat{\theta}]=\theta$ en muestra finita; la consistencia a convergencia en probabilidad.
+    \item Un estimador insesgado siempre tiene menor varianza que uno consistente aunque su dispersión no disminuya con $n$.
+\end{opts}
+
+\q{¿Cuál de las siguientes propiedades corresponde al Estimador de Máxima Verosimilitud (EMV) bajo condiciones estándar de regularidad?}
+\begin{opts}
+    \item Es siempre estrictamente insesgado en muestras pequeñas independientemente de la distribución poblacional.
+    \item Carece de distribución asintótica conocida y solo puede evaluarse mediante remuestreo computacional.
+    \item No cumple la propiedad de invarianza cuando se aplican transformaciones continuas al parámetro estimado.
+    \item Es consistente, asintóticamente normal, asintóticamente eficiente e invariante ante reparametrizaciones.
+\end{opts}
+
+\q{¿Cuál es la interpretación frecuentista correcta de un intervalo de confianza al 95\% para la media poblacional $\mu$ calculado como $[1.12, 1.38]$?}
+\begin{opts}
+    \item Existe una probabilidad del 95\% de que el parámetro fijo $\mu$ se mueva dentro del intervalo $[1.12, 1.38]$.
+    \item El 95\% de las observaciones individuales de la población se encuentran contenidas entre $1.12$ y $1.38$.
+    \item Bajo muestreo repetido, el 95\% de los intervalos construidos con este método contendrán al verdadero $\mu$.
+    \item La media muestral de cualquier nueva muestra caerá entre $1.12$ y $1.38$ con una probabilidad exacta del 95\%.
+\end{opts}
+
+\q{En una prueba de hipótesis estadística, ¿qué representa exactamente el $p$-valor obtenido a partir de la muestra?}
+\begin{opts}
+    \item La probabilidad de que la hipótesis nula $H_0$ sea verdadera a la luz de la evidencia muestral recolectada.
+    \item La probabilidad de observar un estadístico tan o más extremo que el muestral bajo $H_0$ verdadera.
+    \item La probabilidad de cometer un error Tipo II ($\beta$) al no rechazar la hipótesis nula cuando es falsa.
+    \item El complemento de la potencia estadística del contraste evaluado sobre el valor verdadero del parámetro.
+\end{opts}
+
+\section*{Bloque B. Cálculo y Modelamiento}
+
+\q{Cinco muestras de testigo de perforación reportan las siguientes leyes de cobre (en \% Cu): $0.6, 0.8, 1.0, 1.2, 1.4$. ¿Cuál es la media muestral ($\bar{x}$) y la varianza muestral insesgada ($s^2$)?}
+\begin{opts}
+    \item $\bar{x} = 1.0\%$ y $s^2 = 0.10$ ($s \approx 0.316\%$).
+    \item $\bar{x} = 1.0\%$ y $s^2 = 0.08$ ($s \approx 0.283\%$).
+    \item $\bar{x} = 1.1\%$ y $s^2 = 0.12$ ($s \approx 0.346\%$).
+    \item $\bar{x} = 1.0\%$ y $s^2 = 0.25$ ($s = 0.500\%$).
+\end{opts}
+
+\q{En un proyecto polimetálico, las leyes de oro tienen media $\bar{x}_{\text{Au}} = 4.0$ g/t con $s_{\text{Au}} = 1.2$ g/t, mientras que las de cobre tienen $\bar{x}_{\text{Cu}} = 0.8\%$ con $s_{\text{Cu}} = 0.16\%$. ¿Qué indican sus coeficientes de variación?}
+\begin{opts}
+    \item $CV_{\text{Au}} = 20\%$ y $CV_{\text{Cu}} = 30\%$; el cobre presenta mayor dispersión relativa.
+    \item $CV_{\text{Au}} = 30\%$ y $CV_{\text{Cu}} = 20\%$; el oro presenta mayor dispersión relativa.
+    \item $CV_{\text{Au}} = 33.3\%$ y $CV_{\text{Cu}} = 20\%$; el oro presenta mayor dispersión relativa.
+    \item $CV_{\text{Au}} = 12\%$ y $CV_{\text{Cu}} = 16\%$; el cobre presenta mayor dispersión relativa.
+\end{opts}
+
+\q{En un catastro de concesiones mineras, la probabilidad de que un titular tenga declaración anual vigente es $P(A)=0.50$, la de haber pagado el derecho de vigencia a tiempo es $P(B)=0.40$, y $P(A \cup B)=0.70$. ¿Cuánto vale $P(A \mid B)$?}
+\begin{opts}
+    \item $0.20$, equivalente directamente a la probabilidad de intersección entre ambos eventos.
+    \item $0.40$, resultado de dividir la probabilidad conjunta entre la probabilidad marginal $P(A)$.
+    \item $0.50$, ya que $P(A \cap B) = 0.20$ y $P(A \mid B) = 0.20 / 0.40$.
+    \item $0.75$, obtenido mediante el cociente entre $P(A \cup B) - P(B)$ y la marginal $P(B)$.
+\end{opts}
+
+\q{En una franja metalogenética, el 20\% de los prospectos contiene mineralización rentable ($Y$). Una prueba geofísica detecta anomalía positiva en el 80\% de los yacimientos ($P(+ \mid Y)=0.80$) y arroja un 10\% de falsos positivos en zonas estériles ($P(+ \mid Y^c)=0.10$). Si un prospecto da resultado positivo, ¿cuál es $P(Y \mid +)$?}
+\begin{opts}
+    \item $80.0\%$, coincidiendo directamente con la sensibilidad diagnóstica de la prueba geofísica.
+    \item $50.0\%$, debido al equilibrio entre la tasa base de mineralización y los falsos positivos.
+    \item $40.0\%$, al ponderar la sensibilidad por la proporción de zonas estériles en la franja.
+    \item $66.7\%$ ($2/3$), al aplicar el teorema de Bayes sobre la probabilidad total de positivo.
+\end{opts}
+
+\q{Se ejecutan $n = 4$ sondajes diamantinos independientes en un blanco exploratorio donde cada sondaje tiene probabilidad $p = 0.25$ de interceptar veta económica. ¿Cuál es la probabilidad de obtener exactamente $2$ interceptaciones exitosas?}
+\begin{opts}
+    \item $0.2109$ ($27/128$), aplicando la función de probabilidad Binomial $B(4, 0.25)$.
+    \item $0.0352$ ($9/256$), omitiendo el coeficiente combinatorio de las formas de ordenamiento.
+    \item $0.4219$ ($27/64$), correspondiente a la probabilidad de obtener exactamente un éxito.
+    \item $0.3164$ ($81/256$), correspondiente a la probabilidad de no obtener ningún sondaje exitoso.
+\end{opts}
+
+\q{El ingreso de petitorios mineros en una oficina desconcentrada sigue un proceso de Poisson con tasa media $\lambda = 2$ petitorios por hora. ¿Cuál es la probabilidad de recibir al menos un petitorio en una hora determinada? (Considere $e^{-2} \approx 0.1353$).}
+\begin{opts}
+    \item $0.2707$, correspondiente a la probabilidad de recibir exactamente un petitorio en la hora.
+    \item $0.8647$, calculada mediante el complemento $1 - P(X = 0) = 1 - e^{-2}$.
+    \item $0.5940$, obtenida al restar de la unidad las probabilidades de cero y un petitorio.
+    \item $0.1353$, equivalente a evaluar la función de masa de Poisson en cero eventos.
+\end{opts}
+
+\q{Sean $X$ y $Y$ dos variables aleatorias de retornos mineros con $\text{Var}(X) = 4$, $\text{Var}(Y) = 9$ y $\text{Cov}(X, Y) = 2$. ¿Cuál es el valor exacto de $\text{Var}(2X - Y)$?}
+\begin{opts}
+    \item $25$, sumando $4\text{Var}(X) + \text{Var}(Y)$ sin incorporar el término de covarianza.
+    \item $33$, sumando erróneamente $+4\text{Cov}(X, Y)$ en lugar de restarlo por el signo de $Y$.
+    \item $17$, aplicando $2^2\text{Var}(X) + (-1)^2\text{Var}(Y) + 2(2)(-1)\text{Cov}(X, Y)$.
+    \item $13$, empleando un coeficiente lineal $2\text{Var}(X)$ sin elevar la constante al cuadrado.
+\end{opts}
+
+\q{La ley de cobre de un yacimiento tiene media $\mu = 1.20\%$ y desviación estándar $\sigma = 0.30\%$. Si se extrae una muestra aleatoria de $n = 36$ muestras, ¿cuál es la probabilidad aproximada por el TLC de que la media muestral $\bar{X}$ supere $1.30\%$? (Use $P(Z > 2.0) \approx 0.0228$).}
+\begin{opts}
+    \item $0.3707$, al estandarizar utilizando $\sigma = 0.30$ sin dividir entre $\sqrt{36}$.
+    \item $0.0455$, correspondiente a la probabilidad acumulada en ambas colas para $|Z| > 2.0$.
+    \item $0.1587$, equivalente a evaluar un puntaje estandarizado igual a una desviación estándar.
+    \item $0.0228$, dado que el error estándar es $0.05\%$ y $Z = (1.30 - 1.20)/0.05 = 2.0$.
+\end{opts}
+
+\q{Para estimar la ley media de zinc en un depósito con desviación poblacional conocida $\sigma = 0.40\%$, se obtiene una media muestral $\bar{x} = 2.50\%$ en $n = 64$ muestras. ¿Cuál es el intervalo de confianza al 95\% ($z_{0.025} = 1.96$)?}
+\begin{opts}
+    \item $[2.402\%,\; 2.598\%]$, con un margen de error de $\pm 0.098\%$.
+    \item $[2.304\%,\; 2.696\%]$, calculado con un error estándar igual al doble del valor real.
+    \item $[1.716\%,\; 3.284\%]$, utilizando $\sigma = 0.40\%$ sin dividirlo entre $\sqrt{64}$.
+    \item $[2.418\%,\; 2.582\%]$, empleando el valor crítico unilateral $z_{0.05} = 1.645$.
+\end{opts}
+
+\q{Se desea estimar el costo medio de perforación por metro con un margen de error máximo $E = 0.10$ miles de USD y un nivel de confianza del 95\% ($z = 1.96$), sabiendo que $\sigma = 0.50$ miles de USD. ¿Cuál es el tamaño muestral mínimo requerido?}
+\begin{opts}
+    \item $n = 68$ perforaciones, correspondiente a un nivel de confianza bilateral del 90\%.
+    \item $n = 97$ perforaciones, al redondear hacia arriba el resultado exacto $96.04$.
+    \item $n = 49$ perforaciones, resultado de dividir erróneamente por $2$ el cuadrado del cociente.
+    \item $n = 196$ perforaciones, omitiendo el valor de la desviación estándar en el numerador.
+\end{opts}
+
+\q{Un analista requiere estimar la proporción de concesiones mineras en estado de producción con un error máximo $E = 0.05$ y 95\% de confianza ($z = 1.96$), sin contar con información previa sobre $p$. ¿Cuál es el tamaño muestral conservador mínimo?}
+\begin{opts}
+    \item $n = 271$ concesiones, valor asociado a una confianza del 90\% con varianza máxima.
+    \item $n = 196$ concesiones, producto de emplear $p(1-p) = 0.125$ en vez del caso conservador.
+    \item $n = 385$ concesiones, redondeando al entero superior el valor $384.16$.
+    \item $n = 769$ concesiones, al duplicar el tamaño requerido para una prueba de dos colas.
+\end{opts}
+
+\q{En una muestra aleatoria de $n = 16$ testigos de una población normal con varianza desconocida, se obtiene una ley media $\bar{x} = 1.45\%$ y $s = 0.40\%$. Para contrastar $H_0: \mu = 1.25\%$, ¿cuál es el valor del estadístico $t$ y sus grados de libertad?}
+\begin{opts}
+    \item $t = 0.50$ con $15$ grados de libertad, sin dividir la desviación muestral entre $\sqrt{16}$.
+    \item $t = 2.00$ con $16$ grados de libertad, conservando el tamaño muestral sin restar parámetros.
+    \item $t = 4.00$ con $15$ grados de libertad, empleando la varianza $s^2$ en el denominador.
+    \item $t = 2.00$ con $15$ grados de libertad, dado que $EE = 0.40/4 = 0.10$ y $t = 0.20/0.10$.
+\end{opts}
+
+\q{Se evalúa si la proporción de titulares mineros que presentan su declaración en plazo supera $p_0 = 0.50$. En una muestra de $n = 100$ titulares, el $62\%$ cumplió a tiempo ($\hat{p} = 0.62$). ¿Cuál es el valor del estadístico $Z$ bajo $H_0$?}
+\begin{opts}
+    \item $Z = 2.40$, obtenido como $(0.62 - 0.50) / \sqrt{0.50(0.50)/100}$.
+    \item $Z = 1.20$, calculado utilizando un denominador igual al doble del error estándar bajo $H_0$.
+    \item $Z = 2.47$, al usar $\hat{p}(1-\hat{p})$ en lugar de $p_0(1-p_0)$ bajo la hipótesis nula.
+    \item $Z = 0.24$, al dividir la diferencia de proporciones entre $p_0 = 0.50$ directamente.
+\end{opts}
+
+\q{Un laboratorio controla la precisión de sus ensayos de plata exigiendo $\sigma_0^2 = 0.25$. En una muestra normal de $n = 21$ ensayos repetidos se obtiene $s^2 = 0.36$. ¿Cuál es el estadístico $\chi^2$ de contraste?}
+\begin{opts}
+    \item $\chi^2 = 30.24$, utilizando $n = 21$ en lugar de $n - 1 = 20$ grados de libertad.
+    \item $\chi^2 = 28.80$, al calcular $20 \times 0.36 / 0.25$ con $20$ grados de libertad.
+    \item $\chi^2 = 13.89$, producto de invertir el cociente entre la varianza muestral y la hipotética.
+    \item $\chi^2 = 24.00$, usando las desviaciones estándar $s$ y $\sigma_0$ en vez de las varianzas.
+\end{opts}
+
+\q{En un análisis de varianza (ANOVA) de un factor para comparar $k = 4$ zonas mineralizadas con un total de $N = 24$ muestras, se obtiene una suma de cuadrados entre grupos $SCE = 36$ y dentro de grupos $SCD = 80$. ¿Cuál es el estadístico $F$?}
+\begin{opts}
+    \item $F = 0.45$, resultado de dividir directamente $SCE / SCD$ sin ponderar por grados de libertad.
+    \item $F = 2.25$, calculado utilizando $k = 4$ y $N = 24$ en los denominadores de los cuadrados medios.
+    \item $F = 3.00$, ya que $CME = 36/3 = 12$, $CMD = 80/20 = 4$ y $F = 12/4$.
+    \item $F = 4.50$, resultante de asignar $2$ grados de libertad al numerador y $20$ al denominador.
+\end{opts}
+
+\section*{Bloque C. Sector Minero y Casos INGEMMET}
+
+\q{A partir del Caso 1, ¿qué par de estadísticos descriptivos debe priorizar el equipo geológico para resumir de manera confiable la ley típica y su dispersión en cada veta aurífera?}
+\begin{opts}
+    \item La media aritmética y la varianza muestral, pues utilizan todas las leyes extremas sin pérdida.
+    \item La media aritmética y el rango total, ya que resaltan el máximo potencial económico de la veta.
+    \item La moda y el coeficiente de variación, porque eliminan la necesidad de ordenar las muestras.
+    \item La mediana y el rango intercuartílico, pues no se distorsionan por el efecto pepita.
+\end{opts}
+
+\q{Continuando con el Caso 1, si el equipo desea contrastar si existen diferencias significativas en la distribución de leyes entre ambas vetas independientes sin asumir normalidad, ¿qué prueba resulta más adecuada?}
+\begin{opts}
+    \item La prueba $U$ de Mann-Whitney, alternativa no paramétrica para dos muestras independientes.
+    \item La prueba $t$ de Student para muestras pareadas, aprovechando el tamaño reducido de las muestras.
+    \item La prueba $Z$ de diferencia de medias poblacionales, aplicando el TLC con $n_1 = 12$ y $n_2 = 14$.
+    \item La prueba de rangos con signo de Wilcoxon, diseñada exclusivamente para observaciones independientes.
+\end{opts}
+
+\q{Con base en el Caso 2, si se cumplen normalidad, independencia y homocedasticidad, ¿por qué se prefiere un ANOVA de un factor en lugar de ejecutar tres pruebas $t$ pareadas entre los laboratorios?}
+\begin{opts}
+    \item Porque las pruebas $t$ requieren obligatoriamente conocer la varianza poblacional de cada laboratorio.
+    \item Porque múltiples pruebas $t$ inflan el error Tipo I global, mientras ANOVA lo controla.
+    \item Porque el ANOVA permite estimar simultáneamente la correlación espacial entre las tres regiones.
+    \item Porque el ANOVA garantiza automáticamente que la potencia estadística sea igual al cien por ciento.
+\end{opts}
+
+\q{Siguiendo el Caso 2, si el diagnóstico previo revela fuerte falta de normalidad y presencia de valores atípicos en los ensayos de los tres laboratorios, ¿qué prueba no paramétrica sustituye al ANOVA?}
+\begin{opts}
+    \item La prueba de independencia Chi-cuadrado aplicada sobre las medias aritméticas de cada región.
+    \item La prueba $F$ de igualdad de dos varianzas aplicada secuencialmente entre pares de laboratorios.
+    \item La prueba de Kruskal-Wallis, que compara los rangos medios de tres o más grupos independientes.
+    \item La prueba de McNemar, orientada a contrastar cambios en proporciones de datos categóricos pareados.
+\end{opts}
+
+\q{El equipo estadístico de INGEMMET modela el número de petitorios mineros que ingresan por hora al sistema catastral durante días regulares. ¿Qué distribución discreta resulta teóricamente más apropiada?}
+\begin{opts}
+    \item La distribución de Poisson, al tratarse de conteos independientes en un intervalo fijo de tiempo.
+    \item La distribución Binomial, porque existe un límite máximo conocido de petitorios permitidos por hora.
+    \item La distribución $t$-Student, dado que los conteos horarios siempre son simétricos en torno a cero.
+    \item La distribución Uniforme continua, pues todos los números reales de petitorios son equiprobables.
+\end{opts}
+
+\q{En la certificación de un yacimiento se contrasta $H_0$: 'la ley media no supera la ley de corte rentable' frente a $H_1$: 'la ley media sí es rentable'. ¿Qué consecuencia económica implica cometer un error Tipo I?}
+\begin{opts}
+    \item Descartar erróneamente un proyecto minero que en realidad sí resultaba económicamente rentable.
+    \item Aprobar e invertir capital en un depósito que en realidad no alcanza la ley de corte rentable.
+    \item Subestimar la desviación estándar poblacional de los ensayos geoquímicos recolectados en campo.
+    \item Reducir innecesariamente el tamaño de la campaña de sondajes durante la etapa de factibilidad.
+\end{opts}
+
+\q{INGEMMET clasifica las concesiones mineras según estrato (gran, mediana, pequeña minería y artesanal) y situación del pago del derecho de vigencia (al día vs moroso). ¿Qué prueba evalúa si ambas variables categóricas están asociadas?}
+\begin{opts}
+    \item La prueba $t$ de dos muestras independientes con varianzas poblacionales desconocidas e iguales.
+    \item El análisis de varianza (ANOVA) de un factor aplicado sobre las frecuencias absolutas de cada fila.
+    \item La prueba Chi-cuadrado de independencia aplicada sobre la tabla de contingencia de frecuencias.
+    \item La prueba de Shapiro-Wilk para verificar si las categorías siguen una distribución Normal estándar.
+\end{opts}
+
+\q{Al estimar mediante una muestra aleatoria la proporción de concesiones mineras vigentes que cumplen con la producción mínima anual, ¿qué ocurre con el ancho del intervalo de confianza si el analista eleva el nivel de confianza del 95\% al 99\% manteniendo fijo $n$?}
+\begin{opts}
+    \item El intervalo se estrecha porque una mayor confianza exige reducir el margen de error admisible.
+    \item El ancho permanece inalterado debido a que la proporción muestral $\hat{p}$ y $n$ no cambian.
+    \item El intervalo se vuelve asimétrico porque el valor crítico $z$ deja de centrarse en la proporción.
+    \item El intervalo se ensancha porque el valor crítico $z_{\alpha/2}$ aumenta de $1.96$ a $2.58$.
+\end{opts}
+
+\q{En una campaña de exploración, el jefe de geología propone reducir exactamente a la mitad el margen de error en la estimación de la ley media de cobre manteniendo el mismo nivel de confianza. ¿Cómo debe variar el número de sondajes $n$?}
+\begin{opts}
+    \item Debe cuadruplicarse ($4n$), porque el error estándar decrece proporcionalmente a $1/\sqrt{n}$.
+    \item Debe duplicarse ($2n$), dado que el margen de error varía en proporción inversa lineal a $n$.
+    \item Debe incrementarse en un 50\% ($1.5n$), ya que el TLC acelera la convergencia de la media.
+    \item Debe elevarse al cuadrado ($n^2$), puesto que la varianza muestral depende cuadráticamente de $n$.
+\end{opts}
+
+\q{Un laboratorio mide la ley de plata en las mismas 15 muestras de roca antes y después de recalibrar su espectrómetro, observando diferencias fuertemente asimétricas. ¿Qué prueba estadística es apropiada para evaluar si la recalibración cambió las lecturas?}
+\begin{opts}
+    \item La prueba $U$ de Mann-Whitney, diseñada para comparar dos grupos completamente independientes.
+    \item La prueba de rangos con signo de Wilcoxon, apropiada para muestras pareadas sin normalidad.
+    \item La prueba $F$ de Fisher de igualdad de varianzas sobre las dos series tomadas por separado.
+    \item La prueba de Kruskal-Wallis, orientada a contrastar simultáneamente tres o más grupos distintos.
+\end{opts}
+
+\q{En geoestadística minera, las muestras recolectadas a distancias muy cortas suelen presentar correlación espacial positiva en sus leyes. ¿Qué efecto tiene ignorar esta dependencia y aplicar fórmulas clásicas de intervalos de confianza i.i.d.?}
+\begin{opts}
+    \item Sobrestima el error estándar real, produciendo intervalos demasiado anchos y excesivamente conservadores.
+    \item Elimina por completo el sesgo de selección en la media muestral sin afectar la varianza estimada.
+    \item Subestima la varianza real de la media, generando intervalos demasiado estrechos y falsos rechazos.
+    \item Transforma automáticamente la distribución muestral de la media en una distribución Chi-cuadrado.
+\end{opts}
+
+\q{Al modelar el tiempo entre fallas mecánicas de equipos de perforación mediante una distribución exponencial, el analista emplea Máxima Verosimilitud (EMV) para estimar la tasa de falla $\lambda$. ¿Cuál es una ventaja clave de este enfoque?}
+\begin{opts}
+    \item Garantiza que la estimación de $\lambda$ sea siempre menor que la obtenida por el método de momentos.
+    \item Prescinde de especificar cualquier forma paramétrica para la distribución de los tiempos de falla.
+    \item Asegura un error cuadrático medio exactamente nulo incluso con cinco observaciones de campo.
+    \item Brinda estimadores consistentes, asintóticamente eficientes e invariantes a funciones de $\lambda$.
+\end{opts}
+
+\q{Antes de financiar un estudio de campo sobre variaciones en la recaudación del derecho de vigencia por región, la dirección solicita aumentar la potencia estadística ($1 - \beta$) de la prueba sin elevar el nivel de significancia $\alpha$. ¿Qué acción técnica logra ese objetivo?}
+\begin{opts}
+    \item Reducir el nivel de significancia $\alpha$ del 5\% al 1\% manteniendo constante el tamaño muestral.
+    \item Reemplazar el contraste unilateral justificado teóricamente por una prueba bilateral más exigente.
+    \item Disminuir el tamaño muestral $n$ para reducir la dispersión acumulada en las colas del estadístico.
+    \item Incrementar el tamaño de la muestra $n$, lo que reduce el error estándar y disminuye $\beta$.
+\end{opts}

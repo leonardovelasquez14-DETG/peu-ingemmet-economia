@@ -1,0 +1,494 @@
+\documentclass[aspectratio=169, 10pt]{beamer}
+\usepackage{backbone_beamer}
+
+% ==============================================================================
+% METADATOS DEL MÓDULO
+% ==============================================================================
+\title[Módulo IV: Economía Ambiental]{Módulo IV: Economía Ambiental}
+\subtitle{I PEU INGEMMET 2027 · Economía y Estadística}
+\author[I PEU INGEMMET · Economía]{BackBone Academy}
+\institute{Preparación Integral para Cursos de Extensión Universitaria}
+\date[2027]{2027}
+
+\begin{document}
+
+% ------------------------------------------------------------------------------
+% SLIDE 1: PORTADA
+% ------------------------------------------------------------------------------
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 2: MAPA CONCEPTUAL
+% ------------------------------------------------------------------------------
+\begin{frame}{Mapa Conceptual del Módulo}
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}
+      \tarjeta{azulPrincipal}{1. Externalidades y Regulación}{
+        \begin{itemize}\setlength{\itemsep}{1pt}
+          \item Costo marginal social vs.\ privado y pérdida de eficiencia.
+          \item Teorema de Coase y derechos de propiedad.
+          \item Impuesto pigouviano, permisos transables y equimarginalidad.
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \tarjeta{naranjaAcento}{2. Valoración Ambiental}{
+        \begin{itemize}\setlength{\itemsep}{1pt}
+          \item Valor Económico Total (uso y no uso) y brecha DAA--DAP.
+          \item Preferencias reveladas: hedónicos, costo de viaje, costos evitados.
+          \item Preferencias declaradas: valoración contingente y sesgos.
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \tarjeta{verdeAcento}{3. Minería, Peligros y Sostenibilidad}{
+        \begin{itemize}\setlength{\itemsep}{1pt}
+          \item ECA/LMP, SENACE, OEFA, MERESE y carbono.
+          \item Pasivos Ambientales Mineros (PAM) y cierre de minas.
+          \item Peligros geológicos (INGEMMET), Hartwick y ahorro genuino.
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+
+  \vspace{0.04cm}
+  \recuadroclave{
+    \small\textbf{Idea fuerza:} La economía ambiental internaliza externalidades, valora servicios ecosistémicos sin mercado y compatibiliza la minería con la sostenibilidad intergeneracional.
+  }
+  \mensajefinal{El nivel óptimo de contaminación ocurre donde el beneficio marginal iguala al daño marginal.}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 3: EXTERNALIDADES AMBIENTALES (GRÁFICO TIKZ 1)
+% ------------------------------------------------------------------------------
+\begin{frame}{1. Externalidades Ambientales y Pérdida de Eficiencia}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.76]
+        % Ejes
+        \draw[->, thick, aceroAcento] (0,0) -- (6.6,0) node[right, font=\scriptsize] {$Q$};
+        \draw[->, thick, aceroAcento] (0,0) -- (0,4.5) node[above, font=\scriptsize] {$P, CMg$};
+        % PIE sombreada
+        \fill[rojoAcento!22] (2.75,2.55) -- (3.75,2.95) -- (3.75,1.95) -- cycle;
+        \node[rojoAcento, font=\tiny\bfseries] at (3.42,2.45) {PIE};
+        % Curvas
+        \draw[azulPrincipal, very thick] (0.3,4.02) -- (6.0,0.6) node[right, font=\scriptsize] {$BMg$};
+        \draw[verdeAcento, very thick] (0.3,0.57) -- (5.8,2.77) node[right, font=\scriptsize] {$CMgP$};
+        \draw[rojoAcento, very thick] (0.3,1.57) -- (5.8,3.77) node[right, font=\scriptsize] {$CMgS$};
+        % Proyecciones
+        \draw[dotted, thick, black!70] (2.75,0) -- (2.75,2.55) -- (0,2.55);
+        \draw[dotted, thick, black!70] (3.75,0) -- (3.75,2.95);
+        \draw[dotted, thick, black!70] (3.75,1.95) -- (0,1.95);
+        % Impuesto pigouviano t*
+        \draw[<->, naranjaAcento, very thick] (2.75,1.55) -- (2.75,2.55);
+        \node[left, naranjaAcento, font=\scriptsize\bfseries] at (2.72,2.05) {$t^*$};
+        % Puntos
+        \fill[azulPrincipal] (2.75,2.55) circle (2.6pt);
+        \fill[verdeAcento] (3.75,1.95) circle (2.6pt);
+        \node[below, font=\scriptsize\bfseries] at (2.75,0) {$Q^*$};
+        \node[below, font=\scriptsize\bfseries] at (3.75,0) {$Q_m$};
+        \node[left, font=\scriptsize] at (0,2.55) {$P^*$};
+        \node[left, font=\scriptsize] at (0,1.95) {$P_m$};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \indicador{Costo Marginal Social}{rojoAcento}{$CMgS = CMgP + CMgE$}
+      \indicador{Impuesto Pigouviano Óptimo}{naranjaAcento}{$t^* = CMgE(Q^*)$}
+      {\footnotesize
+        $\bullet$ En mercado libre ($BMg = CMgP$), se sobreproduce ($Q_m > Q^*$) a un precio muy bajo ($P_m < P^*$).\\[2pt]
+        $\bullet$ La pérdida irrecuperable de eficiencia (\textbf{PIE}) es el área entre $CMgS$ y $BMg$ de $Q^*$ a $Q_m$.\\[2pt]
+        $\bullet$ El impuesto $t^*$ traslada $CMgP$ hacia $CMgS$ y restaura el óptimo social $Q^*$.
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{Las externalidades negativas causan sobreproducción; el impuesto pigouviano iguala el costo privado al social en $Q^*$.}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 4: NIVEL ÓPTIMO DE EMISIONES Y DOBLE DIVIDENDO (GRÁFICO TIKZ 2)
+% ------------------------------------------------------------------------------
+\begin{frame}{2. Nivel Óptimo de Contaminación y Doble Dividendo}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.74]
+        % Ejes
+        \draw[->, thick, aceroAcento] (0,0) -- (6.2,0) node[right, font=\scriptsize] {$e$ (emisiones)};
+        \draw[->, thick, aceroAcento] (0,0) -- (0,4.2) node[above, font=\scriptsize] {USD/t};
+        % BMg(e) = 3.6 - 0.6 e (e0 = 6) ; DMg(e) = 0.6 e => e* = 3, t* = 1.8
+        % Recaudacion t* e* (rectangulo 0..3 x 0..1.8)
+        \fill[azulPrincipal!14] (0,0) rectangle (3.0,1.8);
+        % Dano residual (triangulo 0..3 bajo DMg)
+        \fill[rojoAcento!20] (0,0) -- (3.0,1.8) -- (3.0,0) -- cycle;
+        % Curvas
+        \draw[azulPrincipal, very thick] (0,3.6) -- (5.6,0.24) node[right, font=\scriptsize] {$BMg(e)$};
+        \draw[rojoAcento, very thick] (0,0) -- (5.4,3.24) node[right, font=\scriptsize] {$DMg(e)$};
+        % Lineas punteadas
+        \draw[dashed, naranjaAcento, thick] (0,1.8) -- (3.0,1.8);
+        \draw[dotted, thick] (3.0,0) -- (3.0,1.8);
+        \fill[naranjaAcento] (3.0,1.8) circle (2.6pt);
+        \node[left, naranjaAcento, font=\scriptsize\bfseries] at (0,1.8) {$t^*$};
+        \node[below, font=\scriptsize\bfseries] at (3.0,0) {$e^*$};
+        \node[below, font=\scriptsize] at (5.7,0) {$e_0$};
+        \node[azulPrincipal, font=\tiny\bfseries] at (1.1,1.35) {Recaudación};
+        \node[rojoAcento, font=\tiny\bfseries] at (2.15,0.45) {Daño};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \tarjeta{azulPrincipal}{Minimización de Costos Sociales}{
+        En $e^*$ se iguala el beneficio marginal de emitir (o $CMA$) con el daño marginal ($DMg$):
+        \begin{itemize}\setlength{\itemsep}{1pt}
+          \item Emisión libre sin control: $e_0$ ($BMg = 0$).
+          \item Recaudación fiscal: $R = t^* e^*$.
+          \item Daño residual en el óptimo: $D = \int_0^{e^*} DMg(e)\,de$.
+        \end{itemize}
+      }
+      \tarjeta{verdeAcento}{Hipótesis del Doble Dividendo}{
+        Reciclar $R = t^* e^*$ para reducir impuestos distorsionadores (al trabajo o capital) genera: (1) menor contaminación y (2) mayor eficiencia fiscal.
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{El impuesto ambiental corrige la externalidad y genera recaudación útil para reducir impuestos distorsionadores.}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 5: TEOREMA DE COASE Y DERECHOS DE PROPIEDAD
+% ------------------------------------------------------------------------------
+\begin{frame}{3. Teorema de Coase y Derechos de Propiedad}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \tarjeta{azulPrincipal}{Enunciado del Teorema de Coase (1960)}{
+        Con \textbf{derechos de propiedad} bien definidos y \textbf{costos de transacción} nulos:
+        \begin{itemize}\setlength{\itemsep}{1pt}
+          \item La negociación voluntaria alcanza la \textbf{asignación Pareto-eficiente} ($Q^*$ o $e^*$).
+          \item La eficiencia es \textbf{independiente} de quién reciba el derecho inicial (sin efectos riqueza).
+          \item La asignación inicial sí define la \textbf{distribución de la renta} (quién compensa a quién).
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \tarjeta{rojoAcento}{Limitaciones en Problemas Ambientales Reales}{
+        \begin{itemize}\setlength{\itemsep}{1pt}
+          \item \textbf{Altos costos de transacción:} miles de afectados en emisiones atmosféricas o cuencas.
+          \item \textbf{Asimetría informativa:} difícil verificar daños y costos reales de abatimiento.
+          \item \textbf{Comportamiento estratégico:} \textit{free-rider} (polizón) y \textit{hold-out} (bloqueo).
+          \item \textbf{Efectos riqueza:} la DAP puede diferir de la DAA.
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \vspace{0.02cm}
+  \recuadroclave{
+    \footnotesize\textbf{Minería en Perú:} Las mesas de diálogo mina--comunidad se asemejan a acuerdos coasianos, pero suelen trabarse por desconfianza, asimetría técnica y problemas de representación interna.
+  }
+  \mensajefinal{Sin costos de transacción, la asignación de derechos define la equidad, pero no la eficiencia.}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 6: INSTRUMENTOS DE REGULACIÓN Y EQUIMARGINALIDAD (GRÁFICO TIKZ 3)
+% ------------------------------------------------------------------------------
+\begin{frame}{4. Instrumentos de Regulación y Principio de Equimarginalidad}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.72]
+        \draw[->, thick, aceroAcento] (0,0) -- (6.2,0);
+        \draw[->, thick, aceroAcento] (0,0) -- (0,4.2) node[above, font=\scriptsize] {$CMA_1$};
+        \draw[->, thick, aceroAcento] (6.0,0) -- (6.0,4.2) node[above, font=\scriptsize] {$CMA_2$};
+        \draw[azulPrincipal, very thick] (0,0) -- (6.0,3.0) node[left, pos=0.88, above=2pt, font=\scriptsize] {$CMA_1$};
+        \draw[naranjaAcento, very thick] (6.0,0) -- (2.0,4.0) node[right, pos=0.85, font=\scriptsize] {$CMA_2$};
+        \fill[verdeAcento!25] (3.0,1.5) -- (3.0,3.0) -- (4.0,2.0) -- cycle;
+        \draw[dashed, rojoAcento, thick] (0,2.0) -- (6.0,2.0);
+        \node[left, rojoAcento, font=\scriptsize\bfseries] at (0,2.0) {$t^*, p_P$};
+        \draw[dotted, thick] (4.0,0) -- (4.0,2.0);
+        \draw[dotted, thick, black!60] (3.0,0) -- (3.0,3.0);
+        \fill[rojoAcento] (4.0,2.0) circle (2.6pt);
+        \node[below, font=\scriptsize\bfseries] at (4.0,0) {$a_1^*$};
+        \node[below, font=\scriptsize] at (3.0,0) {$\bar{a}$};
+        \node[below, font=\tiny] at (0,0) {$0$};
+        \node[below, font=\tiny] at (6.0,0) {$A$};
+        \node[verdeAcento, font=\tiny\bfseries] at (2.15,2.55) {Ahorro};
+      \end{tikzpicture}
+      \\[2pt]
+      {\scriptsize\textbf{Equimarginalidad:} $CMA_1(a_1^*) = CMA_2(a_2^*) = t^* = p_P$}
+    \end{column}
+    \begin{column}{0.50\textwidth}
+      \scriptsize
+      \begin{tabular}{@{}p{2.1cm}p{4.3cm}@{}}
+        \toprule
+        \textbf{Instrumento} & \textbf{Propiedades económicas clave} \\
+        \midrule
+        \textbf{Comando y control} & Estándares uniformes; \textbf{no} minimizan costos si las firmas tienen $CMA$ heterogéneos. \\[3pt]
+        \textbf{Impuesto pigouviano} & Fija el \textbf{precio} de emitir ($t^*$); cumple equimarginalidad e incentiva innovación. \\[3pt]
+        \textbf{Permisos transables} & Fija la \textbf{cantidad} (tope $\bar{E}$); el mercado iguala $CMA_i = p_P$ (costo-efectivo). \\[3pt]
+        \textbf{Subsidio al abatimiento} & Mismo $CMA$ de corto plazo, pero induce sobreentrada de firmas en el largo plazo. \\[3pt]
+        \textbf{Weitzman (1974)} & Incertidumbre en costos: impuesto si $|DMg'|$ es plano; permisos si $|DMg'|$ es empinado. \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+  \end{columns}
+  \mensajefinal{Los instrumentos de mercado minimizan el costo total de reducción al igualar los costos marginales de abatimiento.}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 7: EJERCICIO RESUELTO I (IMPUESTO PIGOUVIANO Y PIE)
+% ------------------------------------------------------------------------------
+\begin{frame}{5. Ejercicio Resuelto I: Impuesto Pigouviano y PIE}
+  \vspace{0.02cm}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \tarjeta{azulPrincipal}{Problema A: Daño Marginal Creciente}{
+        Demanda $P = 120 - Q$, $CMgP = 20 + Q$ y daño marginal $CMgE = 0.5 Q$. Halle $Q_m$, $Q^*$ y el impuesto óptimo $t^*$.\\[4pt]
+        \textbf{Resolución paso a paso:}
+        \begin{enumerate}\setlength{\itemsep}{1pt}
+          \item \textbf{Mercado libre} ($P = CMgP$):
+          \[
+            120 - Q_m = 20 + Q_m \Rightarrow \mathbf{Q_m = 50}
+          \]
+          \item \textbf{Óptimo social} ($P = CMgP + CMgE$):
+          \[
+            120 - Q^* = 20 + 1.5 Q^* \Rightarrow \mathbf{Q^* = 40}
+          \]
+          \item \textbf{Impuesto pigouviano} (evaluado en $Q^*$, no en $Q_m$):
+          \[
+            t^* = CMgE(40) = 0.5(40) = \mathbf{20} \quad (\neq 25)
+          \]
+        \end{enumerate}
+      }
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \tarjeta{naranjaAcento}{Problema B: Recaudación y Daño Residual}{
+        Una planta tiene $BMg(e) = 100 - 2e$ y $DMg(e) = 3e$. Halle $e^*$, $t^*$, recaudación ($R$) y daño residual ($D$).\\[4pt]
+        \textbf{Resolución paso a paso:}
+        \begin{enumerate}\setlength{\itemsep}{1pt}
+          \item \textbf{Óptimo} ($BMg = DMg$):
+          \[
+            100 - 2e^* = 3e^* \Rightarrow \mathbf{e^* = 20}
+          \]
+          \item \textbf{Impuesto óptimo:} $t^* = 3(20) = \mathbf{60}$.
+          \item \textbf{Recaudación:} $R = t^* e^* = 60(20) = \mathbf{1200}$.
+          \item \textbf{Daño residual:}
+          \[
+            D = \int_0^{20} 3e\,de = 1.5(20^2) = \mathbf{600}
+          \]
+        \end{enumerate}
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{Cuando el daño marginal es creciente, el impuesto pigouviano debe evaluarse en $Q^*$ y la recaudación supera al daño.}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 8: EJERCICIO RESUELTO II (EQUIMARGINALIDAD Y PERMISOS)
+% ------------------------------------------------------------------------------
+\begin{frame}{6. Ejercicio Resuelto II: Equimarginalidad y Permisos Transables}
+  \vspace{0.02cm}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \tarjeta{azulPrincipal}{Ahorro de Costos frente a Estándar Uniforme}{
+        Dos minas deben abatir $A = 40\text{ t}$ de $SO_2$ con $CT_1 = a_1^2$ ($CMA_1 = 2a_1$) y $CT_2 = 3a_2^2$ ($CMA_2 = 6a_2$).\\[4pt]
+        \textbf{Resolución paso a paso:}
+        \begin{enumerate}\setlength{\itemsep}{1pt}
+          \item \textbf{Equimarginalidad:} $2a_1 = 6a_2 \Rightarrow a_1 = 3a_2$.
+          \item Con $a_1 + a_2 = 40$: $4a_2 = 40 \Rightarrow \mathbf{a_2^* = 10,\; a_1^* = 30}$.
+          \item \textbf{Costo mínimo:} $CT^* = 30^2 + 3(10^2) = \mathbf{1200}$.
+          \item \textbf{Estándar uniforme} ($a_1 = a_2 = 20$): $CT_u = 20^2 + 3(20^2) = \mathbf{1600}$.
+          \item \textbf{Ahorro social:} $1600 - 1200 = \mathbf{400\text{ USD}}$.
+        \end{enumerate}
+      }
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \tarjeta{verdeAcento}{Equilibrio en Mercado de Permisos}{
+        Si ambas plantas emitían $50\text{ t}$ sin control y el regulador reparte $30$ permisos a cada una ($60$ en total $\Rightarrow A = 40$):
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item \textbf{Precio de equilibrio:} $p_P = CMA_1(30) = \mathbf{60\text{ USD/t}}$.
+          \item \textbf{Planta 1 (barata):} abate $30$, emite $20$ y \textbf{vende $10$ permisos} (ingresa $600$ USD).
+          \item \textbf{Planta 2 (cara):} abate $10$, emite $40$ y \textbf{compra $10$ permisos} (paga $600$ USD).
+          \item Ambas firmas reducen su costo total respecto al estándar uniforme.
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{El comercio de permisos iguala los costos marginales y beneficia tanto al vendedor como al comprador de cuotas.}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 9: VALOR ECONÓMICO TOTAL (VET) Y BRECHA DAA-DAP
+% ------------------------------------------------------------------------------
+\begin{frame}{7. Valoración Económica Ambiental: VET y Brecha DAA--DAP}
+  \vspace{0.02cm}
+  \recuadroclave{
+    \small$\textbf{Valor Económico Total (VET)} = \underbrace{\text{Uso Directo} + \text{Uso Indirecto} + \text{Opción}}_{\text{Valor de Uso}} \;+\; \underbrace{\text{Existencia} + \text{Legado}}_{\text{Valor de No Uso}}$
+  }
+  \vspace{0.06cm}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \tarjeta{azulPrincipal}{Componentes del VET}{
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item \textbf{Uso directo:} bienes aprovechados directamente (agua, pesca, recreación en geoparques).
+          \item \textbf{Uso indirecto:} funciones ecológicas de soporte (regulación hídrica de bofedales, captura de carbono).
+          \item \textbf{Valor de opción:} prima por preservar el posible uso futuro incierto (biodiversidad).
+          \item \textbf{Existencia y legado:} bienestar por saber que un nevado o especie perdura hoy y para futuros ciudadanos.
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \tarjeta{naranjaAcento}{Disposición a Pagar (DAP) vs.\ Aceptar (DAA)}{
+        Empíricamente suele observarse $\mathbf{DAA > DAP}$ por tres factores:
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item \textbf{Restricción de ingreso:} la DAP está acotada por el presupuesto del hogar; la DAA no.
+          \item \textbf{Baja sustituibilidad (Hanemann, 1991):} los ecosistemas únicos carecen de sustitutos cercanos.
+          \item \textbf{Aversión a la pérdida:} perder un derecho ambiental pesa más que ganar una mejora equivalente.
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{El VET integra servicios con y sin mercado; la baja sustituibilidad explica por qué la DAA suele superar a la DAP.}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 10: MÉTODOS DE VALORACIÓN Y EJEMPLO NUMÉRICO
+% ------------------------------------------------------------------------------
+\begin{frame}{8. Métodos de Valoración: Preferencias Reveladas vs.\ Declaradas}
+  \vspace{0.02cm}
+  \centering
+  \scriptsize
+  \begin{tabular}{@{}p{2.6cm}p{2.2cm}p{4.6cm}p{3.0cm}@{}}
+    \toprule
+    \textbf{Método} & \textbf{Enfoque} & \textbf{Fundamento y ejemplo rápido} & \textbf{Valores que captura} \\
+    \midrule
+    \textbf{Precios hedónicos} & Pref.\ reveladas & Regresión inmobiliaria $P = \alpha - 1200\,PM_{10}$: bajar $15\,\mu\text{g/m}^3$ revaloriza $18000$ USD/vivienda. & Uso directo e indirecto. \\[3pt]
+    \textbf{Costo de viaje} & Pref.\ reveladas & Demanda $V = 20 - 0.5C$: con $C=16$, $V=12$ y $EC = \frac{1}{2}(40-16)(12) = 144$ soles/año. & Uso directo (recreación). \\[3pt]
+    \textbf{Costos evitados} & Pref.\ reveladas & Mapas de huaicos bajan riesgo de $20\%$ a $5\%$ sobre daño de $40$ M $\Rightarrow$ ahorro $= 6$ M/año. & Uso directo e indirecto. \\[3pt]
+    \textbf{Valoración contingente} & Pref.\ declaradas & Encuestas de DAP/DAA en mercados hipotéticos (controlar sesgo estratégico e hipotético). & Uso y \textbf{No Uso} (existencia y legado). \\
+    \bottomrule
+  \end{tabular}
+  \vspace{0.08cm}
+  \recuadroclave{
+    \footnotesize\textbf{Guía MINAM (SEIA):} La valoración económica en los EIA cuantifica impactos residuales (tras aplicar la jerarquía de mitigación) para orientar decisiones costo-beneficio y compensaciones ambientales.
+  }
+  \mensajefinal{Solo los métodos de preferencias declaradas (valoración contingente y elección discreta) miden valores de no uso.}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 11: MARCO REGULATORIO AMBIENTAL EN EL PERÚ
+% ------------------------------------------------------------------------------
+\begin{frame}{9. Regulación Ambiental en el Perú: ECA, LMP, SENACE y OEFA}
+  \vspace{0.02cm}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \tarjeta{azulPrincipal}{ECA vs.\ LMP y Arquitectura Institucional}{
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item \textbf{ECA (Estándar de Calidad Ambiental):} mide calidad en el \textbf{cuerpo receptor} (río, aire); su superación no es sancionable sin probar causalidad.
+          \item \textbf{LMP (Límite Máximo Permisible):} mide concentración en el \textbf{efluente/emisión} de la fuente y es exigible directamente al titular.
+          \item \textbf{SENACE:} evalúa y aprueba los EIA-d de gran minería.
+          \item \textbf{OEFA:} supervisa, fiscaliza y sanciona obligaciones ambientales.
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \tarjeta{verdeAcento}{Instrumentos Modernos en el Perú}{
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item \textbf{MERESE (Ley N.° 30215):} Mecanismos de Retribución por Servicios Ecosistémicos; usuarios de agua aguas abajo financian conservación en cuenca alta (internaliza externalidad positiva).
+          \item \textbf{Precio al carbono y CBAM:} impuestos fronterizos al carbono y créditos voluntarios incentivan electrificación y renovables en minería.
+          \item \textbf{Principio contaminador-pagador:} el generador asume prevención, control y remediación.
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{El ECA fija la meta de calidad del ambiente receptor; el LMP regula directamente las emisiones de cada fuente.}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 12: PASIVOS AMBIENTALES MINEROS Y CIERRE DE MINAS
+% ------------------------------------------------------------------------------
+\begin{frame}{10. Pasivos Ambientales Mineros (PAM) y Cierre de Minas}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \tarjeta{rojoAcento}{Pasivos Ambientales Mineros (Ley N.° 28271)}{
+        \begin{itemize}\setlength{\itemsep}{1pt}
+          \item Instalaciones, relaves o desmontes de minas \textbf{abandonadas o inactivas} con riesgo sanitario o ecológico.
+          \item \textbf{Drenaje ácido (DAR/DAM):} externalidad intergeneracional crítica por oxidación de sulfuros.
+          \item \textbf{Remediación:} rige el principio contaminador-pagador; en pasivos huérfanos sin responsable, interviene el Estado (MINEM / \textbf{AMSAC}).
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \tarjeta{verdeAcento}{Cierre de Minas (Ley N.° 28090) y Garantías}{
+        \begin{itemize}\setlength{\itemsep}{1pt}
+          \item Exige \textbf{Plan de Cierre} (progresivo, final y post-cierre) financiado desde el inicio.
+          \item \textbf{Garantías financieras} (fianzas, fideicomisos): corrigen el \textbf{riesgo moral} de abandono o quiebra al fin de la vida útil.
+          \item \textbf{Ejemplo VP:} un cierre de $14.641$ M USD en $t=4$ al $10\%$ exige un valor presente hoy de $14.641 / (1.1)^4 = \mathbf{10.0\text{ M USD}}$.
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \vspace{0.02cm}
+  \recuadroclave{
+    \footnotesize\textbf{Lógica económica:} Las garantías internalizan el costo de remediación futura en el flujo del proyecto, evitando trasladar nuevos pasivos al contribuyente.
+  }
+  \mensajefinal{Las garantías de cierre previenen el riesgo moral y evitan generar nuevos pasivos ambientales mineros.}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 13: PELIGROS GEOLÓGICOS (INGEMMET) Y SOSTENIBILIDAD
+% ------------------------------------------------------------------------------
+\begin{frame}{11. Peligros Geológicos (INGEMMET), Hartwick y Ahorro Genuino}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \tarjeta{azulPrincipal}{INGEMMET: Peligros e Hidrogeología}{
+        \begin{itemize}\setlength{\itemsep}{1pt}
+          \item \textbf{Peligros geológicos y OVI:} monitoreo volcánico y mapas de huaicos/deslizamientos (SINAGERD) generan bienes públicos de alerta temprana y costos evitados.
+          \item \textbf{Línea base hidrogeológica:} diferencia anomalías metálicas naturales de impactos mineros, reduciendo conflictos socioambientales.
+          \item \textbf{Sostenibilidad fuerte:} protege capital natural crítico insustituible (cabeceras de cuenca, glaciares).
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \tarjeta{verdeAcento}{Sostenibilidad Débil: Hartwick y Ahorro Genuino}{
+        \begin{itemize}\setlength{\itemsep}{1pt}
+          \item \textbf{Regla de Hartwick (1977):} reinvertir el 100\% de las rentas de escasez ($I_K = \lambda_t q_t$) en capital reproducible (p.\ ej., buen uso del canon minero) sostiene el consumo.
+          \item \textbf{Ahorro Genuino:} $G_S = S_{bruto} - \delta_K + \text{Educación} - \text{Agot. } K_N - \text{Daño amb.}$
+          \item \textbf{Ejemplo:} $22\% - 10\% + 4\% - 8\% - 3\% = \mathbf{+5\%\text{ del PBI}}$ (sostenibilidad débil positiva).
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{Hartwick transforma rentas extractivas en capital duradero; el INGEMMET aporta ciencia para prevenir desastres.}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 14: SÍNTESIS Y CLAVES DE EXAMEN
+% ------------------------------------------------------------------------------
+\begin{frame}{Síntesis y Claves de Examen (Módulo IV)}
+  \vspace{0.02cm}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \tarjeta{azulPrincipal}{Fórmulas Imprescindibles}{
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item \textbf{Óptimo social:} $BMg(Q^*) = CMgP(Q^*) + CMgE(Q^*)$.
+          \item \textbf{Impuesto pigouviano:} $t^* = CMgE(Q^*)$ (en $Q^*$, no $Q_m$).
+          \item \textbf{Equimarginalidad:} $CMA_1(a_1^*) = CMA_2(a_2^*) = t^* = p_P$.
+          \item \textbf{Hartwick:} $I_{bruta} = \lambda_t q_t + \delta K$.
+          \item \textbf{Ahorro genuino:} $S_B - \delta_K + \text{Educ.} - \text{Agot.} - \text{Daño}$.
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \tarjeta{rojoAcento}{Trampas Frecuentes en Examen}{
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item Evaluar $t^*$ en $Q_m$ en vez de $Q^*$ cuando $CMgE$ es creciente (sobrestima el impuesto).
+          \item Usar precios hedónicos o costo de viaje para medir valor de existencia (solo miden \textbf{uso}).
+          \item Equiparar subsidios al abatimiento con impuestos en el largo plazo (el subsidio causa \textbf{sobreentrada}).
+          \item Confundir ECA (calidad en cuerpo receptor) con LMP (emisión exigible en fuente).
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{Verifica si el equilibrio es privado o social, si rige equimarginalidad y qué componente del VET se valora.}
+\end{frame}
+
+\end{document}

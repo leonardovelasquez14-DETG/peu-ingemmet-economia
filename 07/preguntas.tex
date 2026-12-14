@@ -1,0 +1,405 @@
+\section*{Bloque A. Fundamentos Teóricos}
+
+\q{De acuerdo con el Teorema de Gauss-Markov, ¿qué condición NO es necesaria para que el estimador de Mínimos Cuadrados Ordinarios (MCO) sea el Mejor Estimador Lineal Insesgado (BLUE)?}
+\begin{opts}
+    \item Que el término de error $u$ siga exactamente una distribución Normal en muestras finitas.
+    \item Que la esperanza condicional del error dado el conjunto de regresores sea igual a cero ($E[u\mid X]=0$).
+    \item Que la varianza condicional del error sea constante para todas las observaciones (homocedasticidad).
+    \item Que no exista colinealidad perfecta entre las variables explicativas incluidas en la matriz $X$.
+\end{opts}
+
+\q{En una regresión lineal múltiple estimada por MCO que incluye intercepto, ¿qué propiedad algebraica satisfacen siempre los residuos muestrales $e_i = y_i - \hat{y}_i$?}
+\begin{opts}
+    \item La suma de los residuos al cuadrado es idénticamente igual a cero en toda muestra aleatoria.
+    \item Su suma es cero ($\sum e_i = 0$) y son ortogonales a cada regresor ($\sum x_{ij}e_i = 0$).
+    \item Los residuos mantienen correlación positiva exacta con los valores predichos $\hat{y}_i$ del modelo.
+    \item Cada residuo individual $e_i$ coincide exactamente con el error poblacional inobservable $u_i$.
+\end{opts}
+
+\q{Al agregar una nueva variable explicativa a una regresión estimada por MCO con los mismos datos, ¿cómo se comportan el coeficiente de determinación $R^2$ y el $R^2$ ajustado ($\bar{R}^2$)?}
+\begin{opts}
+    \item Tanto $R^2$ como $\bar{R}^2$ aumentan obligatoriamente sin importar el poder explicativo del nuevo regresor.
+    \item El $R^2$ puede disminuir si el regresor es irrelevante, mientras que $\bar{R}^2$ siempre aumenta con $k$.
+    \item El $R^2$ nunca disminuye, pero $\bar{R}^2$ puede caer si el aporte no compensa los grados de libertad perdidos.
+    \item Ambos coeficientes permanecen constantes si el nuevo regresor no está correlacionado con la variable dependiente.
+\end{opts}
+
+\q{En un modelo de regresión lineal clásica con normalidad de los errores, ¿qué relación exacta existe entre el estadístico $F$ para probar una sola restricción ($H_0: \beta_j = 0$) y el estadístico $t$ individual?}
+\begin{opts}
+    \item El estadístico $F$ es igual a la raíz cuadrada del valor absoluto del estadístico $t$ individual.
+    \item El estadístico $F$ es igual al doble del estadístico $t$ dividido entre los grados de libertad.
+    \item No existe ninguna relación algebraica exacta entre ambos estadísticos cuando el modelo tiene intercepto.
+    \item El estadístico $F_{1,n-k-1}$ equivale exactamente al cuadrado de $t_{n-k-1}$ ($F = t^2$).
+\end{opts}
+
+\q{En un modelo econométrico de forma funcional log-lin ($\ln Y_i = \beta_0 + \beta_1 X_i + u_i$), ¿cómo se interpreta aproximadamente el coeficiente $\beta_1$ para cambios pequeños en $X$?}
+\begin{opts}
+    \item Un aumento de una unidad en $X$ se asocia a un cambio aproximado de $100\beta_1\%$ en $Y$.
+    \item Un aumento de $1\%$ en $X$ se asocia a un cambio aproximado de $\beta_1\%$ en la variable $Y$.
+    \item Un aumento de una unidad en $X$ genera un incremento absoluto exacto de $\beta_1$ unidades en $Y$.
+    \item Un aumento de $1\%$ en $X$ produce un cambio absoluto equivalente a $\beta_1/100$ unidades en $Y$.
+\end{opts}
+
+\q{¿Cuál es la consecuencia principal de la multicolinealidad imperfecta severa (por ejemplo, $\text{VIF}_j > 10$) sobre el estimador de Mínimos Cuadrados Ordinarios?}
+\begin{opts}
+    \item Vuelve a los estimadores MCO sesgados e inconsistentes incluso cuando se cumplen los demás supuestos.
+    \item Mantiene a MCO insesgado y BLUE, pero infla las varianzas y reduce la significancia individual.
+    \item Impide matemáticamente invertir la matriz $(X'X)$, haciendo imposible calcular los coeficientes MCO.
+    \item Genera autocorrelación positiva de primer orden en los residuos de la regresión estimada por MCO.
+\end{opts}
+
+\q{Si los errores de una regresión lineal presentan heterocedasticidad ($\text{Var}(u_i \mid X) = \sigma_i^2$) pero se cumplen los demás supuestos de Gauss-Markov, ¿qué ocurre con el estimador MCO?}
+\begin{opts}
+    \item Se vuelve sesgado en muestras finitas y pierde la propiedad de consistencia asintótica al crecer $n$.
+    \item Conserva la propiedad BLUE porque la varianza del error no interviene en la fórmula de $(X'X)^{-1}X'y$.
+    \item Sigue insesgado y consistente, pero pierde eficiencia y sus errores estándar clásicos fallan.
+    \item Produce un $R^2$ necesariamente negativo al distorsionar la descomposición de sumas de cuadrados.
+\end{opts}
+
+\q{¿Qué ventaja distingue a la prueba de heterocedasticidad de White frente a la prueba básica de Breusch-Pagan?}
+\begin{opts}
+    \item La prueba de White exige normalidad estricta de los errores y asume una forma lineal de varianza.
+    \item La prueba de White corrige automáticamente los coeficientes MCO sin necesidad de reestimar el modelo.
+    \item La prueba de White requiere conocer de antemano la variable exacta que origina la heterocedasticidad.
+    \item Incluye cuadrados y productos cruzados para detectar formas no lineales de heterocedasticidad.
+\end{opts}
+
+\q{En un modelo de series de tiempo con errores autocorrelacionados ($\text{Cov}(u_t, u_{t-1}) \neq 0$), ¿cuándo pierde el estimador MCO su propiedad de consistencia?}
+\begin{opts}
+    \item Cuando el modelo incluye una variable dependiente rezagada ($y_{t-1}$) como regresor explicativo.
+    \item Siempre que exista autocorrelación positiva, incluso si todos los regresores son estrictamente exógenos.
+    \item Únicamente cuando el coeficiente de autocorrelación de primer orden $\rho$ es negativo en la muestra.
+    \item Solamente cuando el número de observaciones temporales $T$ supera los cien periodos consecutivos.
+\end{opts}
+
+\q{¿Por qué la prueba de Breusch-Godfrey (LM) resulta más general que el estadístico tradicional de Durbin-Watson para diagnosticar autocorrelación?}
+\begin{opts}
+    \item Porque Breusch-Godfrey calcula los errores estándar robustos Newey-West dentro del mismo paso.
+    \item Porque detecta autocorrelación de orden $p \ge 1$ y sigue siendo válida con rezagos de $Y$.
+    \item Porque Durbin-Watson solo puede aplicarse cuando la regresión carece de término constante o intercepto.
+    \item Porque Breusch-Godfrey elimina automáticamente cualquier problema de heterocedasticidad simultánea.
+\end{opts}
+
+\q{¿Cuál de las siguientes situaciones provoca un problema de endogeneidad ($\text{Cov}(X, u) \neq 0$) que vuelve sesgado e inconsistente al estimador MCO?}
+\begin{opts}
+    \item La presencia de heterocedasticidad condicional asociada al tamaño de las empresas en la muestra.
+    \item La existencia de correlación elevada pero imperfecta entre dos regresores exógenos incluidos.
+    \item Variable omitida relevante correlacionada con $X$, simultaneidad o error de medición en $X$.
+    \item La incorporación de una variable explicativa irrelevante que no está correlacionada con el error $u$.
+\end{opts}
+
+\q{Si el modelo verdadero es $Y = \beta_0 + \beta_1 X_1 + \beta_2 X_2 + u$, pero se omite $X_2$ al estimar por MCO, ¿qué signo tendrá el sesgo de $\hat{\beta}_1$ si $\beta_2 > 0$ y $\text{Cov}(X_1, X_2) < 0$?}
+\begin{opts}
+    \item Sesgo estrictamente positivo, sobrestimando el verdadero efecto marginal de $X_1$ sobre $Y$.
+    \item Sesgo exactamente igual a cero, ya que la covarianza negativa cancela el efecto positivo de $\beta_2$.
+    \item Indeterminado en signo, porque depende únicamente de la magnitud de la varianza del error $u$.
+    \item Sesgo negativo, subestimando el valor verdadero del parámetro poblacional $\beta_1$.
+\end{opts}
+
+\q{Para que una variable $Z$ sea un instrumento válido al estimar el efecto de una variable endógena $X$ sobre $Y$ mediante MC2E (2SLS), ¿qué dos condiciones debe satisfacer?}
+\begin{opts}
+    \item Relevancia ($\text{Cov}(Z, X) \neq 0$) y exogeneidad o restricción de exclusión ($\text{Cov}(Z, u) = 0$).
+    \item Ortogonalidad respecto al regresor endógeno ($\text{Cov}(Z, X) = 0$) y alta correlación con el error $u$.
+    \item Normalidad exacta de la distribución de $Z$ y homocedasticidad estricta en la ecuación estructural.
+    \item Igualdad entre la varianza de $Z$ y la varianza de $X$, además de correlación nula con la variable $Y$.
+\end{opts}
+
+\q{Al comparar el estimador de Mínimos Cuadrados en Dos Etapas (MC2E) frente a MCO mediante la prueba de endogeneidad de Hausman, ¿qué establece la hipótesis nula $H_0$?}
+\begin{opts}
+    \item Que el instrumento $Z$ es débil y presenta una correlación insuficiente con el regresor en primera etapa.
+    \item Que el regresor sospechoso es exógeno, por lo cual MCO es consistente y más eficiente que MC2E.
+    \item Que los errores de la segunda etapa presentan heterocedasticidad severa y requieren ponderación.
+    \item Que el modelo estructural está subidentificado por contar con menos instrumentos que variables endógenas.
+\end{opts}
+
+\q{¿Qué limitaciones técnicas presenta el Modelo de Probabilidad Lineal (MPL estimado por MCO) cuando la variable dependiente es binaria ($Y \in \{0, 1\}$)?}
+\begin{opts}
+    \item Exige estimación numérica iterativa por Máxima Verosimilitud y nunca converge en muestras grandes.
+    \item Impide incluir variables explicativas continuas o categóricas dentro de la matriz de regresores $X$.
+    \item Predice probabilidades fuera de $[0, 1]$, presenta heterocedasticidad y efectos marginales fijos.
+    \item Produce estimadores necesariamente inconsistentes incluso si la relación verdadera fuera lineal.
+\end{opts}
+
+\q{En los modelos de respuesta binaria Logit y Probit estimados por Máxima Verosimilitud, ¿cómo debe interpretarse un coeficiente estimado $\hat{\beta}_j$?}
+\begin{opts}
+    \item Su valor numérico coincide directamente con el cambio en puntos porcentuales de la probabilidad.
+    \item Su magnitud puede compararse directamente entre Logit y Probit sin realizar ningún ajuste de escala.
+    \item Representa la elasticidad constante de la probabilidad predicha frente a variaciones en $x_j$.
+    \item Muestra el signo del efecto, pero la magnitud requiere calcular el efecto marginal en un punto.
+\end{opts}
+
+\q{En un modelo de datos de panel $y_{it} = X_{it}\beta + \alpha_i + u_{it}$, ¿qué supuesto central diferencia al estimador de Efectos Aleatorios (EA) del de Efectos Fijos (EF)?}
+\begin{opts}
+    \item EA asume que el efecto individual $\alpha_i$ no correlaciona con $X_{it}$ ($\text{Cov}(\alpha_i, X_{it}) = 0$).
+    \item EF exige que el efecto individual $\alpha_i$ sea estrictamente independiente de todas las variables $X_{it}$.
+    \item EA elimina completamente todas las variables constantes en el tiempo mediante diferenciación temporal.
+    \item EF solo puede estimarse cuando el número de periodos $T$ es estrictamente mayor que el número de individuos $N$.
+\end{opts}
+
+\q{¿Qué desventaja estructural presenta el estimador *within* de Efectos Fijos en un modelo de datos de panel?}
+\begin{opts}
+    \item Se vuelve inconsistente si la heterogeneidad individual no observada $\alpha_i$ correlaciona con $X_{it}$.
+    \item No permite estimar el efecto de regresores invariantes en el tiempo, pues se anulan al restar medias.
+    \item Exige que los errores idiosincráticos $u_{it}$ sigan obligatoriamente un proceso de caminata aleatoria.
+    \item Requiere disponer de variables instrumentales externas para cada individuo incluido en el panel.
+\end{opts}
+
+\q{¿Qué condiciones definen a un proceso estocástico de series de tiempo $\{y_t\}$ como débilmente estacionario (estacionario en covarianza)?}
+\begin{opts}
+    \item Media creciente de forma determinística con el tiempo y varianza que diverge proporcionalmente a $t$.
+    \item Distribución conjunta idéntica a una Normal estándar para todos los subconjuntos de periodos temporales.
+    \item Media constante, varianza constante finita y autocovarianza dependiente solo del rezago $h$.
+    \item Autocorrelación exactamente igual a uno para el primer rezago e igual a cero para rezagos mayores.
+\end{opts}
+
+\q{En la prueba de Dickey-Fuller Aumentado (ADF) aplicada a una serie temporal, ¿qué establece la hipótesis nula $H_0$ y qué implica rechazarla?}
+\begin{opts}
+    \item $H_0$ postula que la serie es estacionaria $I(0)$; rechazar $H_0$ confirma la presencia de raíz unitaria.
+    \item $H_0$ postula que existen dos series cointegradas; rechazar $H_0$ indica una relación de largo plazo.
+    \item $H_0$ postula que los residuos son ruido blanco; rechazar $H_0$ exige incorporar errores Newey-West.
+    \item $H_0$ postula raíz unitaria (no estacionaria); rechazar $H_0$ aporta evidencia de estacionariedad.
+\end{opts}
+
+\q{¿Cuándo se afirma que dos series temporales no estacionarias $y_t \sim I(1)$ y $x_t \sim I(1)$ están cointegradas según el enfoque de Engle-Granger?}
+\begin{opts}
+    \item Cuando existe una combinación lineal $u_t = y_t - \beta x_t$ que resulta estacionaria $I(0)$.
+    \item Cuando ambas series exhiben un $R^2$ superior a $0.90$ al regresarse por MCO en primeras diferencias.
+    \item Cuando el estadístico Durbin-Watson de la regresión en niveles es estrictamente menor que $R^2$.
+    \item Cuando sus primeras diferencias $\Delta y_t$ y $\Delta x_t$ tienen varianzas poblacionales idénticas.
+\end{opts}
+
+\q{En un modelo de Vectores Autorregresivos $\text{VAR}(p)$, ¿qué significa exactamente que la variable $X_t$ cause en el sentido de Granger a la variable $Y_t$?}
+\begin{opts}
+    \item Que existe una relación causal estructural y contemporánea probada mediante un experimento controlado.
+    \item Que los rezagos de $X$ mejoran significativamente la predicción de $Y$ dado el pasado de $Y$.
+    \item Que ambas variables están necesariamente cointegradas en niveles con un único vector de largo plazo.
+    \item Que el coeficiente contemporáneo de $X_t$ sobre $Y_t$ es estrictamente mayor que uno en todo periodo.
+\end{opts}
+
+\section*{Bloque B. Cálculo y Modelamiento}
+
+\q{En una regresión lineal simple de inversión minera ($Y$) sobre el precio del cobre ($X$), se conoce que $\text{Cov}(X, Y) = 12$, $\text{Var}(X) = 8$, $\bar{x} = 4$ y $\bar{y} = 10$. ¿Cuáles son las estimaciones MCO $\hat{\beta}_1$ y $\hat{\beta}_0$?}
+\begin{opts}
+    \item $\hat{\beta}_1 = 0.67$ y $\hat{\beta}_0 = 7.33$, al invertir el cociente entre varianza y covarianza.
+    \item $\hat{\beta}_1 = 1.50$ y $\hat{\beta}_0 = 16.00$, sumando $\hat{\beta}_1 \bar{x}$ en lugar de restarlo.
+    \item $\hat{\beta}_1 = 1.50$ y $\hat{\beta}_0 = 4.00$, aplicando $\hat{\beta}_1 = 12/8$ y $\hat{\beta}_0 = 10 - 1.5(4)$.
+    \item $\hat{\beta}_1 = 2.50$ y $\hat{\beta}_0 = 0.00$, obteniendo la pendiente como cociente de medias $\bar{y}/\bar{x}$.
+\end{opts}
+
+\q{Una regresión múltiple con $n = 25$ observaciones y $k = 4$ variables explicativas (más intercepto) arroja una suma de cuadrados total $SCT = 200$ y una suma de cuadrados explicada $SCE = 160$. ¿Cuáles son $R^2$ y $\bar{R}^2$?}
+\begin{opts}
+    \item $R^2 = 0.80$ y $\bar{R}^2 = 0.84$, aumentando el ajuste tras corregir por los grados de libertad.
+    \item $R^2 = 0.20$ y $\bar{R}^2 = 0.04$, calculando erróneamente la razón de residuos $SCR/SCT$.
+    \item $R^2 = 0.80$ y $\bar{R}^2 = 0.75$, utilizando $n = 25$ en el numerador del factor de corrección.
+    \item $R^2 = 0.80$ y $\bar{R}^2 = 0.76$, aplicando $1 - (1 - 0.80) \times (24 / 20)$.
+\end{opts}
+
+\q{Al estimar el efecto del precio del oro sobre los petitorios mineros se obtiene $\hat{\beta}_1 = 0.60$ con error estándar $ee(\hat{\beta}_1) = 0.20$. Usando un valor crítico bilateral $t_{0.025} = 2.0$, ¿cuál es el estadístico $t$ (para $H_0: \beta_1 = 0$) y el intervalo de confianza al 95\%?}
+\begin{opts}
+    \item $t = 3.00$ e $IC_{95\%} = [0.20,\; 1.00]$, por lo que se rechaza $H_0$ al 5\%.
+    \item $t = 0.33$ e $IC_{95\%} = [0.40,\; 0.80]$, al invertir el cociente del estadístico $t$.
+    \item $t = 3.00$ e $IC_{95\%} = [0.40,\; 0.80]$, omitiendo multiplicar el error estándar por $t_{0.025}$.
+    \item $t = 1.50$ e $IC_{95\%} = [-0.20,\; 1.40]$, empleando el doble del error estándar en el denominador.
+\end{opts}
+
+\q{En una regresión con $n = 24$ observaciones y $k = 3$ regresores (además del intercepto), el coeficiente de determinación es $R^2 = 0.60$. ¿Cuál es el valor del estadístico $F$ de significancia global?}
+\begin{opts}
+    \item $F = 4.50$, dividiendo $R^2$ entre $(1-R^2)$ multiplicado directamente por el número de regresores $k$.
+    \item $F = 10.00$, obtenido mediante $(0.60 / 3) / (0.40 / 20)$ con $(3, 20)$ grados de libertad.
+    \item $F = 12.00$, empleando $n = 24$ en lugar de $n - k - 1 = 20$ en el denominador.
+    \item $F = 1.50$, resultado de calcular simplemente la razón $R^2 / (1 - R^2)$ sin grados de libertad.
+\end{opts}
+
+\q{Para probar conjuntamente $q = 2$ restricciones lineales en un modelo con $n - k - 1 = 20$ grados de libertad no restringidos, se obtiene $SCR_R = 150$ y $SCR_{NR} = 120$. ¿Cuál es el valor del estadístico $F$?}
+\begin{opts}
+    \item $F = 1.25$, resultado de calcular directamente el cociente $SCR_R / SCR_{NR}$ sin restar.
+    \item $F = 5.00$, al omitir la división entre el número de restricciones $q = 2$ en el numerador.
+    \item $F = 2.50$, calculado mediante $[(150 - 120) / 2] / (120 / 20) = 15 / 6$.
+    \item $F = 2.00$, empleando $SCR_R = 150$ en lugar de $SCR_{NR} = 120$ en el denominador.
+\end{opts}
+
+\q{Al regresar el precio del cobre sobre los demás regresores del modelo se obtiene una regresión auxiliar con $R_j^2 = 0.92$. ¿Cuál es el Factor de Inflación de Varianza ($\text{VIF}_j$) y qué diagnóstico sugiere?}
+\begin{opts}
+    \item $\text{VIF}_j = 1.09$, indicando ausencia total de colinealidad entre las variables explicativas.
+    \item $\text{VIF}_j = 8.00$, sugiriendo colinealidad moderada por debajo del umbral clásico de alerta.
+    \item $\text{VIF}_j = 11.50$, calculado erróneamente como $R_j^2 / (1 - R_j^2)$ con signo positivo.
+    \item $\text{VIF}_j = 12.50$, superando el umbral de $10$ y alertando multicolinealidad severa.
+\end{opts}
+
+\q{En una muestra de $n = 80$ concesiones mineras se ejecuta la prueba de Breusch-Pagan regresando los residuos al cuadrado sobre $3$ regresores, obteniéndose $R^2_{\text{aux}} = 0.15$. ¿Cuál es el estadístico $LM$?}
+\begin{opts}
+    \item $LM = 12.00$, obtenido como $n \cdot R^2_{\text{aux}} = 80 \times 0.15$ (distribuido $\chi^2_3$).
+    \item $LM = 4.00$, dividiendo el producto $n \cdot R^2_{\text{aux}}$ entre el número de regresores $k = 3$.
+    \item $LM = 68.00$, calculado erróneamente mediante $n(1 - R^2_{\text{aux}})$ sobre los grados de libertad.
+    \item $LM = 14.12$, obtenido mediante $n \cdot R^2_{\text{aux}} / (1 - R^2_{\text{aux}})$ sin justificación.
+\end{opts}
+
+\q{Al estimar una regresión de series temporales sobre recaudación mensual minera se detecta un coeficiente de autocorrelación residual de primer orden $\hat{\rho} = 0.70$. ¿Cuál es el valor aproximado del estadístico Durbin-Watson ($DW$)?}
+\begin{opts}
+    \item $DW \approx 1.40$, obtenido multiplicando directamente $2 \times \hat{\rho}$ sin restar de uno.
+    \item $DW \approx 0.60$, calculado vía $2(1 - 0.70)$, indicando fuerte autocorrelación positiva.
+    \item $DW \approx 3.40$, obtenido mediante $2(1 + 0.70)$, propio de autocorrelación negativa fuerte.
+    \item $DW \approx 2.00$, ya que el estadístico $DW$ permanece invariante ante el valor de $\hat{\rho}$.
+\end{opts}
+
+\q{Para estimar el efecto de una variable endógena $X$ sobre $Y$ se utiliza un instrumento válido $Z$. En la muestra se calcula $\text{Cov}(Z, Y) = 18$ y $\text{Cov}(Z, X) = 6$. ¿Cuál es el valor del estimador de Variables Instrumentales $\hat{\beta}_{\text{IV}}$?}
+\begin{opts}
+    \item $\hat{\beta}_{\text{IV}} = 0.33$, resultado de dividir $\text{Cov}(Z, X)$ entre $\text{Cov}(Z, Y)$.
+    \item $\hat{\beta}_{\text{IV}} = 12.00$, obtenido mediante la diferencia directa entre ambas covarianzas.
+    \item $\hat{\beta}_{\text{IV}} = 3.00$, obtenido como $\text{Cov}(Z, Y) / \text{Cov}(Z, X) = 18 / 6$.
+    \item $\hat{\beta}_{\text{IV}} = 108.00$, resultante de multiplicar ambas covarianzas muestrales entre sí.
+\end{opts}
+
+\q{En el modelo verdadero $Y = \beta_0 + \beta_1 X_1 + 2.0 X_2 + u$, un analista omite $X_2$ al estimar por MCO. Si en la población $\text{Cov}(X_1, X_2) = 3.0$ y $\text{Var}(X_1) = 6.0$, ¿cuál es el sesgo de $\hat{\beta}_1$?}
+\begin{opts}
+    \item Un sesgo de $+4.0$, obtenido al invertir el cociente entre varianza de $X_1$ y covarianza.
+    \item Un sesgo de $-1.0$, debido a que la omisión de variables siempre reduce la pendiente estimada.
+    \item Un sesgo de $+0.5$, omitiendo multiplicar la razón $\text{Cov}(X_1, X_2)/\text{Var}(X_1)$ por $\beta_2$.
+    \item Un sesgo de $+1.0$, al calcular $2.0 \times (3.0 / 6.0)$ con la fórmula de variable omitida.
+\end{opts}
+
+\q{En un modelo Logit de probabilidad de caducidad de concesiones, el índice lineal evaluado en un titular promedio es $X\hat{\beta} = 0$ y el coeficiente estimado de la variable $x_j$ es $\hat{\beta}_j = 0.80$. ¿Cuál es la probabilidad predicha $\hat{P}$ y el efecto marginal de $x_j$ en ese punto?}
+\begin{opts}
+    \item $\hat{P} = 0.50$ y efecto marginal igual a $0.20$, usando $\hat{P}(1-\hat{P})\hat{\beta}_j = 0.25(0.80)$.
+    \item $\hat{P} = 0.50$ y efecto marginal igual a $0.80$, coincidiendo directamente con el coeficiente $\hat{\beta}_j$.
+    \item $\hat{P} = 0.00$ y efecto marginal igual a $0.40$, evaluando erróneamente la logística en cero.
+    \item $\hat{P} = 0.50$ y efecto marginal igual a $0.40$, multiplicando $\hat{P} \cdot \hat{\beta}_j$ sin el factor $(1-\hat{P})$.
+\end{opts}
+
+\q{Se estima el modelo log-log de inversión minera $\ln(I_t) = 2.5 + 1.4 \ln(P^{\text{Cu}}_t) + e_t$, donde $P^{\text{Cu}}_t$ es el precio internacional del cobre. Si el precio del cobre aumenta en $5\%$, ¿en qué porcentaje aproximado variará la inversión minera?}
+\begin{opts}
+    \item Aumentará en $3.5\%$, al dividir el porcentaje de cambio del precio entre la elasticidad estimada.
+    \item Aumentará en $7.0\%$, dado que la elasticidad constante es $1.4$ y $1.4 \times 5\% = 7.0\%$.
+    \item Aumentará en $9.5\%$, sumando el intercepto $2.5$ al producto de la elasticidad por el cambio.
+    \item Aumentará en $1.4\%$, independientemente de que el precio del cobre se incremente en $5\%$.
+\end{opts}
+
+\q{En un panel anual de tres periodos ($t = 1, 2, 3$), la región minera $i$ registra recaudaciones $y_{i1} = 10$, $y_{i2} = 14$ y $y_{i3} = 18$ millones de soles. ¿Cuáles son los valores transformados por el estimador *within* ($\tilde{y}_{it} = y_{it} - \bar{y}_i$)?}
+\begin{opts}
+    \item $[0,\; 4,\; 8]$, restando el valor inicial del primer periodo $y_{i1} = 10$ a cada observación.
+    \item $[4,\; 4,\; 4]$, aplicando primeras diferencias sucesivas entre los tres periodos del panel.
+    \item $[-4,\; 0,\; +4]$, al restar la media temporal regional $\bar{y}_i = 14$ a cada periodo.
+    \item $[-14,\; 0,\; +14]$, centrando las observaciones respecto a la mediana de toda la muestra.
+\end{opts}
+
+\q{Considere el proceso autorregresivo AR(1) dado por $y_t = 4 + 0.6 y_{t-1} + \varepsilon_t$, donde $\varepsilon_t$ es ruido blanco con varianza $\sigma_\varepsilon^2 = 6.4$. ¿El proceso es estacionario y cuáles son su media y varianza incondicionales?}
+\begin{opts}
+    \item No es estacionario porque el intercepto es positivo y su varianza crece linealmente con $t$.
+    \item Es estacionario, con media incondicional $\mu = 4.0$ y varianza incondicional $\text{Var}(y_t) = 6.4$.
+    \item Es estacionario, con media incondicional $\mu = 6.67$ y varianza incondicional $\text{Var}(y_t) = 16.0$.
+    \item Es estacionario ($|0.6| < 1$), con media $\mu = 10.0$ y varianza incondicional $\text{Var}(y_t) = 10.0$.
+\end{opts}
+
+\q{Se estima el Modelo de Corrección de Errores $\Delta y_t = 0.5\Delta x_t - 0.25(y_{t-1} - 2x_{t-1}) + \varepsilon_t$. Si en el periodo $t$ ocurre $\Delta x_t = 4$ y el desequilibrio del periodo previo fue $(y_{t-1} - 2x_{t-1}) = +8$, ¿cuál es el cambio esperado $\Delta y_t$?}
+\begin{opts}
+    \item $\Delta y_t = 0.0$, pues el impulso de corto plazo ($+2$) compensa el ajuste ($-2$).
+    \item $\Delta y_t = +4.0$, al sumar el efecto de corto plazo con el término de corrección de errores.
+    \item $\Delta y_t = +2.0$, ignorando la velocidad de ajuste hacia el equilibrio de largo plazo.
+    \item $\Delta y_t = -2.0$, considerando únicamente el ajuste del desequilibrio del periodo anterior.
+\end{opts}
+
+\section*{Bloque C. Sector Minero y Casos INGEMMET}
+
+\q{Con base en el Caso 1, ¿qué decisión econométrica respalda el resultado del test de Hausman ($p$-valor $= 0.004$) al nivel de significancia del 5\%?}
+\begin{opts}
+    \item No rechazar $H_0$ y preferir Efectos Aleatorios por ser simultáneamente consistente y eficiente.
+    \item Rechazar $H_0$ y emplear Efectos Fijos, pues $\alpha_i$ está correlacionado con los regresores.
+    \item Descartar tanto EF como EA y estimar una regresión agrupada (Pooled OLS) sin efectos regionales.
+    \item Rechazar $H_0$ y concluir que existe raíz unitaria en todas las series temporales del panel.
+\end{opts}
+
+\q{Continuando con el Caso 1, tras adoptar el estimador de Efectos Fijos (*within*), ¿qué sucederá con la variable 'altitud media de cada región' en la estimación?}
+\begin{opts}
+    \item Su coeficiente estimado se volverá automáticamente estadísticamente significativo al 1\%.
+    \item Duplicará su varianza estimada pero conservará insesgamiento gracias a los efectos temporales.
+    \item Será eliminada del modelo porque no varía en el tiempo y se anula al restar la media regional.
+    \item Pasará a actuar como variable instrumental válida para corregir la endogeneidad del precio del cobre.
+\end{opts}
+
+\q{A partir del Caso 2, si el econometrista estima por MCO la regresión en niveles $y_t = \beta_0 + \beta_1 x_t + u_t$ sin verificar cointegración y las series son independientes, ¿qué síntoma típico alertaría sobre una regresión espuria?}
+\begin{opts}
+    \item Un $R^2$ cercano a cero acompañado de un estadístico Durbin-Watson próximo a $2.0$.
+    \item Errores estándar sobrestimados que impiden rechazar cualquier hipótesis nula sobre $\beta_1$.
+    \item Un estadístico $F$ global nulo junto con residuos completamente estacionarios de ruido blanco.
+    \item Un $R^2$ elevado y estadístico $t$ significativo acompañados de $DW$ muy bajo ($DW \ll R^2$).
+\end{opts}
+
+\q{Siguiendo el Caso 2, suponga que la prueba de Engle-Granger sobre los residuos $\hat{u}_t = y_t - \hat{\beta}_0 - \hat{\beta}_1 x_t$ rechaza la raíz unitaria y confirma que $\hat{u}_t \sim I(0)$. ¿Qué especificación econométrica corresponde estimar?}
+\begin{opts}
+    \item Un Modelo de Corrección de Errores (MCE) que combine corto plazo y equilibrio de largo plazo.
+    \item Una regresión únicamente en primeras diferencias omitiendo cualquier término de niveles rezagado.
+    \item Un modelo Logit binario para transformar las tendencias estocásticas en probabilidades acotadas.
+    \item Una regresión en segundas diferencias ($\Delta^2 y_t$) para forzar la eliminación de la relación común.
+\end{opts}
+
+\q{El área económica de INGEMMET desea modelar la probabilidad de que una concesión minera caiga en causal de caducidad ($Y = 1$) frente a mantenerse vigente ($Y = 0$) según años de atraso y precio del metal. ¿Por qué se recomienda Logit/Probit sobre MCO?}
+\begin{opts}
+    \item Porque MCO no permite incluir variables explicativas continuas como el precio internacional del metal.
+    \item Porque acotan la probabilidad predicha en $(0, 1)$ y capturan efectos marginales no lineales.
+    \item Porque Logit y Probit garantizan automáticamente ausencia de endogeneidad en todas las covariables.
+    \item Porque la estimación por Máxima Verosimilitud elimina la necesidad de contar con muestras grandes.
+\end{opts}
+
+\q{Al estimar la curva de oferta de cobre peruano regresando la producción observada sobre el precio de mercado mediante MCO, surge simultaneidad con la demanda. ¿Qué condición debe cumplir un instrumento $Z$ para identificar la oferta vía MC2E?}
+\begin{opts}
+    \item Debe desplazar la curva de oferta minera sin tener relación alguna con el precio del cobre.
+    \item Debe estar fuertemente correlacionado con los choques inobservables de costos de extracción minera.
+    \item Debe desplazar la demanda externa de cobre sin afectar directamente los costos de la oferta local.
+    \item Debe ser idéntico al precio rezagado de la misma ecuación aunque los errores estén autocorrelacionados.
+\end{opts}
+
+\q{En una estimación por MC2E del impacto de la inversión exploratoria sobre nuevos hallazgos, la regresión de primera etapa reporta un estadístico $F = 3.2$ para el instrumento propuesto. ¿Qué problema econométrico evidencia este resultado?}
+\begin{opts}
+    \item Sobreidentificación excesiva que vuelve automáticamente eficiente al estimador de Variables Instrumentales.
+    \item Heterocedasticidad severa en la segunda etapa que se corrige únicamente cambiando a Probit.
+    \item Multicolinealidad perfecta entre el instrumento elegido y la variable dependiente de la segunda etapa.
+    \item Instrumento débil ($F < 10$), lo cual genera sesgo sustancial en MC2E hacia MCO y mala inferencia.
+\end{opts}
+
+\q{En una regresión de corte transversal de 300 titulares mineros (desde pequeños productores artesanales hasta gran minería) que explica el gasto en exploración, la prueba de White rechaza homocedasticidad ($p = 0.001$). ¿Cuál es la corrección estándar más directa manteniendo MCO?}
+\begin{opts}
+    \item Mantener las estimaciones puntuales MCO y reportar errores estándar robustos de White (HC).
+    \item Eliminar de la muestra a todas las empresas de gran minería hasta lograr varianza constante.
+    \item Diferenciar todas las variables entre empresas consecutivas ordenadas alfabéticamente por razón social.
+    \item Aplicar la prueba de Dickey-Fuller Aumentado sobre los residuos de corte transversal de la muestra.
+\end{opts}
+
+\q{Un analista estima un modelo dinámico para la recaudación trimestral del derecho de vigencia: $Y_t = \beta_0 + \beta_1 Y_{t-1} + \beta_2 P^{\text{Cu}}_t + u_t$. ¿Por qué NO debe confiar en el estadístico Durbin-Watson para diagnosticar autocorrelación?}
+\begin{opts}
+    \item Porque el estadístico Durbin-Watson requiere obligatoriamente que el modelo tenga más de cinco regresores.
+    \item Porque con $Y_{t-1}$ como regresor, $DW$ se sesga hacia $2$ y pierde validez; debe usar Breusch-Godfrey.
+    \item Porque la presencia de $Y_{t-1}$ garantiza matemáticamente que los errores $u_t$ sean ruido blanco.
+    \item Porque Durbin-Watson solo funciona para datos de corte transversal y nunca en series temporales.
+\end{opts}
+
+\q{En una serie trimestral de exportaciones mineras del Perú (1995–2025) estimada por MCO con regresores estrictamente exógenos, las pruebas detectan simultáneamente heterocedasticidad y autocorrelación de orden 2. ¿Qué estimador de matriz de covarianzas asegura inferencia asintótica válida?}
+\begin{opts}
+    \item La matriz de covarianzas clásica homocedástica de MCO basada en $\hat{\sigma}^2(X'X)^{-1}$.
+    \item Los errores estándar robustos simples de White, que solo corrigen la varianza contemporánea.
+    \item Los errores estándar de Newey-West (HAC), robustos a heterocedasticidad y autocorrelación.
+    \item El estimador de Efectos Aleatorios con transformación de medias temporales para paneles cortos.
+\end{opts}
+
+\q{Un investigador incluye simultáneamente el precio del cobre, el precio del zinc y un índice ponderado de metales básicos para explicar la inversión minera, obteniendo $R^2 = 0.89$, $F$ altamente significativo, pero ningún coeficiente individual significativo y $\text{VIF} > 18$. ¿Qué fenómeno explica este patrón?}
+\begin{opts}
+    \item Un problema de endogeneidad por simultaneidad que vuelve inconsistente al $R^2$ de la regresión.
+    \item La presencia de heterocedasticidad severa que anula únicamente la significancia del estadístico $F$.
+    \item Una violación del supuesto de linealidad en parámetros que impide calcular el estimador MCO.
+    \item Multicolinealidad severa: el conjunto explica bien $Y$, pero impide aislar efectos individuales.
+\end{opts}
+
+\q{En un modelo VAR estacionario entre la variación porcentual del precio del oro y la variación mensual de petitorios mineros en INGEMMET, se encuentra que el precio del oro Granger-causa a los petitorios ($p = 0.01$), pero no viceversa. ¿Cuál es la conclusión correcta?}
+\begin{opts}
+    \item Los rezagos del precio del oro ayudan a predecir los petitorios mineros de forma significativa.
+    \item Queda demostrada de manera definitiva una ley causal física sin posibilidad de variables omitidas.
+    \item Los petitorios mineros y el precio del oro deben estar obligatoriamente cointegrados en niveles.
+    \item El modelo VAR debe descartarse porque la causalidad de Granger solo es válida si es bidireccional.
+\end{opts}
+
+\q{Al estimar el efecto de las hectáreas concesionadas ($X^*$) sobre la recaudación regional, los registros históricos presentan error de medición clásico aleatorio ($X = X^* + w$, con $w$ independiente de $X^*$ y $u$). ¿Qué efecto produce estimar por MCO usando $X$?}
+\begin{opts}
+    \item Sobrestima sistemáticamente la pendiente verdadera $\beta_1$ alejándola en magnitud hacia infinito.
+    \item Genera sesgo de atenuación, empujando la pendiente estimada $\hat{\beta}_1$ hacia cero.
+    \item Deja completamente insesgada la pendiente $\hat{\beta}_1$ y solo incrementa la varianza del error.
+    \item Produce sesgo únicamente en el intercepto $\hat{\beta}_0$ sin alterar la consistencia de la pendiente.
+\end{opts}

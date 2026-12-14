@@ -1,0 +1,498 @@
+\documentclass[aspectratio=169, 10pt]{beamer}
+\usepackage{backbone_beamer}
+
+% ==============================================================================
+% METADATOS DEL MÓDULO
+% ==============================================================================
+\title[Módulo V: Economía Pública]{Módulo V: Economía Pública}
+\subtitle{I PEU INGEMMET 2027 · Economía y Estadística}
+\author[I PEU INGEMMET · Economía]{BackBone Academy}
+\institute{Preparación Integral para Cursos de Extensión Universitaria}
+\date[2027]{2027}
+
+\begin{document}
+
+% ==============================================================================
+% SLIDE 1: PORTADA
+% ==============================================================================
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+% ==============================================================================
+% SLIDE 2: MAPA CONCEPTUAL
+% ==============================================================================
+\begin{frame}{Mapa Conceptual del Módulo}
+  \vspace{0.05cm}
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}
+      \tarjeta{azulPrincipal}{1. Bienes y Elección Pública}{
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item Rivalidad, exclusión y problema del polizón (\textit{free-rider}).
+          \item Condición de Samuelson y equilibrio de Lindahl.
+          \item Votante mediano, búsqueda de rentas y captura regulatoria.
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \tarjeta{naranjaAcento}{2. Tributación y Federalismo}{
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item Incidencia económica vs.\ incidencia legal.
+          \item Exceso de gravamen (Harberger), Ramsey y Laffer.
+          \item Descentralización fiscal: Oates, Tiebout y transferencias.
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \tarjeta{verdeAcento}{3. Régimen Fiscal Minero}{
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item Canon Minero (50\% del IR) y distribución territorial.
+          \item Regalía Minera, IEM y GEM sobre utilidad operativa.
+          \item Derecho de Vigencia y Penalidad (INGEMMET).
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+
+  \vspace{0.2cm}
+  \recuadroclave{
+    \small\textbf{Idea fuerza:} La economía pública analiza cómo corregir fallas de mercado mediante provisión pública y tributación eficiente, contrastando fallas de gobierno en la gestión de rentas extractivas.
+  }
+  \mensajefinal{Dominar la teoría fiscal y las rentas mineras es clave para el análisis público en INGEMMET.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 3: TAXONOMÍA DE BIENES Y PROBLEMA DEL POLIZÓN
+% ==============================================================================
+\begin{frame}{1. Taxonomía de Bienes y Problema del Polizón}
+  \vspace{0.08cm}
+  {\footnotesize\renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{@{}p{2.6cm}p{5.1cm}p{5.2cm}@{}}
+    \toprule
+    & \textbf{Excluible} (se puede cobrar acceso) & \textbf{No Excluible} (costoso/imposible excluir) \\
+    \midrule
+    \textbf{Rival} (el uso agota disponibilidad) &
+    \textbf{Bienes Privados Puros}\newline
+    Ej.: concentrado de cobre, maquinaria, energía contratada. Provisión eficiente vía mercado competitivo. &
+    \textbf{Recursos Comunes}\newline
+    Ej.: acuíferos compartidos, pesquerías, pastizales. Sufren sobreexplotación (\textit{tragedia de los comunes}). \\[4pt]
+    \textbf{No Rival} (consumo simultáneo) &
+    \textbf{Bienes Club / Tarifables}\newline
+    Ej.: autopista con peaje sin congestión, base de datos minera por suscripción. Excluibles vía tarifas. &
+    \textbf{Bienes Públicos Puros}\newline
+    Ej.: \textbf{Carta Geológica Nacional (INGEMMET)}, defensa nacional, red de monitoreo volcánico. \\
+    \bottomrule
+  \end{tabular}
+  }
+  \vspace{0.18cm}
+  \recuadroclave{
+    \small\textbf{Problema del polizón (\textit{free-rider}):} Al ser no excluible, cada agente oculta su disposición a pagar esperando beneficiarse del aporte ajeno $\Rightarrow$ el mercado privado \textbf{subprovee} bienes públicos ($G_{\text{priv}} < G^*$).
+  }
+  \mensajefinal{La información geocientífica abierta de INGEMMET es un bien público puro de alto valor social.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 4: CONDICIÓN DE SAMUELSON Y EQUILIBRIO DE LINDAHL
+% ==============================================================================
+\begin{frame}{2. Condición de Samuelson y Equilibrio de Lindahl}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.68]
+        % Ejes
+        \draw[->, thick, aceroAcento] (0,0) -- (6.0,0) node[right, font=\scriptsize] {$G$};
+        \draw[->, thick, aceroAcento] (0,0) -- (0,4.8) node[above, font=\scriptsize] {$P, BM, CMg$};
+        % Demandas individuales
+        \draw[aceroAcento, thick, dashed] (0,2.2) -- (4.8,0) node[pos=0.18, above right, font=\scriptsize] {$D_1 = BM_1$};
+        \draw[naranjaAcento, thick, dashed] (0,1.6) -- (4.8,0) node[pos=0.45, below left, font=\scriptsize] {$D_2 = BM_2$};
+        % Suma vertical
+        \draw[azulPrincipal, very thick] (0,3.8) -- (4.8,0) node[pos=0.22, above right, font=\scriptsize\bfseries] {$\sum BM_i$};
+        % CMg
+        \draw[rojoAcento, very thick] (0,1.4) -- (5.5,1.4) node[right, font=\scriptsize\bfseries] {$CMg$};
+        % Equilibrio optimo G*
+        \coordinate (Eopt) at (3.03,1.4);
+        \draw[dotted, thick, verdeAcento] (3.03,0) -- (Eopt);
+        \fill[verdeAcento] (Eopt) circle (3pt) node[above right, font=\scriptsize\bfseries] {$E^*$};
+        \node[below, font=\scriptsize\bfseries, verdeAcento] at (3.03,0) {$G^*$};
+        % Equilibrio privado G1
+        \coordinate (Epriv) at (1.75,1.4);
+        \draw[dotted, thick, gray] (1.75,0) -- (Epriv);
+        \fill[gray] (Epriv) circle (2.5pt);
+        \node[below, font=\scriptsize, gray] at (1.75,0) {$G_{\text{priv}}$};
+        % Flecha subprovision
+        \draw[<->, thick, rojoAcento] (1.78,0.45) -- (3.00,0.45) node[midway, above, font=\tiny\bfseries] {Subprovisión};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \indicador{Condición de Samuelson}{azulPrincipal}{$\displaystyle\sum_{i=1}^{n} RMS_{G,X}^i = RMT_{G,X}$}
+      \indicador{Precios de Lindahl}{verdeAcento}{$t_i = BM_i(G^*), \quad \displaystyle\sum_{i=1}^{n} t_i = CMg$}
+      {\footnotesize
+        $\bullet$ \textbf{Suma vertical:} todos consumen simultáneamente la misma cantidad $G^*$, sumando sus valoraciones marginales.\\[3pt]
+        $\bullet$ \textbf{Lindahl:} financiamiento eficiente mediante impuestos personalizados según beneficio marginal (dificultado en la práctica por revelación estratégica).
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{En bienes públicos la demanda agregada se obtiene por suma vertical, no horizontal.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 5: EJERCICIO RESUELTO - CONDICIÓN DE SAMUELSON
+% ==============================================================================
+\begin{frame}{3. Ejercicio Resuelto: Provisión Óptima de Bien Público}
+  \vspace{0.05cm}
+  \recuadroclave{
+    \footnotesize\textbf{Enunciado:} Dos comunidades valoran un sistema regional de monitoreo geológico ($G$) con demandas $P_1 = 100 - 2G$ y $P_2 = 80 - G$, y costo marginal constante $CMg = 60$. Calcule $G^*$, los precios de Lindahl y la subprovisión privada.
+  }
+  \vspace{0.08cm}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \tarjeta{azulPrincipal}{Paso 1 y 2: Suma Vertical y Óptimo $G^*$}{
+        \begin{enumerate}\setlength{\itemsep}{2pt}
+          \item \textbf{Demanda agregada (suma vertical):}
+          \[BM_{\text{tot}} = (100 - 2G) + (80 - G) = 180 - 3G\]
+          \item \textbf{Condición de Samuelson ($BM_{\text{tot}} = CMg$):}
+          \[180 - 3G^* = 60 \implies \mathbf{G^* = 40}\]
+        \end{enumerate}
+      }
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \tarjeta{verdeAcento}{Paso 3 y 4: Lindahl y Subprovisión}{
+        \begin{enumerate}\setcounter{enumi}{2}\setlength{\itemsep}{2pt}
+          \item \textbf{Precios personalizados de Lindahl en $G^* = 40$:}
+          \[t_1 = 100 - 2(40) = \mathbf{20}, \quad t_2 = 80 - 40 = \mathbf{40}\]
+          Verificación: $t_1 + t_2 = 20 + 40 = 60 = CMg$.
+          \item \textbf{Provisión privada sin cooperación:}
+          \[100 - 2G_{\text{priv}} = 60 \implies G_{\text{priv}} = 20 \quad (\Delta = \mathbf{20})\]
+        \end{enumerate}
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{Sin coordinación fiscal, el equilibrio privado provee la mitad del monitoreo socialmente óptimo.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 6: INCIDENCIA TRIBUTARIA Y PÉRDIDA DE EFICIENCIA
+% ==============================================================================
+\begin{frame}{4. Incidencia Tributaria y Pérdida de Eficiencia}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.72]
+        % Ejes
+        \draw[->, thick, aceroAcento] (0,0) -- (6.2,0) node[right, font=\scriptsize] {$Q$};
+        \draw[->, thick, aceroAcento] (0,0) -- (0,4.7) node[above, font=\scriptsize] {$P$};
+        % Sombrear recaudacion y DWL
+        \fill[azulClaroFondo] (0,1.5) rectangle (2.2,3.1);
+        \fill[rojoAcento!25] (2.2,1.5) -- (3.4,2.3) -- (2.2,3.1) -- cycle;
+        % Curvas
+        \draw[azulPrincipal, very thick] (0.5,4.23) -- (5.2,1.1) node[right, font=\scriptsize\bfseries] {$D$};
+        \draw[verdeAcento, very thick] (0.5,0.37) -- (5.2,3.5) node[right, font=\scriptsize\bfseries] {$S$};
+        % Lineas punteadas
+        \draw[dashed, gray] (0,2.3) -- (3.4,2.3) -- (3.4,0);
+        \draw[dashed, azulPrincipal] (0,3.1) -- (2.2,3.1) -- (2.2,0);
+        \draw[dashed, verdeAcento] (0,1.5) -- (2.2,1.5);
+        % Etiquetas ejes
+        \node[left, font=\scriptsize\bfseries, azulPrincipal] at (0,3.1) {$P_d$};
+        \node[left, font=\scriptsize] at (0,2.3) {$P_0$};
+        \node[left, font=\scriptsize\bfseries, verdeAcento] at (0,1.5) {$P_s$};
+        \node[below, font=\scriptsize\bfseries] at (2.2,0) {$Q_1$};
+        \node[below, font=\scriptsize] at (3.4,0) {$Q_0$};
+        % Cuña fiscal
+        \draw[<->, thick, naranjaAcento] (2.2,1.52) -- (2.2,3.08) node[midway, left, font=\scriptsize\bfseries] {$t$};
+        % Textos areas
+        \node[font=\scriptsize\bfseries, azulPrincipal] at (1.1,2.3) {$R = t \cdot Q_1$};
+        \node[font=\scriptsize\bfseries, rojoAcento] at (2.62,2.3) {$DWL$};
+        \fill[black] (3.4,2.3) circle (2.2pt);
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \indicador{Regla de Elasticidades}{azulPrincipal}{$\dfrac{\Delta P_d}{\Delta P_s} = \dfrac{\varepsilon_S}{|\varepsilon_D|}$}
+      \indicador{Exceso de Gravamen (Harberger)}{rojoAcento}{$DWL = \dfrac{1}{2}\,t\,\Delta Q$}
+      {\footnotesize
+        $\bullet$ Aproximación: $DWL \approx \frac{1}{2}\frac{|\varepsilon_D|\varepsilon_S}{|\varepsilon_D|+\varepsilon_S}\,t^2\frac{Q_0}{P_0}$ (crece con $t^2$).\\[3pt]
+        $\bullet$ \textbf{Invariancia:} la incidencia económica no depende de quién pague legalmente el impuesto.\\[3pt]
+        $\bullet$ El lado \textbf{más inelástico} absorbe mayor carga; si $\varepsilon_S = 0$, el productor asume el 100\% y $DWL = 0$.
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{Duplicar un impuesto distorsionante cuadruplica la pérdida irrecuperable de eficiencia.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 7: EJERCICIO RESUELTO - INCIDENCIA Y EXCESO DE GRAVAMEN
+% ==============================================================================
+\begin{frame}{5. Ejercicio Resuelto: Incidencia y Exceso de Gravamen}
+  \vspace{0.05cm}
+  \recuadroclave{
+    \footnotesize\textbf{Enunciado:} En un mercado competitivo con $Q_d = 200 - 2P$ y $Q_s = 2P$, se establece un impuesto específico de $t = 20$ por unidad. Determine $P_d$, $P_s$, $Q_1$, la recaudación fiscal ($R$) y la pérdida irrecuperable de eficiencia ($DWL$).
+  }
+  \vspace{0.08cm}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \tarjeta{azulPrincipal}{Paso 1 y 2: Equilibrio Inicial y con Impuesto}{
+        \begin{enumerate}\setlength{\itemsep}{2pt}
+          \item \textbf{Sin impuesto ($Q_d = Q_s$):}
+          \[200 - 2P_0 = 2P_0 \implies \mathbf{P_0 = 50}, \quad \mathbf{Q_0 = 100}\]
+          \item \textbf{Con cuña fiscal ($P_d = P_s + 20$):}
+          \[200 - 2(P_s + 20) = 2P_s \implies 160 = 4P_s\]
+          \[\mathbf{P_s = 40}, \quad \mathbf{P_d = 60}, \quad \mathbf{Q_1 = 80}\]
+        \end{enumerate}
+      }
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \tarjeta{rojoAcento}{Paso 3 y 4: Recaudación, $DWL$ e Incidencia}{
+        \begin{enumerate}\setcounter{enumi}{2}\setlength{\itemsep}{2pt}
+          \item \textbf{Recaudación fiscal:}
+          \[R = t \cdot Q_1 = 20 \times 80 = \mathbf{1{,}600}\]
+          \item \textbf{Exceso de gravamen (Harberger):}
+          \[DWL = \frac{1}{2}\,t\,(Q_0 - Q_1) = \frac{1}{2}(20)(20) = \mathbf{200}\]
+          \item \textbf{Incidencia:} $\Delta P_d = +10$ (50\%) y $\Delta P_s = -10$ (50\%) porque $|\varepsilon_D| = \varepsilon_S = 1$ en $E_0$.
+        \end{enumerate}
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{La cuña fiscal reduce el volumen transado y destruye excedente por encima de lo recaudado.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 8: TRIBUTACIÓN ÓPTIMA: RAMSEY, CORLETT-HAGUE Y LAFFER
+% ==============================================================================
+\begin{frame}{6. Tributación Óptima: Ramsey, Corlett-Hague y Laffer}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \tarjeta{azulPrincipal}{Regla de Ramsey y Corlett-Hague}{
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item \textbf{Ramsey:} igual reducción porcentual en demanda compensada ($\frac{\Delta X_i^c}{X_i} = \text{cte}$). Con demandas independientes:
+          \[\frac{t_i}{1+t_i} = \frac{\lambda}{1+\lambda}\cdot\frac{1}{|\varepsilon_{ii}^c|}\]
+          \item \textbf{Tensión equidad-eficiencia:} gravar bienes inelásticos (básicos) suele ser regresivo.
+          \item \textbf{Corlett-Hague:} gravar más bienes \textbf{complementarios del ocio} reduce la distorsión laboral.
+          \item \textbf{Suma alzada (\textit{lump-sum}):} $DWL = 0$, pero regresivo.
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.68]
+        \draw[->, thick, aceroAcento] (0,0) -- (5.8,0) node[right, font=\scriptsize] {$t$ (Tasa)};
+        \draw[->, thick, aceroAcento] (0,0) -- (0,4.2) node[above, font=\scriptsize] {$R(t)$};
+        % Parabola Laffer
+        \draw[azulPrincipal, very thick, domain=0:5.0, samples=50] plot (\x, {3.4*\x*(5.0-\x)/6.25});
+        % Maximo
+        \draw[dashed, verdeAcento, thick] (2.5,0) -- (2.5,3.4);
+        \fill[verdeAcento] (2.5,3.4) circle (3pt) node[above, font=\scriptsize\bfseries] {$R_{\max}$};
+        \node[below, font=\scriptsize\bfseries, verdeAcento] at (2.5,0) {$t^*$};
+        \node[below, font=\scriptsize] at (5.0,0) {$100\%$};
+        % Zonas
+        \node[font=\tiny\bfseries, azulPrincipal, align=center] at (1.25,1.2) {Zona\\eficiente};
+        \node[font=\tiny\bfseries, rojoAcento, align=center] at (3.85,1.2) {Zona\\prohibitiva};
+      \end{tikzpicture}
+      \vspace{2pt}
+      {\scriptsize\textbf{Curva de Laffer:} si $t > t^*$, subir la tasa reduce la base más rápido y cae $R(t)$.}
+    \end{column}
+  \end{columns}
+  \mensajefinal{La tributación óptima equilibra mínima distorsión (Ramsey) con progresividad y equidad.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 9: ELECCIÓN PÚBLICA: VOTANTE MEDIANO, CONDORCET Y ARROW
+% ==============================================================================
+\begin{frame}{7. Elección Pública: Votante Mediano, Condorcet y Arrow}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \tarjeta{azulPrincipal}{Teorema del Votante Mediano (Black-Downs)}{
+        Bajo votación por mayoría simple, un espacio unidimensional y preferencias \textbf{unimodales}, el equilibrio político coincide con la opción del \textbf{votante mediano}.
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item \textbf{Ejemplo rápido:} gasto preferido (S/ M): $10$ (15\%), $25$ (20\%), $\mathbf{40}$ (25\%), $60$ (25\%), $90$ (15\%).
+          \item Acumulado en S/ 40 llega a 60\% ($\ge 50\%$) $\Rightarrow$ gana \textbf{S/ 40 millones} (no la media S/ 46M).
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \tarjeta{naranjaAcento}{Paradoja de Condorcet y Teorema de Arrow}{
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item \textbf{Paradoja de Condorcet:} con preferencias multimodales surgen ciclos intransitivos ($A \succ B \succ C \succ A$), dando poder al controlador de la agenda.
+          \item \textbf{Teorema de Imposibilidad de Arrow:} ninguna regla de elección social satisface simultáneamente dominio universal, eficiencia de Pareto, independencia de alternativas irrelevantes (IIA) y no dictadura.
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \vspace{0.12cm}
+  \recuadroclave{
+    \small\textbf{Implicancia fiscal:} El equilibrio del votante mediano es políticamente estable, pero \textbf{no garantiza} eficiencia de Samuelson cuando la distribución de ingresos es asimétrica.
+  }
+  \mensajefinal{Preferencias unimodales aseguran equilibrio mediano; las multimodales generan ciclos.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 10: FALLAS DEL ESTADO: RENT-SEEKING, CAPTURA Y BUROCRACIA
+% ==============================================================================
+\begin{frame}{8. Fallas del Estado: Rent-Seeking, Captura y Burocracia}
+  \vspace{0.05cm}
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}
+      \tarjeta{rojoAcento}{Búsqueda de Rentas}{
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item \textbf{Tullock--Krueger:} gasto real de recursos (\textit{lobby}, litigios) para obtener monopolios o privilegios legales.
+          \item Disipa socialmente la renta: el costo social supera el triángulo de Harberger.
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \tarjeta{naranjaAcento}{Captura Regulatoria}{
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item \textbf{George Stigler:} grupos pequeños con beneficios concentrados influyen sobre el regulador.
+          \item Consumidores dispersos tienen altos costos de organización para contrapesarlos.
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \tarjeta{azulPrincipal}{Modelo de Burocracia}{
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item \textbf{William Niskanen:} directivos públicos maximizan su presupuesto con información asimétrica.
+          \item Resultado: \textbf{sobreprovisión} respecto al óptimo de Samuelson ($BMg < CMg$).
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \vspace{0.18cm}
+  \recuadroclave{
+    \small\textbf{Mitigación institucional:} Autonomía técnica, transparencia activa, gobernanza colegiada y períodos de enfriamiento (\textit{cooling-off}) reducen la captura regulatoria en sectores extractivos.
+  }
+  \mensajefinal{Una falla de mercado es necesaria, pero no suficiente, para justificar intervención estatal.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 11: DESCENTRALIZACIÓN FISCAL Y FEDERALISMO FISCAL
+% ==============================================================================
+\begin{frame}{9. Descentralización Fiscal y Federalismo Fiscal}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \tarjeta{azulPrincipal}{Teoremas Clásicos del Federalismo}{
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item \textbf{Teorema de Oates:} sin economías de escala ni derrames (\textit{spillovers}), la provisión local supera a la uniforme centralizada.
+          \item \textbf{Modelo de Tiebout:} ciudadanos ``votan con los pies'' eligiendo jurisdicciones según su paquete fiscal preferido.
+          \item \textbf{Musgrave:} estabilización y redistribución al nivel central; asignación local a gobiernos subnacionales.
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \tarjeta{verdeAcento}{Transferencias y Efecto Papel Matamoscas}{
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item \textbf{Incondicionales:} amplían el presupuesto local (efecto ingreso puro).
+          \item \textbf{Condicionadas (\textit{matching grants}):} reducen el precio relativo del bien público local (efecto sustitución + ingreso).
+          \item \textbf{Efecto papel matamoscas (\textit{flypaper}):} las transferencias estimulan el gasto público local más que un aumento equivalente del ingreso privado.
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \vspace{0.12cm}
+  \recuadroclave{
+    \small\textbf{Límite clave:} Externalidades interjurisdiccionales (ej.\ contaminación de una cuenca compartida por varias regiones) debilitan el Teorema de Oates y exigen coordinación nacional.
+  }
+  \mensajefinal{La descentralización maximiza bienestar cuando las preferencias son heterogéneas sin derrames.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 12: RÉGIMEN FISCAL MINERO PERUANO Y REFORMA 2011
+% ==============================================================================
+\begin{frame}{10. Régimen Fiscal Minero Peruano y Reforma 2011}
+  {\scriptsize\renewcommand{\arraystretch}{1.05}
+  \begin{tabular}{@{}p{2.6cm}p{2.7cm}p{2.6cm}p{5.1cm}@{}}
+    \toprule
+    \textbf{Instrumento} & \textbf{Base Imponible} & \textbf{Tasas / Regla} & \textbf{Naturaleza y Destino} \\
+    \midrule
+    \textbf{Impuesto a la Renta (IR)} & Renta neta imponible anual & 29.5\% (3ra categoría) & 50\% Tesoro Público; \textbf{50\% constituye el Canon Minero} (Ley 27506, no es tributo adicional). \\[2pt]
+    \textbf{Regalía Minera} (Ley 29788) & Utilidad operativa trimestral & 1\% a 12\% marginal (piso 1\% ventas) & 100\% gobiernos subnacionales y universidades públicas de la región productora; deducible del IR. \\[2pt]
+    \textbf{IEM} (Ley 29789) & Utilidad operativa (sin convenio) & 2\% a 8.4\% según margen operativo & Recurso del Tesoro Público (Gobierno Nacional); deducible del Impuesto a la Renta. \\[2pt]
+    \textbf{GEM} (Ley 29790) & Utilidad operativa (con convenio) & 4\% a 13.12\% (régimen voluntario) & Recurso del Tesoro Público; sustituye al IEM para contratos con estabilidad tributaria. \\
+    \bottomrule
+  \end{tabular}
+  }
+  \vspace{0.1cm}
+  \recuadroclave{
+    \footnotesize\textbf{Lógica económica de la Reforma 2011:} Al migrar la Regalía de ventas brutas a \textbf{utilidad operativa} con tasas progresivas, se redujo la distorsión sobre la \textbf{ley de corte} y se acercó el régimen a un impuesto sobre la renta económica pura.
+  }
+  \mensajefinal{La deducibilidad de Regalía, IEM y GEM en el IR atenúa la carga tributaria efectiva consolidada.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 13: DISTRIBUCIÓN TERRITORIAL: CANON Y DERECHO DE VIGENCIA (INGEMMET)
+% ==============================================================================
+\begin{frame}{11. Canon Minero y Derecho de Vigencia (INGEMMET)}
+  \begin{columns}[T]
+    \begin{column}{0.53\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.68]
+        % Barra 1: Canon Minero (10, 25, 40, 20, 5) -> ancho total 8.0
+        \node[anchor=west, font=\scriptsize\bfseries, azulPrincipal] at (0,3.6) {Canon Minero (50\% del IR -- Ley 27506)};
+        \fill[azulOscuro] (0,2.7) rectangle (0.8,3.35) node[midway, white, font=\tiny\bfseries] {10\%};
+        \fill[azulPrincipal] (0.8,2.7) rectangle (2.8,3.35) node[midway, white, font=\tiny\bfseries] {25\% Prov.};
+        \fill[aceroAcento] (2.8,2.7) rectangle (6.0,3.35) node[midway, white, font=\tiny\bfseries] {40\% Depto.};
+        \fill[verdeAcento] (6.0,2.7) rectangle (7.6,3.35) node[midway, white, font=\tiny\bfseries] {20\% GR};
+        \fill[naranjaAcento] (7.6,2.7) rectangle (8.0,3.35) node[midway, white, font=\tiny\bfseries] {5\%};
+        \node[anchor=west, font=\tiny, grisTexto] at (0,2.4) {10\% Dist.\ | 25\% Prov.\ | 40\% Depto.\ | 20\% GR + 5\% Univ.};
+
+        % Barra 2: Derecho de Vigencia (75, 20, 5)
+        \node[anchor=west, font=\scriptsize\bfseries, verdeAcento] at (0,1.5) {Derecho de Vigencia (INGEMMET -- TUO LGM)};
+        \fill[verdeAcento] (0,0.6) rectangle (6.0,1.25) node[midway, white, font=\scriptsize\bfseries] {75\% Munis Distritales};
+        \fill[azulPrincipal] (6.0,0.6) rectangle (7.6,1.25) node[midway, white, font=\tiny\bfseries] {20\%};
+        \fill[naranjaAcento] (7.6,0.6) rectangle (8.0,1.25) node[midway, white, font=\tiny\bfseries] {5\%};
+        \node[anchor=west, font=\tiny, grisTexto] at (0,0.3) {75\% Distritos | 20\% INGEMMET (geología/catastro) | 5\% MINEM};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \tarjeta{azulPrincipal}{Aplicación Numérica Rápida}{
+        {\footnotesize
+        $\bullet$ \textbf{Canon:} Renta neta S/ 400M $\Rightarrow$ IR (29.5\%) $=$ S/ 118M $\Rightarrow$ Canon $=$ \textbf{S/ 59M} (Dist.\ prod.\ $=$ S/ 5.9M; Univ.\ $=$ S/ 2.95M).\\[4pt]
+        $\bullet$ \textbf{Derecho de Vigencia:} $10{,}000\text{ ha} \times \text{US\$ } 3 = \text{US\$ } 30{,}000 \Rightarrow$ Munis \textbf{US\$ 22,500}; INGEMMET \textbf{US\$ 6,000}; MINEM \textbf{US\$ 1,500}.\\[4pt]
+        $\bullet$ \textbf{Penalidad:} desincentiva retener concesiones ociosas sin inversión ni producción mínima.
+        }
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{El 20\% del Derecho de Vigencia financia el catastro minero y la Carta Geológica en INGEMMET.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 14: SÍNTESIS Y CLAVES DE EXAMEN
+% ==============================================================================
+\begin{frame}{12. Síntesis y Claves de Examen (Módulo V)}
+  \vspace{0.05cm}
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}
+      \tarjeta{azulPrincipal}{Fórmulas Imprescindibles}{
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item Samuelson: $\sum RMS_i = RMT$.
+          \item Incidencia: $\frac{\Delta P_d}{\Delta P_s} = \frac{\varepsilon_S}{|\varepsilon_D|}$.
+          \item Harberger: $DWL = \frac{1}{2}\,t\,\Delta Q$.
+          \item Ramsey: $\frac{t_i}{1+t_i} \propto \frac{1}{|\varepsilon_i^c|}$.
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \tarjeta{naranjaAcento}{Trampas Frecuentes}{
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item Confundir suma horizontal (privados) con suma vertical (públicos).
+          \item Creer que la incidencia depende del obligado legal.
+          \item Olvidar que el Canon es 50\% del IR y no una sobretasa.
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \tarjeta{verdeAcento}{Datos Clave INGEMMET}{
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item Canon: 10\%, 25\%, 40\%, 20\% GR y 5\% Univ.
+          \item Regalía/IEM/GEM: utilidad operativa (piso 1\% ventas en Regalía).
+          \item Derecho de Vigencia: 75\% Munis, 20\% INGEMMET, 5\% MINEM.
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \vspace{0.18cm}
+  \recuadroclave{
+    \small\textbf{Recomendación:} En problemas cuantitativos, identifica primero el equilibrio inicial y las elasticidades o cuña fiscal antes de calcular recaudación, incidencia y $DWL$.
+  }
+  \mensajefinal{Eficiencia, equidad e institucionalidad fiscal son los tres pilares del Módulo V.}
+\end{frame}
+
+\end{document}

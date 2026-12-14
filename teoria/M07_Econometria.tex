@@ -1,0 +1,468 @@
+\documentclass[aspectratio=169, 10pt]{beamer}
+\usepackage{backbone_beamer}
+
+% ==============================================================================
+% METADATOS DEL MÓDULO
+% ==============================================================================
+\title[Módulo VII: Econometría]{Módulo VII: Econometría}
+\subtitle{I PEU INGEMMET 2027 · Economía y Estadística}
+\author[I PEU INGEMMET · Economía]{BackBone Academy}
+\institute{Preparación Integral para Cursos de Extensión Universitaria}
+\date[2027]{2027}
+
+\begin{document}
+
+% ==============================================================================
+% SLIDE 1: PORTADA
+% ==============================================================================
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+% ==============================================================================
+% SLIDE 2: MAPA CONCEPTUAL
+% ==============================================================================
+\begin{frame}{Mapa Conceptual del Módulo VII}
+  \vspace{0.08cm}
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}
+      \tarjeta{azulPrincipal}{1. Modelo Lineal Clásico}{
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item Estimador MCO y supuestos de Gauss-Markov.
+          \item Teorema BLUE, $R^2$, $\bar{R}^2$ y formas funcionales.
+          \item Inferencia individual ($t$) y conjunta ($F$).
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \tarjeta{naranjaAcento}{2. Diagnóstico y Extensiones}{
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item Multicolinealidad (VIF), heterocedasticidad y autocorrelación.
+          \item Endogeneidad y Variables Instrumentales (MC2E).
+          \item Modelos binarios Logit y Probit (EMV).
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \tarjeta{verdeAcento}{3. Panel y Series de Tiempo}{
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item Datos de panel: Efectos Fijos vs Aleatorios (Hausman).
+          \item Estacionariedad, raíz unitaria (ADF) y cointegración.
+          \item Modelos VAR y causalidad de Granger en minería.
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+
+  \vspace{0.22cm}
+  \recuadroclave{
+    \small\textbf{Idea fuerza:} La econometría conecta la teoría económica con datos observacionales para identificar efectos causales y proyectar variables mineras.
+  }
+  \mensajefinal{Diferenciar cuándo MCO pierde insesgamiento frente a cuándo solo pierde eficiencia es la clave.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 3: MCO Y TEOREMA DE GAUSS-MARKOV
+% ==============================================================================
+\begin{frame}{1. Modelo de Regresión Lineal Clásica y Gauss-Markov}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.68]
+        \draw[->, thick, aceroAcento] (0,0) -- (5.8,0) node[right, font=\scriptsize] {$X$ (Cu)};
+        \draw[->, thick, aceroAcento] (0,0) -- (0,3.9) node[above, font=\scriptsize] {Inversión ($Y$)};
+        \draw[azulPrincipal, very thick] (0.5,0.7) -- (5.4,3.4) node[above left, font=\scriptsize\bfseries] {$\hat{y} = \hat{\beta}_0 + \hat{\beta}_1 x$};
+        \foreach \x/\y/\yh in {1.1/1.4/1.03, 1.9/1.1/1.47, 2.7/2.5/1.91, 3.5/1.9/2.35, 4.4/3.4/2.85, 5.0/2.7/3.18} {
+          \draw[rojoAcento, dashed, thick] (\x,\y) -- (\x,\yh);
+          \fill[aceroAcento] (\x,\y) circle (2.2pt);
+        }
+        \node[font=\scriptsize\bfseries, text=rojoAcento] at (3.25,2.75) {$e_i = y_i - \hat{y}_i$};
+        \draw[->, rojoAcento, thin] (2.95,2.60) -- (2.72,2.22);
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \indicador{Estimador MCO (matricial)}{azulPrincipal}{$\hat{\beta} = (X'X)^{-1}X'y$}
+      \tarjeta{verdeAcento}{Supuestos de Gauss-Markov (BLUE)}{
+        \begin{itemize}\setlength{\itemsep}{1pt}
+          \item Linealidad en parámetros y muestra aleatoria.
+          \item No colinealidad perfecta ($\text{rango}(X)=k+1$).
+          \item Exogeneidad estricta: $E[u\mid X] = 0$.
+          \item Homocedasticidad y no autocorrelación: $\text{Var}(u\mid X) = \sigma^2 I$.
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{Bajo Gauss-Markov, MCO es el Mejor Estimador Lineal Insesgado (BLUE) sin requerir normalidad.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 4: BONDAD DE AJUSTE, FORMAS FUNCIONALES E INFERENCIA
+% ==============================================================================
+\begin{frame}{2. Bondad de Ajuste ($R^2$, $\bar{R}^2$), Elasticidades e Inferencia}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \tarjeta{azulPrincipal}{Descomposición y Ajuste}{
+        $SCT = SCE + SCR$, \quad $R^2 = \dfrac{SCE}{SCT} = 1 - \dfrac{SCR}{SCT}$.\\[4pt]
+        $\bar{R}^2 = 1 - (1-R^2)\dfrac{n-1}{n-k-1}$ penaliza regresores irrelevantes ($R^2$ nunca cae al sumar $X_j$).
+      }
+      \vspace{0.08cm}
+      \tarjeta{naranjaAcento}{Inferencia $t$ y $F$ (Normalidad o $n$ grande)}{
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item \textbf{Individual:} $t = \dfrac{\hat{\beta}_j - \beta_{j,0}}{ee(\hat{\beta}_j)} \sim t_{n-k-1}$.
+          \item \textbf{Restricciones ($q$):} $F = \dfrac{(SCR_R - SCR_{NR})/q}{SCR_{NR}/(n-k-1)}$.
+          \item Para $q=1$ restricción, se cumple $F = t^2$.
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \tarjeta{verdeAcento}{Formas Funcionales en Economía Minera}{
+        \begin{itemize}\setlength{\itemsep}{3pt}
+          \item \textbf{Lin-Lin} ($Y = \beta_0 + \beta_1 X$): $\Delta Y = \beta_1 \Delta X$.
+          \item \textbf{Log-Log} ($\ln Y = \beta_0 + \beta_1 \ln X$): $\beta_1$ es la \textbf{elasticidad} ($+1\%$ en $X \Rightarrow +\beta_1\%$ en $Y$).
+          \item \textbf{Log-Lin} ($\ln Y = \beta_0 + \beta_1 X$): $+1$ unidad en $X \Rightarrow +100\beta_1\%$ en $Y$ (semielasticidad).
+          \item \textbf{Lin-Log} ($Y = \beta_0 + \beta_1 \ln X$): $+1\%$ en $X \Rightarrow +\beta_1/100$ unidades en $Y$.
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{No compare $R^2$ entre modelos con distinta variable dependiente ($Y$ vs $\ln Y$); use $\bar{R}^2$ solo con igual $Y$.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 5: EJERCICIO RESUELTO 1 (MCO, R2 AJUSTADO Y PRUEBA F)
+% ==============================================================================
+\begin{frame}{Ejercicio Resuelto 1: MCO, $\bar{R}^2$ y Prueba $F$ en Inversión Minera}
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}
+      \tarjeta{azulPrincipal}{1. MCO Simple}{
+        $\text{Cov}(X,Y)=12$, $\text{Var}(X)=8$, $\bar{x}=4$, $\bar{y}=10$.\\[4pt]
+        $\hat{\beta}_1 = \dfrac{12}{8} = \mathbf{1.50}$\\[4pt]
+        $\hat{\beta}_0 = 10 - 1.50(4) = \mathbf{4.00}$\\[4pt]
+        Recta: $\hat{y} = 4.0 + 1.5x$.
+      }
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \tarjeta{naranjaAcento}{2. $R^2$ y $\bar{R}^2$}{
+        $n=25$, $k=4$, $SCT=200$, $SCE=160$.\\[4pt]
+        $R^2 = \dfrac{160}{200} = \mathbf{0.80}$\\[4pt]
+        $\bar{R}^2 = 1 - 0.20\left(\dfrac{24}{20}\right)$\\[3pt]
+        $= 1 - 0.24 = \mathbf{0.76}$.
+      }
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \tarjeta{verdeAcento}{3. Prueba $F$ Global}{
+        $n=24$, $k=3$, $R^2=0.60$.\\[4pt]
+        $gl_1 = 3$, \quad $gl_2 = 24-3-1 = 20$.\\[4pt]
+        $F = \dfrac{0.60 / 3}{0.40 / 20} = \dfrac{0.20}{0.02} = \mathbf{10.0}$.
+      }
+    \end{column}
+  \end{columns}
+  \vspace{0.18cm}
+  \recuadroclave{
+    \footnotesize\textbf{Elasticidad Log-Log:} Si $\ln(I_t) = 2.5 + 1.4\ln(P^{\text{Cu}}_t)$ y el precio del cobre sube $5\%$, la inversión crece $1.4 \times 5\% = \mathbf{7.0\%}$.
+  }
+  \mensajefinal{Verifique siempre $n-k-1$ en los grados de libertad del denominador cuando el modelo incluye intercepto.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 6: MULTICOLINEALIDAD Y VIF
+% ==============================================================================
+\begin{frame}{3. Multicolinealidad y Factor de Inflación de Varianza (VIF)}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \tarjeta{azulPrincipal}{Naturaleza y Consecuencias}{
+        Existe alta correlación lineal (imperfecta) entre regresores (ej. precios de cobre, zinc e índice de metales).
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item \textbf{MCO sigue siendo BLUE} (insesgado y consistente).
+          \item Infla $\text{Var}(\hat{\beta}_j)$, ensancha los IC y baja los $t$.
+          \item \textbf{Síntoma típico:} $R^2$ alto y $F$ global significativo, pero $t$ individuales no significativos.
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \indicador{Factor de Inflación de Varianza}{naranjaAcento}{$\text{VIF}_j = \dfrac{1}{1 - R_j^2}$}
+      \tarjeta{verdeAcento}{Diagnóstico y Soluciones}{
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item \textbf{Regla práctica:} $\text{VIF}_j > 10$ ($R_j^2 > 0.90$) indica multicolinealidad severa.
+          \item \textbf{Ejemplo:} Si $R_j^2=0.92 \Rightarrow \text{VIF}_j = 1/0.08 = \mathbf{12.5}$.
+          \item \textbf{Remedios:} aumentar muestra, eliminar regresor redundante o usar componentes principales.
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{La multicolinealidad imperfecta no sesga MCO, pero impide aislar con precisión efectos individuales.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 7: HETEROCEDASTICIDAD
+% ==============================================================================
+\begin{frame}{4. Heterocedasticidad: Diagnóstico y Corrección}
+  \begin{columns}[T]
+    \begin{column}{0.51\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.68]
+        \draw[->, thick, aceroAcento] (0,0) -- (6.0,0) node[right, font=\scriptsize] {$\hat{y}_i$};
+        \draw[->, thick, aceroAcento] (0,-1.8) -- (0,2.0) node[above, font=\scriptsize] {$e_i$};
+        \draw[aceroAcento, dashed] (0,0) -- (5.8,0);
+        \draw[rojoAcento!60, dashed, thick] (0.5,0.22) -- (5.5,1.65);
+        \draw[rojoAcento!60, dashed, thick] (0.5,-0.22) -- (5.5,-1.65);
+        \foreach \x/\y in {0.7/0.12, 1.0/-0.18, 1.4/0.30, 1.8/-0.25, 2.3/0.48, 2.7/-0.55, 3.2/0.75, 3.6/-0.82, 4.1/1.05, 4.5/-0.95, 5.0/1.35, 5.4/-1.40} {
+          \fill[azulPrincipal] (\x,\y) circle (2.2pt);
+        }
+        \node[font=\scriptsize\bfseries, text=rojoAcento] at (4.1,1.82) {$\text{Var}(u_i\mid X_i)=\sigma_i^2$ creciente};
+      \end{tikzpicture}
+      \vspace{0.05cm}
+      \recuadroclave{
+        \scriptsize\textbf{Breusch-Pagan:} $LM = n R^2_{\text{aux}} \sim \chi^2_k$. Ej: $n=80$, $R^2_{\text{aux}}=0.15 \Rightarrow LM = \mathbf{12.0}$.
+      }
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \tarjeta{naranjaAcento}{Efectos, Pruebas y Remedios}{
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item \textbf{Efecto:} MCO es \textbf{insesgado y consistente}, pero pierde eficiencia (no BLUE) y los errores estándar clásicos fallan.
+          \item \textbf{Prueba de White:} incluye cuadrados y productos cruzados (detecta formas no lineales).
+          \item \textbf{Solución:} errores estándar robustos de \textbf{White (HC)} o Mínimos Cuadrados Ponderados (MCP / FGLS).
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{En cortes transversales de empresas mineras (gran vs pequeña minería), use siempre errores robustos HC.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 8: AUTOCORRELACIÓN EN SERIES TEMPORALES
+% ==============================================================================
+\begin{frame}{5. Autocorrelación en Series Temporales}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \tarjeta{azulPrincipal}{Naturaleza y Consecuencias}{
+        $\text{Cov}(u_t, u_{t-s}\mid X)\neq 0$ (típico AR(1): $u_t = \rho u_{t-1} + \varepsilon_t$).
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item Con regresores exógenos, MCO sigue \textbf{insesgado y consistente}, pero \textbf{ineficiente}.
+          \item Los errores estándar MCO subestiman la varianza $\Rightarrow$ $t$ inflados (falsos positivos).
+          \item \textbf{Alerta crítica:} con rezago de $Y$ ($y_{t-1}$) y autocorrelación, MCO es \textbf{inconsistente}.
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \tarjeta{verdeAcento}{Diagnóstico}{
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item \textbf{Durbin-Watson:} $DW \approx 2(1-\hat{\rho}) \in [0,4]$. Si $\hat{\rho}=0.70 \Rightarrow DW \approx \mathbf{0.60}$. \textit{Inválida con $y_{t-1}$}.
+          \item \textbf{Breusch-Godfrey (LM):} evalúa orden $p$ y es válida con rezagos de $Y$.
+        \end{itemize}
+      }
+      \vspace{0.06cm}
+      \tarjeta{naranjaAcento}{Corrección}{
+        \textbf{Newey-West (HAC):} errores robustos a heterocedasticidad y autocorrelación; o MCGF (Prais-Winsten).
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{Ante modelos dinámicos con $y_{t-1}$, descarte Durbin-Watson y aplique Breusch-Godfrey.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 9: ENDOGENEIDAD Y VARIABLES INSTRUMENTALES (MC2E)
+% ==============================================================================
+\begin{frame}{6. Endogeneidad y Variables Instrumentales (MC2E / 2SLS)}
+  \begin{columns}[T]
+    \begin{column}{0.47\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.80,
+        var/.style={circle, draw=azulPrincipal, fill=azulClaroFondo, thick, minimum size=0.85cm, font=\small\bfseries},
+        err/.style={circle, draw=rojoAcento, fill=rojoAcento!12, dashed, thick, minimum size=0.85cm, font=\small\bfseries}
+      ]
+        \node[var, draw=verdeAcento, fill=verdeAcento!12] (Z) at (0,0) {$Z$};
+        \node[var] (X) at (2.4,0) {$X$};
+        \node[var] (Y) at (4.8,0) {$Y$};
+        \node[err] (U) at (3.6,2.0) {$u$};
+        \draw[->, very thick, verdeAcento] (Z) -- node[below, font=\scriptsize] {Relevante} (X);
+        \draw[->, very thick, azulPrincipal] (X) -- node[below, font=\scriptsize] {$\beta_1$} (Y);
+        \draw[->, thick, rojoAcento, dashed] (U) -- (X);
+        \draw[->, thick, rojoAcento, dashed] (U) -- (Y);
+        \draw[rojoAcento, very thick] (1.5,1.2) node[font=\scriptsize, align=center] {$\text{Cov}(Z,u)=0$\\(Exogeneidad)};
+      \end{tikzpicture}
+      \vspace{0.08cm}
+      \recuadroclave{
+        \scriptsize\textbf{Estimador IV:} $\hat{\beta}_{\text{IV}} = \dfrac{\text{Cov}(Z,Y)}{\text{Cov}(Z,X)}$ (consistente, mayor varianza).
+      }
+    \end{column}
+    \begin{column}{0.50\textwidth}
+      \tarjeta{rojoAcento}{Fuentes de Endogeneidad ($\text{Cov}(X,u)\neq 0$)}{
+        \begin{itemize}\setlength{\itemsep}{1pt}
+          \item Variable omitida relevante correlacionada con $X$.
+          \item Simultaneidad (oferta y demanda de cobre).
+          \item Error de medición clásico en $X$ (atenuación).
+        \end{itemize}
+      }
+      \vspace{0.04cm}
+      \tarjeta{azulPrincipal}{MC2E (2SLS) y Contrastes}{
+        \begin{itemize}\setlength{\itemsep}{1pt}
+          \item \textbf{1ª etapa:} $X$ sobre $Z$ ($F>10$ descarta instrumento débil).
+          \item \textbf{2ª etapa:} $Y$ sobre $\hat{X}$ y exógenas.
+          \item \textbf{Hausman:} $H_0$: $X$ exógena (MCO consistente).
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{La endogeneidad vuelve a MCO inconsistente; un instrumento válido es relevante y exógeno.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 10: EJERCICIO RESUELTO 2 (SESGO VARIABLE OMITIDA E IV)
+% ==============================================================================
+\begin{frame}{Ejercicio Resuelto 2: Sesgo por Variable Omitida y Estimador IV}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \tarjeta{rojoAcento}{A. Sesgo por Variable Omitida}{
+        Modelo real: $Y = \beta_0 + \beta_1 X_1 + 2.0 X_2 + u$.\\
+        Se omite $X_2$ con $\text{Cov}(X_1, X_2)=3.0$ y $\text{Var}(X_1)=6.0$.\\[5pt]
+        \textbf{Fórmula del sesgo:}
+        \[
+          E[\hat{\beta}_1] - \beta_1 = \beta_2 \frac{\text{Cov}(X_1,X_2)}{\text{Var}(X_1)} = 2.0\left(\frac{3.0}{6.0}\right) = \mathbf{+1.0}
+        \]
+        \textbf{Interpretación:} MCO sobrestima $\beta_1$ en $+1.0$ unidad.
+      }
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \tarjeta{verdeAcento}{B. Estimación por Variables Instrumentales}{
+        Para identificar la oferta de cobre ante simultaneidad, se usa demanda externa $Z$ como instrumento.\\
+        Datos: $\text{Cov}(Z, Y) = 18$, $\text{Cov}(Z, X) = 6$.\\[5pt]
+        \textbf{Cálculo IV simple:}
+        \[
+          \hat{\beta}_{\text{IV}} = \frac{\text{Cov}(Z, Y)}{\text{Cov}(Z, X)} = \frac{18}{6} = \mathbf{3.00}
+        \]
+        \textbf{Alerta:} si en 1ª etapa $F=3.2 < 10$, el instrumento es débil y sesga MC2E hacia MCO.
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{El signo del sesgo por variable omitida es el producto de los signos de $\beta_2$ y $\text{Cov}(X_1, X_2)$.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 11: VARIABLE DEPENDIENTE LIMITADA (MPL, LOGIT, PROBIT)
+% ==============================================================================
+\begin{frame}{7. Variable Dependiente Binaria: MPL, Logit y Probit}
+  \begin{columns}[T]
+    \begin{column}{0.47\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.72]
+        \draw[->, thick, aceroAcento] (-2.8,0) -- (3.0,0) node[right, font=\scriptsize] {$X\beta$};
+        \draw[->, thick, aceroAcento] (0,-0.4) -- (0,3.2) node[above, font=\scriptsize] {$P(Y=1\mid X)$};
+        \draw[aceroAcento, dotted] (-2.6,2.6) -- (2.8,2.6) node[right, font=\scriptsize] {$1$};
+        \node[font=\scriptsize, left] at (0,1.3) {$0.5$};
+        % MPL
+        \draw[rojoAcento, dashed, thick] (-2.2,-0.3) -- (2.2,2.9) node[right, font=\scriptsize] {MPL};
+        % Logit
+        \draw[azulPrincipal, very thick] plot[domain=-2.7:2.7, samples=60] (\x, {2.6/(1+exp(-1.6*\x))});
+        \node[font=\scriptsize\bfseries, text=azulPrincipal] at (1.9,2.1) {Logit};
+        \fill[verdeAcento] (0,1.3) circle (2.5pt);
+      \end{tikzpicture}
+      \vspace{0.04cm}
+      \recuadroclave{
+        \scriptsize\textbf{Ejercicio Logit:} En $X\hat{\beta}=0$, $\hat{P}=0.50$. Si $\hat{\beta}_j=0.80$, el efecto marginal es $\hat{P}(1-\hat{P})\hat{\beta}_j = 0.25(0.80) = \mathbf{0.20}$.
+      }
+    \end{column}
+    \begin{column}{0.50\textwidth}
+      \tarjeta{azulPrincipal}{Comparación de Modelos ($Y\in\{0,1\}$)}{
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item \textbf{MPL (MCO):} predice fuera de $[0,1]$, es heterocedástico y asume efectos marginales fijos.
+          \item \textbf{Logit:} $\Lambda(X\beta) = \frac{1}{1+e^{-X\beta}}$ (EMV).
+          \item \textbf{Probit:} $\Phi(X\beta)$ (Normal estándar, EMV).
+          \item \textbf{Interpretación:} $\hat{\beta}_j$ da el \textbf{signo}; la magnitud requiere el efecto marginal $g(X\beta)\beta_j$.
+          \item \textbf{INGEMMET:} modela probabilidad de caducidad de concesiones mineras.
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{En Logit y Probit nunca interprete $\hat{\beta}_j$ como cambio directo en probabilidad; calcule el efecto marginal.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 12: DATOS DE PANEL (EFECTOS FIJOS VS ALEATORIOS)
+% ==============================================================================
+\begin{frame}{8. Datos de Panel: Efectos Fijos vs Efectos Aleatorios}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \tarjeta{verdeAcento}{Modelo $y_{it} = X_{it}\beta + \alpha_i + u_{it}$}{
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item \textbf{Efectos Fijos (EF / \textit{within}):} permite $\text{Cov}(\alpha_i, X_{it})\neq 0$. Resta la media temporal ($\tilde{y}_{it}=y_{it}-\bar{y}_i$) eliminando $\alpha_i$, pero \textbf{anula variables constantes en el tiempo} (ej. altitud regional).
+          \item \textbf{Efectos Aleatorios (EA):} exige $\text{Cov}(\alpha_i, X_{it})=0$; es más eficiente vía MCG y sí identifica variables fijas.
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \tarjeta{azulPrincipal}{Test de Hausman y Ejemplo \textit{Within}}{
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item \textbf{$H_0$ (Hausman):} $\text{Cov}(\alpha_i, X_{it})=0$ (EA consistente y eficiente).
+          \item Si $p < 0.05$ (ej. $p=0.004$): rechazar $H_0$ y elegir \textbf{Efectos Fijos}.
+        \end{itemize}
+        \vspace{4pt}
+        \textbf{Transformación \textit{within}:}\\
+        Si la región $i$ recauda $[10, 14, 18]$ millones ($\bar{y}_i=14$), los valores transformados son $\mathbf{[-4,\; 0,\; +4]}$.
+      }
+    \end{column}
+  \end{columns}
+  \vspace{0.08cm}
+  \recuadroclave{
+    \scriptsize\textbf{Aplicación INGEMMET:} Panel EF por región controla la dotación geológica fija no observada al estimar recaudación del derecho de vigencia.
+  }
+  \mensajefinal{Cuando la heterogeneidad fija $\alpha_i$ correlaciona con los regresores, solo Efectos Fijos es consistente.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 13: SERIES DE TIEMPO, RAÍZ UNITARIA, COINTEGRACIÓN Y VAR
+% ==============================================================================
+\begin{frame}{9. Series de Tiempo: Estacionariedad, Cointegración y VAR}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \tarjeta{azulPrincipal}{Conceptos Fundamentales}{
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item \textbf{Estacionaria débil:} media/varianza constantes y autocovarianza solo depende del rezago $h$.
+          \item \textbf{ADF:} $H_0$: raíz unitaria ($I(1)$). Rechazar $H_0 \Rightarrow$ estacionaria.
+          \item \textbf{Regresión espuria:} dos $I(1)$ independientes dan $R^2$ alto y $DW \ll R^2$.
+          \item \textbf{Cointegración:} si $y_t, x_t\sim I(1)$ y $\hat{u}_t\sim I(0)$, existe equilibrio de largo plazo $\Rightarrow$ \textbf{MCE}.
+          \item \textbf{VAR($p$):} causalidad de Granger (precedencia predictiva) e impulso-respuesta.
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \tarjeta{naranjaAcento}{Ejercicios Rápidos (AR(1) y MCE)}{
+        \textbf{1. AR(1):} $y_t = 4 + 0.6y_{t-1} + \varepsilon_t$, $\sigma_\varepsilon^2=6.4$.\\
+        Como $|0.6|<1$, es estacionaria:\\
+        $\mu = \dfrac{4}{1-0.6} = \mathbf{10}$, \quad $\text{Var}(y_t) = \dfrac{6.4}{1-0.36} = \mathbf{10}$.\\[6pt]
+        \textbf{2. MCE:} $\Delta y_t = 0.5\Delta x_t - 0.25(y_{t-1}-2x_{t-1})$.\\
+        Con $\Delta x_t=4$ y desequilibrio $+8$:\\
+        $E[\Delta y_t] = 0.5(4) - 0.25(8) = \mathbf{0.0}$.
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{Si dos series $I(1)$ no cointegran, estime en diferencias; si cointegran, especifique un MCE.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 14: SÍNTESIS Y TABLA MAESTRA DE DIAGNÓSTICOS
+% ==============================================================================
+\begin{frame}{Síntesis y Tabla Maestra de Diagnósticos (Módulo VII)}
+  \centering
+  {\scriptsize
+  \begin{tabular}{llll}
+    \toprule
+    \textbf{Problema} & \textbf{¿MCO insesgado?} & \textbf{Prueba diagnóstica} & \textbf{Remedio estándar} \\
+    \midrule
+    Multicolinealidad & Sí (BLUE) & VIF ($>10$), $R^2$ alto, $t$ bajos & Más datos, quitar redundancia \\
+    Heterocedasticidad & Sí (no BLUE) & White, Breusch-Pagan & Errores HC, MCP / FGLS \\
+    Autocorrelación & Sí* (no BLUE) & Durbin-Watson, Breusch-Godfrey & Newey-West (HAC), Prais-Winsten \\
+    Endogeneidad & \textbf{No} (inconsistente) & Hausman (endogeneidad) & Variables Instrumentales (MC2E) \\
+    $\text{Cov}(\alpha_i,X)\neq 0$ & \textbf{No} (EA/Pooled) & Hausman (EF vs EA) & Efectos Fijos (\textit{within}) \\
+    $I(1)$ sin cointegrar & \textbf{Espuria} & ADF / Engle-Granger & Primeras diferencias ($\Delta y_t$) \\
+    \bottomrule
+  \end{tabular}
+  }
+  \vspace{0.14cm}
+  \recuadroclave{
+    \scriptsize\textbf{Regla crítica:} *Autocorrelación con $y_{t-1}$ vuelve a MCO inconsistente. Error de medición clásico en $X$ produce \textbf{sesgo de atenuación} hacia cero. En Logit/Probit, compare magnitudes por \textbf{efectos marginales}.
+  }
+  \mensajefinal{En cada diagnóstico distinga tres pasos: supuesto violado, impacto en MCO y corrección óptima.}
+\end{frame}
+
+\end{document}
