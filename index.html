@@ -3,7 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Simulador PEU SUNASS · Economía | BackBone Academy</title>
+  <title>Simulador I PEU INGEMMET 2027 · Economía y Estadística | BackBone Academy</title>
+  <meta name="description" content="Simulador gratuito de admisión para el I PEU INGEMMET 2027 (Economía y Estadística): 400 preguntas auditadas, 8 bancos PDF y diapositivas Beamer de teoría." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://leonardovelasquez14-detg.github.io/peu-ingemmet-economia/" />
+  <meta property="og:title" content="Simulador I PEU INGEMMET 2027 · Economía y Estadística | BackBone Academy" />
+  <meta property="og:description" content="400 preguntas auditadas, bloques aleatorios, 8 bancos PDF y presentaciones Beamer para el I PEU INGEMMET 2027." />
+  <meta property="og:image" content="https://leonardovelasquez14-detg.github.io/peu-ingemmet-economia/favicon.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Simulador I PEU INGEMMET 2027 · Economía y Estadística | BackBone Academy" />
+  <meta name="twitter:description" content="400 preguntas auditadas, bloques aleatorios, 8 bancos PDF y presentaciones Beamer para el I PEU INGEMMET 2027." />
+  <meta name="twitter:image" content="https://leonardovelasquez14-detg.github.io/peu-ingemmet-economia/favicon.png" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="icon" type="image/png" sizes="512x512" href="favicon.png" />
   <link rel="apple-touch-icon" href="favicon.png" />
@@ -541,7 +551,7 @@
     </div>
     <div class="hero-bar">
       <div class="hero-bar-inner">
-        <h1 id="hero-title">Simulador de Admisión PEU SUNASS · Economía</h1>
+        <h1 id="hero-title">Simulador de Admisión I PEU INGEMMET 2027 · Economía y Estadística</h1>
         <span id="hero-meta">1,800 preguntas · 10 módulos · Clusters intactos</span>
       </div>
     </div>
@@ -634,7 +644,7 @@
         <div id="review-thanks" class="growth-cta hidden" style="margin-top: 0; margin-bottom: 14px;">
           <div>
             <strong>¡Gracias por apoyar a BackBone Academy!</strong>
-            <p id="reviews-thanks-text">Tu reseña ayuda a que más postulantes conozcan este simulador gratuito. Síguenos para más material del PEU SUNASS:</p>
+            <p id="reviews-thanks-text">Tu reseña ayuda a que más postulantes conozcan este simulador gratuito. Síguenos para más material del I PEU INGEMMET 2027:</p>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <a class="social-pill" href="https://www.instagram.com/backbone.academy" target="_blank" rel="noopener">Instagram @backbone.academy</a>
@@ -876,41 +886,39 @@
     BackBone Academy ·
     <a href="https://www.instagram.com/backbone.academy" target="_blank" rel="noopener">Instagram @backbone.academy</a> ·
     <a href="https://www.tiktok.com/@backbone.academy" target="_blank" rel="noopener">TikTok @backbone.academy</a> ·
-    <a id="footer-repo-link" href="https://github.com/leonardovelasquez14-DETG/peu-sunass-economia" target="_blank" rel="noopener">Repositorio en GitHub</a>
+    <a id="footer-repo-link" href="https://github.com/leonardovelasquez14-DETG/peu-ingemmet-economia" target="_blank" rel="noopener">Repositorio en GitHub</a>
   </footer>
 
   <script>
     const DEFAULT_CONFIG = {
-      slug: "peu-sunass-economia",
-      storage_prefix: "sunass_peu",
-      title: "Simulador PEU SUNASS · Economía | BackBone Academy",
-      hero_title: "Simulador de Admisión PEU SUNASS · Economía",
-      repo_url: "https://github.com/leonardovelasquez14-DETG/peu-sunass-economia",
+      slug: "peu-ingemmet-economia",
+      storage_prefix: "ingemmet_peu",
+      title: "Simulador I PEU INGEMMET 2027 · Economía y Estadística | BackBone Academy",
+      hero_title: "Simulador de Admisión I PEU INGEMMET 2027 · Economía y Estadística",
+      repo_url: "https://github.com/leonardovelasquez14-DETG/peu-ingemmet-economia",
       data_file: "banco_preguntas_consolidado.json",
-      export_filename: "progreso_simulador_sunass.json",
-      reviews_api_url: "https://script.google.com/macros/s/AKfycbxTy0mYagc5VhyZ978X-VbB92b4dZ7WD0Y8UhpIyjMBHkGEowqPeg8ozgymEFMUeMvO/exec",
-      reviews_cta_subject: "del PEU SUNASS",
+      export_filename: "progreso_simulador_ingemmet.json",
+      reviews_api_url: "",
+      reviews_cta_subject: "del I PEU INGEMMET 2027",
       exam_presets: [
-        { value: 30, label: "Express (30 preguntas)" },
-        { value: 50, label: "Estándar (50 preguntas)" },
-        { value: 90, label: "Completo Oficial (90 preguntas)", default: true }
+        { value: 20, label: "Express (20 preguntas)" },
+        { value: 30, label: "Especialidad Oficial (30 preguntas)", default: true },
+        { value: 50, label: "Simulacro Completo (50 preguntas)" }
       ],
       blocks: {
         A: "Fundamentos Teóricos",
-        B: "Cálculo y Optimización",
-        C: "Regulación y Saneamiento"
+        B: "Cálculo y Modelamiento",
+        C: "Sector Minero y Casos INGEMMET"
       },
       modules: [
-        { num: 1,  name: "Módulo I: Teoría del Consumidor",              bank_pdf: "01/Banco_Preguntas_PEU_SUNASS_Economia_Modulo_I.pdf",    slides_pdf: "teoria/M01_Teoria_Consumidor.pdf" },
-        { num: 2,  name: "Módulo II: Teoría del Productor",              bank_pdf: "02/Banco_Preguntas_PEU_SUNASS_Economia_Modulo_II.pdf",   slides_pdf: "teoria/M02_Teoria_Productor.pdf" },
-        { num: 3,  name: "Módulo III: Competencia Perfecta",             bank_pdf: "03/Banco_Preguntas_PEU_SUNASS_Economia_Modulo_III.pdf",  slides_pdf: "teoria/M03_Competencia_Perfecta.pdf" },
-        { num: 4,  name: "Módulo IV: Equilibrio General y Bienestar",    bank_pdf: "04/Banco_Preguntas_PEU_SUNASS_Economia_Modulo_IV.pdf",   slides_pdf: "teoria/M04_Equilibrio_General_Bienestar.pdf" },
-        { num: 5,  name: "Módulo V: Monopolio y Discriminación",         bank_pdf: "05/Banco_Preguntas_PEU_SUNASS_Economia_Modulo_V.pdf",    slides_pdf: "teoria/M05_Monopolio_Regulacion.pdf" },
-        { num: 6,  name: "Módulo VI: Mercados de Factores",              bank_pdf: "06/Banco_Preguntas_PEU_SUNASS_Economia_Modulo_VI.pdf",   slides_pdf: "teoria/M06_Mercados_Factores.pdf" },
-        { num: 7,  name: "Módulo VII: Competencia Imperfecta",           bank_pdf: "07/Banco_Preguntas_PEU_SUNASS_Economia_Modulo_VII.pdf",  slides_pdf: "teoria/M07_Competencia_Imperfecta.pdf" },
-        { num: 8,  name: "Módulo VIII: Otras Fallas de Mercado",         bank_pdf: "08/Banco_Preguntas_PEU_SUNASS_Economia_Modulo_VIII.pdf", slides_pdf: "teoria/M08_Fallas_Mercado.pdf" },
-        { num: 9,  name: "Módulo IX: Econometría",                       bank_pdf: "09/Banco_Preguntas_PEU_SUNASS_Economia_Modulo_IX.pdf",   slides_pdf: "teoria/M09_Econometria.pdf" },
-        { num: 10, name: "Módulo X: Finanzas Corporativas y Proyectos",  bank_pdf: "10/Banco_Preguntas_PEU_SUNASS_Economia_Modulo_X.pdf",    slides_pdf: "teoria/M10_Finanzas.pdf" }
+        { num: 1, name: "Módulo I: Microeconomía", bank_pdf: "01/Banco_Preguntas_PEU_INGEMMET_Modulo_I.pdf", slides_pdf: "teoria/M01_Microeconomia.pdf" },
+        { num: 2, name: "Módulo II: Macroeconomía", bank_pdf: "02/Banco_Preguntas_PEU_INGEMMET_Modulo_II.pdf", slides_pdf: "teoria/M02_Macroeconomia.pdf" },
+        { num: 3, name: "Módulo III: Economía de los Recursos Naturales", bank_pdf: "03/Banco_Preguntas_PEU_INGEMMET_Modulo_III.pdf", slides_pdf: "teoria/M03_Economia_Recursos_Naturales.pdf" },
+        { num: 4, name: "Módulo IV: Economía Ambiental", bank_pdf: "04/Banco_Preguntas_PEU_INGEMMET_Modulo_IV.pdf", slides_pdf: "teoria/M04_Economia_Ambiental.pdf" },
+        { num: 5, name: "Módulo V: Economía Pública", bank_pdf: "05/Banco_Preguntas_PEU_INGEMMET_Modulo_V.pdf", slides_pdf: "teoria/M05_Economia_Publica.pdf" },
+        { num: 6, name: "Módulo VI: Estadística", bank_pdf: "06/Banco_Preguntas_PEU_INGEMMET_Modulo_VI.pdf", slides_pdf: "teoria/M06_Estadistica.pdf" },
+        { num: 7, name: "Módulo VII: Econometría", bank_pdf: "07/Banco_Preguntas_PEU_INGEMMET_Modulo_VII.pdf", slides_pdf: "teoria/M07_Econometria.pdf" },
+        { num: 8, name: "Módulo VIII: Evaluación Económica de Proyectos de Inversión", bank_pdf: "08/Banco_Preguntas_PEU_INGEMMET_Modulo_VIII.pdf", slides_pdf: "teoria/M08_Evaluacion_Proyectos.pdf" }
       ]
     };
 
@@ -918,9 +926,9 @@
     let MODULE_NAMES = {};
     let PDF_ASSETS = [];
     let BLOCK_LABELS = { ...DEFAULT_CONFIG.blocks };
-    let LS_ERRORS = "sunass_peu_errors_v1";
-    let LS_HISTORY = "sunass_peu_history_v1";
-    let LS_REVIEWS_FALLBACK = "peu_sunass_reviews_local_v1";
+    let LS_ERRORS = "ingemmet_peu_errors_v1";
+    let LS_HISTORY = "ingemmet_peu_history_v1";
+    let LS_REVIEWS_FALLBACK = "peu_ingemmet_reviews_local_v1";
     let REVIEWS_API_URL = DEFAULT_CONFIG.reviews_api_url;
     let EXPORT_FILENAME = DEFAULT_CONFIG.export_filename;
 
