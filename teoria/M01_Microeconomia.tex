@@ -54,7 +54,7 @@
   \recuadroclave{
     \small\textbf{Idea fuerza:} La microeconomía analiza cómo los agentes optimizan bajo escasez y cómo las fallas de mercado justifican marcos regulatorios e institucionales en sectores extractivos.
   }
-  \mensajefinal{Clave del módulo: dominar optimización marginal, poder de mercado y fallas en concesiones.}
+  \mensajefinal{Clave: dominar optimización marginal, poder de mercado y concesiones.}
 \end{frame}
 
 % SLIDE 3: TEORÍA DEL CONSUMIDOR - EQUILIBRIO (TIKZ #1)
@@ -87,7 +87,7 @@
       }
     \end{column}
   \end{columns}
-  \mensajefinal{En solución interior, el consumidor iguala su valoración subjetiva (RMS) al precio relativo de mercado.}
+  \mensajefinal{En solución interior, la RMS iguala exactamente el precio relativo $p_x/p_y$.}
 \end{frame}
 
 % SLIDE 4: ECUACIÓN DE SLUTSKY Y ELASTICIDADES
@@ -125,7 +125,7 @@
       }
     \end{column}
   \end{columns}
-  \mensajefinal{El efecto sustitución es siempre no positivo; solo un bien inferior con $|EI| > |ES|$ es Giffen.}
+  \mensajefinal{El $ES$ es siempre $\le 0$; solo un bien inferior con $|EI|>|ES|$ es Giffen.}
 \end{frame}
 
 % SLIDE 5: EJERCICIO RESUELTO 1 (CONSUMIDOR Y SLUTSKY)
@@ -185,7 +185,7 @@
       }
     \end{column}
   \end{columns}
-  \mensajefinal{Rendimientos crecientes a escala explican los costos decrecientes en plantas concentradoras.}
+  \mensajefinal{Rendimientos crecientes a escala explican costos medios decrecientes.}
 \end{frame}
 
 % SLIDE 7: ESTRUCTURA DE COSTOS Y COMPETENCIA PERFECTA (TIKZ #2)
@@ -219,7 +219,7 @@
       }
     \end{column}
   \end{columns}
-  \mensajefinal{Los costos hundidos no alteran la decisión de operar en corto plazo: basta que $P \ge \min CVMe$.}
+  \mensajefinal{En corto plazo los costos fijos son hundidos: se opera si $P \ge \min CVMe$.}
 \end{frame}
 
 % SLIDE 8: MONOPOLIO Y PODER DE MERCADO (TIKZ #3)
@@ -254,7 +254,7 @@
       }
     \end{column}
   \end{columns}
-  \mensajefinal{El poder de monopolio es inversamente proporcional a la elasticidad precio de la demanda.}
+  \mensajefinal{El poder de monopolio es inverso a la elasticidad precio de demanda.}
 \end{frame}
 
 % SLIDE 9: EJERCICIO RESUELTO 2 (MONOPOLIO, LERNER Y PIE)
@@ -285,7 +285,7 @@
       }
     \end{column}
   \end{columns}
-  \mensajefinal{En toda demanda lineal $P = a - bQ$, el ingreso marginal tiene el mismo intercepto y doble pendiente.}
+  \mensajefinal{En demanda lineal $P=a-bQ$, el $IMg$ tiene igual intercepto y doble pendiente.}
 \end{frame}
 
 % SLIDE 10: OLIGOPOLIO Y TEORÍA DE JUEGOS
@@ -318,7 +318,7 @@
       }
     \end{column}
   \end{columns}
-  \mensajefinal{Orden de cantidades totales: $Q_{\text{Monopolio}} < Q_{\text{Cournot}} < Q_{\text{Stackelberg}} < Q_{\text{Bertrand}} = Q_{\text{Comp}}$.}
+  \mensajefinal{Orden de cantidades: $Q_M < Q_{\text{Cournot}} < Q_{\text{Stack}} < Q_{\text{Bertrand}} = Q_C$.}
 \end{frame}
 
 % SLIDE 11: EJERCICIO RESUELTO 3 (COURNOT VS STACKELBERG)
@@ -349,7 +349,7 @@
       }
     \end{column}
   \end{columns}
-  \mensajefinal{En Stackelberg el líder expande producción, el precio cae de 50 a 40 y el bienestar del consumidor sube.}
+  \mensajefinal{En Stackelberg crece $Q$, cae el precio (50 a 40) y sube el bienestar.}
 \end{frame}
 
 % SLIDE 12: MERCADOS DE FACTORES Y REGLA DE HOTELLING
@@ -379,7 +379,7 @@
       }
     \end{column}
   \end{columns}
-  \mensajefinal{La regla de Hotelling equilibra el retorno de extraer hoy e invertir a tasa $r$ frente a conservar el mineral.}
+  \mensajefinal{Hotelling iguala el retorno de extraer hoy e invertir a tasa $r$ con conservar.}
 \end{frame}
 
 % SLIDE 13: FALLAS DE MERCADO Y EXTERNALIDADES (TIKZ #4)
@@ -423,7 +423,7 @@
       }
     \end{column}
   \end{columns}
-  \mensajefinal{Sin internalización de costos ambientales, el mercado sobreproduce respecto al óptimo social.}
+  \mensajefinal{Sin internalizar daños ambientales, el mercado sobreproduce ($Q_p > Q_{\text{ópt}}$).}
 \end{frame}
 
 % SLIDE 14: APLICACIÓN SECTORIAL: CONCESIONES MINERAS E INGEMMET
@@ -448,10 +448,79 @@
       }
     \end{column}
   \end{columns}
-  \mensajefinal{INGEMMET corrige fallas de información y derechos de propiedad para atraer inversión minera eficiente.}
+  \mensajefinal{INGEMMET corrige fallas de información y propiedad en concesiones mineras.}
 \end{frame}
 
-% SLIDE 15: SÍNTESIS Y CLAVES DE EXAMEN
+% SLIDE 15: EQUILIBRIO GENERAL Y BIENESTAR (TIKZ #5 - CAJA DE EDGEWORTH)
+\begin{frame}{10. Equilibrio General y Teoremas del Bienestar}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.72]
+        % Caja de Edgeworth 5 x 3.6
+        \draw[thick, aceroAcento] (0,0) rectangle (5.0,3.6);
+        \node[below left, font=\scriptsize\bfseries, azulPrincipal] at (0,0) {$O_A$};
+        \node[above right, font=\scriptsize\bfseries, rojoAcento] at (5.0,3.6) {$O_B$};
+        \node[below, font=\tiny, azulPrincipal] at (2.5,0) {$x_A \rightarrow$};
+        \node[left, font=\tiny, azulPrincipal, rotate=90] at (-0.15,1.8) {$y_A \rightarrow$};
+        \node[above, font=\tiny, rojoAcento] at (2.5,3.6) {$\leftarrow x_B$};
+        % Curva de contrato (diagonal suave)
+        \draw[verdeAcento, very thick] (0,0) .. controls (1.8,1.5) and (3.2,2.1) .. (5.0,3.6);
+        \node[font=\tiny\bfseries, verdeAcento] at (3.75,1.9) {Curva de contrato};
+        % Curvas de indiferencia A (convexas hacia O_A)
+        \draw[azulPrincipal, thick] (0.55,3.2) .. controls (1.3,1.5) and (2.2,0.8) .. (4.2,0.45);
+        \draw[azulPrincipal, very thick] (1.35,3.35) .. controls (2.2,2.0) and (3.0,1.4) .. (4.65,1.0);
+        % Curvas de indiferencia B (convexas hacia O_B)
+        \draw[rojoAcento, thick] (0.8,3.15) .. controls (2.8,2.8) and (3.7,2.1) .. (4.45,0.4);
+        \draw[rojoAcento, very thick] (0.35,2.6) .. controls (2.0,2.2) and (2.8,1.6) .. (3.65,0.25);
+        % Recta de precios pasando por E* (2.5, 1.8)
+        \draw[dashed, naranjaAcento, thick] (0.8,3.15) -- (4.2,0.45);
+        % Dotación inicial W y equilibrio E*
+        \fill[aceroAcento] (1.3,2.75) circle (2.3pt) node[above right, font=\tiny\bfseries] {$W$};
+        \fill[verdeAcento] (2.5,1.8) circle (2.8pt) node[above left, font=\tiny\bfseries] {$E^*$};
+      \end{tikzpicture}
+      \vspace{-0.05cm}
+      {\tiny\color{grisTexto} En $E^*$ sobre la curva de contrato se cumple $\text{RMS}^A = \text{RMS}^B = p_x/p_y$.}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \indicador{Eficiencia en Intercambio}{verdeAcento}{$\text{RMS}^A_{x,y} = \text{RMS}^B_{x,y}$}
+      \tarjeta{azulPrincipal}{Teoremas Fundamentales del Bienestar}{
+        \begin{itemize}
+          \item \textbf{1.º Teorema:} todo equilibrio general competitivo (sin fallas de mercado) es eficiente en el sentido de Pareto.
+          \item \textbf{2.º Teorema:} toda asignación eficiente en Pareto puede alcanzarse como equilibrio competitivo mediante transferencias de suma alzada (con preferencias convexas).
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{El 1.º Teorema une mercado y eficiencia; el 2.º separa eficiencia de equidad.}
+\end{frame}
+
+% SLIDE 16: INFORMACIÓN ASIMÉTRICA Y CONTRATOS MINEROS
+\begin{frame}{11. Información Asimétrica y Contratos en Minería}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \tarjeta{rojoAcento}{Mecanismos de Información Asimétrica}{
+        \begin{itemize}
+          \item \textbf{Selección adversa (Akerlof):} información oculta \textit{ex-ante} (ej. mercado de «limones»); expulsa a los buenos proyectos.
+          \item \textbf{Riesgo moral (agente--principal):} acción oculta \textit{ex-post}; el agente reduce esfuerzo o asume exceso de riesgo.
+          \item \textbf{Señalización (Spence):} la parte informada emite una señal costosa y creíble para diferenciarse.
+        \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \tarjeta{azulPrincipal}{Aplicación al Sector Minero}{
+        \begin{itemize}
+          \item \textbf{Financiamiento exploratorio:} reportes certificados (NI 43-101 / JORC) actúan como \textit{señalización} frente a inversionistas.
+          \item \textbf{Contratos EPC y operación:} esquemas de incentivos y penalidades mitigan el \textit{riesgo moral} de contratistas.
+          \item \textbf{Cierre de minas:} garantías financieras previas evitan incumplimiento ambiental \textit{ex-post}.
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{Certificación técnica y garantías mitigan selección adversa y riesgo moral.}
+\end{frame}
+
+% SLIDE 17: SÍNTESIS Y CLAVES DE EXAMEN
 \begin{frame}{Síntesis y Claves de Examen — Módulo I}
   \vspace{0.05cm}
   \begin{columns}[T]
@@ -488,7 +557,7 @@
   \recuadroclave{
     \small\textbf{Checklist de resolución:} (1) Identifica la estructura de mercado, (2) plantea la condición marginal ($IMg=CMg$ o $P=CMg$), (3) verifica elasticidades, signos y unidades antes de marcar.
   }
-  \mensajefinal{Dominar la lógica marginal y las fallas de mercado asegura alto rendimiento en Microeconomía.}
+  \mensajefinal{Dominar la lógica marginal y las fallas de mercado asegura éxito en el examen.}
 \end{frame}
 
 \end{document}

@@ -58,7 +58,7 @@
   \recuadroclave{
     \small\textbf{Idea fuerza:} La inferencia estadística permite cuantificar incertidumbre en leyes minerales, reservas y recaudación a partir de muestras finitas.
   }
-  \mensajefinal{Dominar distribuciones muestrales y pruebas de hipótesis asegura rigor en el análisis geoeconómico.}
+  \mensajefinal{Dominar distribuciones y pruebas asegura rigor en el análisis geoeconómico.}
 \end{frame}
 
 % ==============================================================================
@@ -92,7 +92,7 @@
       }
     \end{column}
   \end{columns}
-  \mensajefinal{Ante sesgo positivo y valores extremos, la mediana y el RIC son más robustos que la media.}
+  \mensajefinal{Ante sesgo positivo y extremos, mediana y RIC son más robustos que la media.}
 \end{frame}
 
 % ==============================================================================
@@ -127,7 +127,7 @@
   \recuadroclave{
     \footnotesize\textbf{Atención en examen:} Dividir la suma de cuadrados entre $n$ (en vez de $n-1$) subestima $\sigma^2$ y produce un estimador sesgado.
   }
-  \mensajefinal{Use $s^2$ con denominador $n-1$ para estimación insesgada y $CV$ para comparar escalas distintas.}
+  \mensajefinal{Use $s^2$ con $n-1$ para insesgamiento y $CV$ para comparar escalas distintas.}
 \end{frame}
 
 % ==============================================================================
@@ -160,7 +160,7 @@
       }
     \end{column}
   \end{columns}
-  \mensajefinal{Verifique siempre si $P(A\cap B)=P(A)P(B)$ antes de asumir independencia entre eventos.}
+  \mensajefinal{Verifique $P(A\cap B)=P(A)P(B)$ antes de asumir independencia entre eventos.}
 \end{frame}
 
 % ==============================================================================
@@ -207,7 +207,7 @@
       \end{tikzpicture}
     \end{column}
   \end{columns}
-  \mensajefinal{Con probabilidad previa baja, Bayes evita la falacia de tasa base frente a falsos positivos.}
+  \mensajefinal{Con tasa base baja, Bayes evita errores ante falsos positivos.}
 \end{frame}
 
 % ==============================================================================
@@ -244,7 +244,7 @@
       }
     \end{column}
   \end{columns}
-  \mensajefinal{Identificar el soporte y los parámetros de cada distribución determina el estadístico correcto.}
+  \mensajefinal{Identificar soporte y parámetros define el estadístico de prueba correcto.}
 \end{frame}
 
 % ==============================================================================
@@ -281,7 +281,7 @@
   \recuadroclave{
     \footnotesize\textbf{Clave rápida:} En Binomial nunca olvide el combinatorio $\binom{n}{k}$; en Poisson para ``al menos uno'' use siempre el complemento $1 - e^{-\lambda}$.
   }
-  \mensajefinal{Las reglas de conteo discreto y varianza de combinaciones lineales aparecen recurrentemente en exámenes.}
+  \mensajefinal{Conteo discreto y varianza de combinaciones lineales son claves de examen.}
 \end{frame}
 
 % ==============================================================================
@@ -317,7 +317,7 @@
       }
     \end{column}
   \end{columns}
-  \mensajefinal{El TLC garantiza normalidad asintótica de $\bar{X}$ y reducción de su dispersión proporcional a $1/\sqrt{n}$.}
+  \mensajefinal{El TLC garantiza normalidad asintótica de $\bar{X}$ con $EE=\sigma/\sqrt{n}$.}
 \end{frame}
 
 % ==============================================================================
@@ -357,7 +357,7 @@
   \recuadroclave{
     \footnotesize\textbf{Distinción clave:} El insesgamiento es propiedad de \textbf{muestra finita}; la consistencia es propiedad \textbf{asintótica} ($n\to\infty$). El EMV de $\sigma^2$ ($\div n$) es sesgado en muestras finitas pero consistente.
   }
-  \mensajefinal{Un estimador consistente no requiere ser insesgado en muestras finitas si su sesgo y varianza tienden a cero.}
+  \mensajefinal{Consistencia es asintótica ($n\to\infty$); insesgamiento es de muestra finita.}
 \end{frame}
 
 % ==============================================================================
@@ -387,7 +387,7 @@
       }
     \end{column}
   \end{columns}
-  \mensajefinal{Un IC al 95\% significa que el 95\% de muestras repetidas generan intervalos que cubren el parámetro fijo.}
+  \mensajefinal{Un IC al 95\% indica que el 95\% de muestras repetidas cubren al parámetro.}
 \end{frame}
 
 % ==============================================================================
@@ -432,7 +432,7 @@
       }
     \end{column}
   \end{columns}
-  \mensajefinal{Reducir $\alpha$ eleva $\beta$ para $n$ fijo; aumentar $n$ reduce ambos errores y sube la potencia.}
+  \mensajefinal{Bajar $\alpha$ sube $\beta$ con $n$ fijo; aumentar $n$ eleva la potencia.}
 \end{frame}
 
 % ==============================================================================
@@ -472,7 +472,7 @@
       }
     \end{column}
   \end{columns}
-  \mensajefinal{Cuando fallan normalidad u homocedasticidad en muestras sesgadas, use pruebas no paramétricas.}
+  \mensajefinal{Sin normalidad ni homocedasticidad en muestras sesgadas, use no paramétricas.}
 \end{frame}
 
 % ==============================================================================
@@ -505,7 +505,7 @@
   \recuadroclave{
     \footnotesize\textbf{Control rápido:} \quad $F = t^2$ (1 g.l. num.), \quad $\text{ECM}(\hat{\theta}) = \text{Var}(\hat{\theta}) + [\text{Sesgo}(\hat{\theta})]^2$, \quad $\text{Potencia} = 1 - \beta$.
   }
-  \mensajefinal{Verifique siempre normalidad, independencia y $\sigma$ antes de elegir el estadístico de prueba.}
+  \mensajefinal{Verifique normalidad, independencia y $\sigma$ antes de elegir el estadístico.}
 \end{frame}
 
 \end{document}

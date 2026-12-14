@@ -58,7 +58,7 @@
   \recuadroclave{
     \small\textbf{Idea fuerza:} La econometría conecta la teoría económica con datos observacionales para identificar efectos causales y proyectar variables mineras.
   }
-  \mensajefinal{Diferenciar cuándo MCO pierde insesgamiento frente a cuándo solo pierde eficiencia es la clave.}
+  \mensajefinal{Distinguir pérdida de insesgamiento frente a pérdida de eficiencia es clave.}
 \end{frame}
 
 % ==============================================================================
@@ -92,7 +92,7 @@
       }
     \end{column}
   \end{columns}
-  \mensajefinal{Bajo Gauss-Markov, MCO es el Mejor Estimador Lineal Insesgado (BLUE) sin requerir normalidad.}
+  \mensajefinal{Bajo Gauss-Markov, MCO es BLUE sin requerir normalidad de los errores.}
 \end{frame}
 
 % ==============================================================================
@@ -125,7 +125,7 @@
       }
     \end{column}
   \end{columns}
-  \mensajefinal{No compare $R^2$ entre modelos con distinta variable dependiente ($Y$ vs $\ln Y$); use $\bar{R}^2$ solo con igual $Y$.}
+  \mensajefinal{No compare $R^2$ entre $Y$ y $\ln Y$; use $\bar{R}^2$ solo con igual $Y$.}
 \end{frame}
 
 % ==============================================================================
@@ -161,7 +161,7 @@
   \recuadroclave{
     \footnotesize\textbf{Elasticidad Log-Log:} Si $\ln(I_t) = 2.5 + 1.4\ln(P^{\text{Cu}}_t)$ y el precio del cobre sube $5\%$, la inversión crece $1.4 \times 5\% = \mathbf{7.0\%}$.
   }
-  \mensajefinal{Verifique siempre $n-k-1$ en los grados de libertad del denominador cuando el modelo incluye intercepto.}
+  \mensajefinal{Verifique $n-k-1$ grados de libertad cuando el modelo incluye intercepto.}
 \end{frame}
 
 % ==============================================================================
@@ -190,7 +190,7 @@
       }
     \end{column}
   \end{columns}
-  \mensajefinal{La multicolinealidad imperfecta no sesga MCO, pero impide aislar con precisión efectos individuales.}
+  \mensajefinal{La multicolinealidad imperfecta no sesga MCO, pero infla errores estándar.}
 \end{frame}
 
 % ==============================================================================
@@ -226,7 +226,7 @@
       }
     \end{column}
   \end{columns}
-  \mensajefinal{En cortes transversales de empresas mineras (gran vs pequeña minería), use siempre errores robustos HC.}
+  \mensajefinal{En cortes transversales mineros heterogéneos, use errores robustos HC.}
 \end{frame}
 
 % ==============================================================================
@@ -257,7 +257,7 @@
       }
     \end{column}
   \end{columns}
-  \mensajefinal{Ante modelos dinámicos con $y_{t-1}$, descarte Durbin-Watson y aplique Breusch-Godfrey.}
+  \mensajefinal{Con rezagos $y_{t-1}$, descarte Durbin-Watson y aplique Breusch-Godfrey.}
 \end{frame}
 
 % ==============================================================================
@@ -304,7 +304,7 @@
       }
     \end{column}
   \end{columns}
-  \mensajefinal{La endogeneidad vuelve a MCO inconsistente; un instrumento válido es relevante y exógeno.}
+  \mensajefinal{Endogeneidad hace inconsistente a MCO; un buen IV es relevante y exógeno.}
 \end{frame}
 
 % ==============================================================================
@@ -335,7 +335,7 @@
       }
     \end{column}
   \end{columns}
-  \mensajefinal{El signo del sesgo por variable omitida es el producto de los signos de $\beta_2$ y $\text{Cov}(X_1, X_2)$.}
+  \mensajefinal{El signo del sesgo omitido es el signo de $\beta_2 \cdot \text{Cov}(X_1,X_2)$.}
 \end{frame}
 
 % ==============================================================================
@@ -374,7 +374,7 @@
       }
     \end{column}
   \end{columns}
-  \mensajefinal{En Logit y Probit nunca interprete $\hat{\beta}_j$ como cambio directo en probabilidad; calcule el efecto marginal.}
+  \mensajefinal{En Logit/Probit, $\hat{\beta}_j$ da el signo; calcule el efecto marginal.}
 \end{frame}
 
 % ==============================================================================
@@ -406,7 +406,7 @@
   \recuadroclave{
     \scriptsize\textbf{Aplicación INGEMMET:} Panel EF por región controla la dotación geológica fija no observada al estimar recaudación del derecho de vigencia.
   }
-  \mensajefinal{Cuando la heterogeneidad fija $\alpha_i$ correlaciona con los regresores, solo Efectos Fijos es consistente.}
+  \mensajefinal{Si $\alpha_i$ correlaciona con $X_{it}$, solo Efectos Fijos es consistente.}
 \end{frame}
 
 % ==============================================================================
@@ -436,11 +436,60 @@
       }
     \end{column}
   \end{columns}
-  \mensajefinal{Si dos series $I(1)$ no cointegran, estime en diferencias; si cointegran, especifique un MCE.}
+  \mensajefinal{Si dos $I(1)$ no cointegran, diferencie; si cointegran, estime un MCE.}
 \end{frame}
 
 % ==============================================================================
-% SLIDE 14: SÍNTESIS Y TABLA MAESTRA DE DIAGNÓSTICOS
+% SLIDE 14: EVALUACIÓN DE IMPACTO: DiD Y REGRESIÓN DISCONTINUA (RDD)
+% ==============================================================================
+\begin{frame}{10. Evaluación de Impacto: DiD y Regresión Discontinua (RDD)}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.72]
+        \draw[->, thick, aceroAcento] (0,0) -- (5.8,0) node[right, font=\scriptsize] {Tiempo};
+        \draw[->, thick, aceroAcento] (0,0) -- (0,3.8) node[above, font=\scriptsize] {$Y$};
+        \draw[aceroAcento, dotted] (1.3,0) -- (1.3,3.5);
+        \draw[aceroAcento, dotted] (4.5,0) -- (4.5,3.5);
+        \node[font=\scriptsize, below] at (1.3,0) {Antes ($t=0$)};
+        \node[font=\scriptsize, below] at (4.5,0) {Después ($t=1$)};
+        % Grupo control
+        \draw[aceroAcento, very thick] (1.3,0.9) -- (4.5,1.6) node[right, font=\scriptsize] {Control};
+        \fill[aceroAcento] (1.3,0.9) circle (2.2pt) (4.5,1.6) circle (2.2pt);
+        % Contrafactual paralelo
+        \draw[naranjaAcento, dashed, thick] (1.3,1.7) -- (4.5,2.4) node[right, font=\scriptsize] {Contrafactual};
+        % Grupo tratado
+        \draw[azulPrincipal, very thick] (1.3,1.7) -- (4.5,3.4) node[right, font=\scriptsize\bfseries] {Tratado};
+        \fill[azulPrincipal] (1.3,1.7) circle (2.2pt) (4.5,3.4) circle (2.2pt);
+        % Flecha efecto DiD
+        \draw[<->, very thick, verdeAcento] (4.35,2.42) -- (4.35,3.38);
+        \node[font=\scriptsize\bfseries, text=verdeAcento, left] at (4.30,2.90) {$\hat{\delta}$ (DiD)};
+      \end{tikzpicture}
+      \vspace{0.05cm}
+      \recuadroclave{
+        \scriptsize $Y_{it}=\beta_0+\beta_1\text{Trat}_i+\beta_2\text{Post}_t+\delta(\text{Trat}_i\!\times\!\text{Post}_t)+u_{it}$\\[2pt]
+        \textbf{Cálculo rápido:} $\hat{\delta}=(\bar{Y}_{T,1}-\bar{Y}_{T,0})-(\bar{Y}_{C,1}-\bar{Y}_{C,0})=(18-10)-(12-8)=\mathbf{+4}$.
+      }
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \tarjeta{verdeAcento}{Diferencias en Diferencias (DiD)}{
+        Exige \textbf{tendencias paralelas} sin tratamiento; elimina diferencias fijas y choques temporales comunes.
+      }
+      \vspace{0.04cm}
+      \tarjeta{naranjaAcento}{Regresión Discontinua (RDD)}{
+        Identificación local en torno a un umbral $c$ sin manipulación del puntaje: \textbf{nítida} ($D=\mathbf{1}[X\ge c]$) o \textbf{difusa} (salto en probabilidad estimado vía MC2E).
+      }
+      \vspace{0.04cm}
+      \tarjeta{azulPrincipal}{Aplicación Pública y Minera}{
+        Evalúa impacto del \textbf{Canon Minero} en inversión municipal o de la formalización y supervisión ambiental.
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{DiD exige tendencias paralelas; RDD estima el efecto local en el umbral $c$.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 15: SÍNTESIS Y TABLA MAESTRA DE DIAGNÓSTICOS
 % ==============================================================================
 \begin{frame}{Síntesis y Tabla Maestra de Diagnósticos (Módulo VII)}
   \centering
@@ -462,7 +511,7 @@
   \recuadroclave{
     \scriptsize\textbf{Regla crítica:} *Autocorrelación con $y_{t-1}$ vuelve a MCO inconsistente. Error de medición clásico en $X$ produce \textbf{sesgo de atenuación} hacia cero. En Logit/Probit, compare magnitudes por \textbf{efectos marginales}.
   }
-  \mensajefinal{En cada diagnóstico distinga tres pasos: supuesto violado, impacto en MCO y corrección óptima.}
+  \mensajefinal{En todo diagnóstico identifique: supuesto violado, efecto en MCO y remedio.}
 \end{frame}
 
 \end{document}

@@ -58,7 +58,7 @@
   \recuadroclave{
     \small\textbf{Idea fuerza:} Evaluar un proyecto exige proyectar flujos incrementales consistentes, descontarlos a la tasa acorde a su riesgo y distinguir rentabilidad privada de bienestar social.
   }
-  \mensajefinal{La regla de oro en evaluación de proyectos es maximizar el Valor Actual Neto (VAN).}
+  \mensajefinal{La regla de oro en proyectos es maximizar el Valor Actual Neto (VAN).}
 \end{frame}
 
 % ==============================================================================
@@ -91,7 +91,7 @@
   \recuadroclave{
     \small\textbf{Atención:} Mezclar flujos reales con tasa nominal subestima el VAN; descontar flujos nominales con tasa real sobreestima artificialmente la rentabilidad.
   }
-  \mensajefinal{Flujos nominales y reales producen el mismo VAN solo si se respeta la relación de Fisher.}
+  \mensajefinal{Flujos nominales y reales dan igual VAN si se aplica la ecuación de Fisher.}
 \end{frame}
 
 % ==============================================================================
@@ -121,7 +121,7 @@
       }
     \end{column}
   \end{columns}
-  \mensajefinal{Nunca descuentes un flujo financiero con el WACC ni un flujo económico con el costo patrimonial.}
+  \mensajefinal{Descuenta siempre el FCE con el WACC y el FCF con el costo del patrimonio.}
 \end{frame}
 
 % ==============================================================================
@@ -161,7 +161,7 @@
       }
     \end{column}
   \end{columns}
-  \mensajefinal{Ante conflictos entre VAN y TIR en proyectos excluyentes, el VAN siempre maximiza riqueza.}
+  \mensajefinal{Ante conflictos VAN vs.\ TIR en proyectos excluyentes, prima siempre el VAN.}
 \end{frame}
 
 % ==============================================================================
@@ -196,7 +196,7 @@
       }
     \end{column}
   \end{columns}
-  \mensajefinal{El VAE estandariza proyectos repetibles de distinta duración en una anualidad comparable.}
+  \mensajefinal{El VAE estandariza proyectos repetibles de distinta vida útil en anualidades.}
 \end{frame}
 
 % ==============================================================================
@@ -231,7 +231,7 @@
   \recuadroclave{
     \small\textbf{Clave conceptual:} El CAPM remunera únicamente el \textbf{riesgo sistemático} (no diversificable); el riesgo específico del proyecto se trata en los flujos esperados, no inflando arbitrariamente la tasa.
   }
-  \mensajefinal{El WACC pondera deuda neta de impuestos y patrimonio según el riesgo sistemático.}
+  \mensajefinal{El WACC pondera deuda neta de impuestos y patrimonio según riesgo sistemático.}
 \end{frame}
 
 % ==============================================================================
@@ -266,7 +266,7 @@
       }
     \end{column}
   \end{columns}
-  \mensajefinal{El escudo tributario reduce el costo efectivo de la deuda de 8.0\% a 5.6\% anual.}
+  \mensajefinal{El escudo fiscal reduce el costo efectivo de la deuda de 8.0\% a 5.6\%.}
 \end{frame}
 
 % ==============================================================================
@@ -313,7 +313,7 @@
       }
     \end{column}
   \end{columns}
-  \mensajefinal{El diagrama de tornado prioriza la gestión de riesgos sobre las variables más sensibles del VAN.}
+  \mensajefinal{El diagrama de tornado prioriza las variables más sensibles del VAN.}
 \end{frame}
 
 % ==============================================================================
@@ -357,7 +357,7 @@
       }
     \end{column}
   \end{columns}
-  \mensajefinal{Las opciones reales valoran la flexibilidad gerencial que el VAN estático ignora.}
+  \mensajefinal{Las opciones reales capturan la flexibilidad gerencial que el VAN ignora.}
 \end{frame}
 
 % ==============================================================================
@@ -394,7 +394,7 @@
       }
     \end{column}
   \end{columns}
-  \mensajefinal{Dividir la inversión minera en etapas (exploración y desarrollo) crea valor sustancial.}
+  \mensajefinal{Dividir la inversión minera en etapas crea valor ante alta incertidumbre.}
 \end{frame}
 
 % ==============================================================================
@@ -419,13 +419,53 @@
   \recuadroclave{
     \small\textbf{ACB vs.\ ACE:} Se usa \textbf{Análisis Costo-Beneficio} ($VAN_S > 0$) cuando los beneficios son monetizables; cuando no lo son (educación, salud, cartografía geológica), se aplica \textbf{Análisis Costo-Efectividad} minimizando $ICE = VAC_S / \text{Meta}$.
   }
-  \mensajefinal{Cuando $VAN_S > 0 > VAN_P$, el proyecto aumenta el bienestar y justifica apoyo estatal.}
+  \mensajefinal{Si $VAN_S > 0 > VAN_P$, el proyecto eleva el bienestar y justifica apoyo.}
 \end{frame}
 
 % ==============================================================================
-% SLIDE 13: EJERCICIO RESUELTO - PRECIOS SOMBRA E ICE
+% SLIDE 13: PARÁMETROS SOCIALES INVIERTE.PE (ANEXO 11 MEF)
 % ==============================================================================
-\begin{frame}{11. Ejercicio Resuelto: Precios Sombra y Costo-Efectividad}
+\begin{frame}{11. Parámetros Sociales Invierte.pe (Anexo N.\textdegree{} 11 MEF)}
+  \vspace{0.05cm}
+  \begin{columns}[T]
+    \begin{column}{0.46\textwidth}
+      \tarjeta{azulPrincipal}{TSD Decreciente de Largo Plazo}{
+        {\scriptsize\renewcommand{\arraystretch}{1.12}
+        \begin{tabular}{@{}lc@{}}
+          \toprule
+          \textbf{Horizonte (años)} & \textbf{TSD Real} \\
+          \midrule
+          Años 1 a 20 (estándar) & \textbf{8.0\%} \\
+          Años 21 a 49 & \textbf{5.5\%} \\
+          Años 50 a 74 & \textbf{4.0\%} \\
+          Años 75 a 99 & \textbf{3.0\%} \\
+          Años 100 a 199 & \textbf{2.0\%} \\
+          Años 200 a más & \textbf{1.0\%} \\
+          \bottomrule
+        \end{tabular}
+        }
+        \vspace{4pt}
+        {\scriptsize \textbf{Lógica intergeneracional:} refleja incertidumbre futura y evita subvalorar beneficios ambientales o hídricos para futuras generaciones.}
+      }
+    \end{column}
+    \begin{column}{0.51\textwidth}
+      \tarjeta{verdeAcento}{Precios Sociales Oficiales del MEF}{
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item \textbf{Precio Social de la Divisa:} corrige distorsiones arancelarias y tributarias sobre bienes transables ($RPC > 1$).
+          \item \textbf{Mano de Obra:} distingue calificada y no calificada por ámbito (urbano/rural, región), ajustando desempleo estructural ($RPC < 1$).
+          \item \textbf{Precio Social del Carbono:} monetiza emisiones evitadas o generadas de gases de efecto invernadero ($\text{tCO}_2\text{e}$).
+          \item \textbf{Valor Social del Tiempo:} valora ahorros de tiempo de viaje para pasajeros y carga en proyectos de transporte.
+        \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \mensajefinal{La TSD decreciente protege el valor social de proyectos de muy largo plazo.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 14: EJERCICIO RESUELTO - PRECIOS SOMBRA E ICE
+% ==============================================================================
+\begin{frame}{12. Ejercicio Resuelto: Precios Sombra y Costo-Efectividad}
   \vspace{0.05cm}
   \begin{columns}[T]
     \begin{column}{0.49\textwidth}
@@ -452,13 +492,13 @@
       }
     \end{column}
   \end{columns}
-  \mensajefinal{En el enfoque ACE gana la alternativa con menor costo social por unidad de meta lograda.}
+  \mensajefinal{En ACE gana la alternativa con menor costo social por unidad de meta.}
 \end{frame}
 
 % ==============================================================================
-% SLIDE 14: INVIERTE.PE Y APLICACIÓN A MINERÍA E INGEMMET
+% SLIDE 15: INVIERTE.PE Y APLICACIÓN A MINERÍA E INGEMMET
 % ==============================================================================
-\begin{frame}{12. Ciclo Invierte.pe y Proyectos Mineros / INGEMMET}
+\begin{frame}{13. Ciclo Invierte.pe y Proyectos Mineros / INGEMMET}
   \vspace{0.08cm}
   \centering
   \begin{tikzpicture}[scale=0.78, node distance=0.38cm, every node/.style={font=\scriptsize}]
@@ -495,13 +535,13 @@
       }
     \end{column}
   \end{columns}
-  \mensajefinal{Invierte.pe vincula el presupuesto público al cierre de brechas a lo largo de cuatro fases.}
+  \mensajefinal{Invierte.pe vincula el presupuesto al cierre de brechas en cuatro fases.}
 \end{frame}
 
 % ==============================================================================
-% SLIDE 15: SÍNTESIS Y CLAVES DE EXAMEN
+% SLIDE 16: SÍNTESIS Y CLAVES DE EXAMEN
 % ==============================================================================
-\begin{frame}{13. Síntesis y Claves de Examen (Módulo VIII)}
+\begin{frame}{14. Síntesis y Claves de Examen (Módulo VIII)}
   \vspace{0.05cm}
   \begin{columns}[T]
     \begin{column}{0.32\textwidth}
@@ -537,7 +577,7 @@
   \recuadroclave{
     \small\textbf{Recomendación:} Verifica siempre si el problema pide FCE o FCF, si las tasas son reales o nominales y si los proyectos son excluyentes o de distinta vida útil.
   }
-  \mensajefinal{Consistencia entre flujo, tasa y enfoque (privado o social) asegura la respuesta correcta.}
+  \mensajefinal{Consistencia entre flujo, tasa y enfoque garantiza la decisión correcta.}
 \end{frame}
 
 \end{document}
